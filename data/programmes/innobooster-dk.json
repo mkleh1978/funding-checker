@@ -1,0 +1,84 @@
+{
+  "id": "innobooster-dk",
+  "name": "Innobooster",
+  "provider": "Innovation Fund Denmark",
+  "level": "national",
+  "region": "DK",
+  "official_url": "https://innovationsfonden.dk/en/p/innobooster",
+  "completeness": "draft",
+  "status": "open",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 5000000,
+    "currency": "DKK",
+    "rate": 0.35,
+    "de_minimis": true,
+    "notes": "Grants from DKK 200,000 up to DKK 5,000,000 covering up to 35% of eligible costs for up to 2 years. Grants up to DKK 1m are de minimis; grants from DKK 1m to DKK 5m follow GBER."
+  },
+  "calls": [
+    {
+      "label": "Continuous (periodic application pools)",
+      "deadline": null,
+      "lead_time_note": "Applications are accepted continuously while pool funds are open."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "DK" },
+      "explain": "Danish CVR-registered company",
+      "source_url": "https://innovationsfonden.dk/en/p/innobooster",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "founded",
+      "kind": "hard",
+      "test": { "field": "company.founded", "op": "eq", "value": true },
+      "explain": "Company is incorporated and holds a Danish CVR number",
+      "changeable": true,
+      "near_miss_hint": "Register a Danish CVR company before submitting an Innobooster application.",
+      "source_url": "https://innovationsfonden.dk/en/p/innobooster",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
+      "explain": "Meets the EU SME definition",
+      "source_url": "https://innovationsfonden.dk/en/p/innobooster",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd_activity",
+      "kind": "hard",
+      "test": { "field": "project.rd_activity", "op": "eq", "value": true },
+      "explain": "Knowledge-based development project for a new product, service or improved process",
+      "source_url": "https://innovationsfonden.dk/en/p/innobooster",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "strategic_themes",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": ["cleantech", "sustainability", "energy", "health", "biotech", "ai", "digital", "deep-tech", "software"]
+      },
+      "explain": "Matches Innovation Fund Denmark focus areas (green transition, life science, digital technologies or general innovation)",
+      "source_url": "https://innovationsfonden.dk/en/p/innobooster",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: also requires either at least DKK 250,000 in gross profit over the past 12 months or at least DKK 100,000 in documented external risk capital raised within the past 3 years."
+}

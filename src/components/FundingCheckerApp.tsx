@@ -153,7 +153,9 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
                 <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 leading-tight">
                   {t.heroTitle}
                 </h1>
-                <p className="text-base text-slate-600 leading-relaxed">{t.heroLead}</p>
+                <p className="text-base text-slate-600 leading-relaxed">
+                  {t.heroLead(programmes.length)}
+                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -172,7 +174,7 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
                   className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
                 >
                   <BookOpen className="h-4 w-4 text-slate-600" />
-                  <span>{t.browseAllButton}</span>
+                  <span>{t.browseAllButton(programmes.length)}</span>
                 </button>
               </div>
             </section>

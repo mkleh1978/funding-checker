@@ -1,0 +1,45 @@
+{
+  "id": "erasmus-young-entrepreneurs",
+  "name": "Erasmus for Young Entrepreneurs",
+  "provider": "European Commission (EISMEA)",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://www.erasmus-entrepreneurs.eu/",
+  "completeness": "reviewed",
+  "status": "open",
+  "benefit": {
+    "type": "stipend",
+    "currency": "EUR",
+    "notes": "Monthly EU mobility allowance for a 1 to 6 month exchange with an experienced host entrepreneur in another participating country. Monthly rate depends on the host country."
+  },
+  "calls": [
+    {
+      "label": "Continuous intake",
+      "deadline": null,
+      "lead_time_note": "Apply through a local Intermediary Organisation before travelling."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": { "field": "derived.in_eu_or_associated", "op": "eq", "value": true },
+      "explain": "Permanent resident in an EU Member State or participating Single Market Programme country",
+      "source_url": "https://www.erasmus-entrepreneurs.eu/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "new_entrepreneur_age",
+      "kind": "hard",
+      "test": { "field": "derived.age_months", "op": "lt", "value": 36 },
+      "explain": "Aspiring founder with a business plan or running own company for less than three years",
+      "source_url": "https://www.erasmus-entrepreneurs.eu/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Open to new entrepreneurs of any age (no upper age limit) who plan to start a business or have been running one for under three years."
+}

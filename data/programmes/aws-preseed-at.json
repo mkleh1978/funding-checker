@@ -1,0 +1,60 @@
+{
+  "id": "aws-preseed-at",
+  "name": "aws Preseed (Deep Tech & Innovative Solutions)",
+  "provider": "Austria Wirtschaftsservice (aws)",
+  "level": "national",
+  "region": "AT",
+  "official_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+  "completeness": "draft",
+  "status": "to_confirm",
+  "status_note": "Modelled on the 2024 to 2026 aws guidelines. aws has announced updated 2027 to 2029 guidelines; confirm exact rates and caps once published.",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 300000,
+    "currency": "EUR",
+    "rate": 0.8,
+    "de_minimis": true,
+    "notes": "Deep Tech track: up to EUR 267,000 (EUR 300,000 at 90% with Gender Bonus). Innovative Solutions track: up to EUR 89,000 (EUR 100,000 at 90% with Gender Bonus, de minimis)."
+  },
+  "calls": [
+    {
+      "label": "Continuous (periodic jury meetings)",
+      "deadline": null,
+      "lead_time_note": "Submitted via aws Fördermanager ahead of periodic evaluation dates."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "AT" },
+      "explain": "Startup planned or incorporated in Austria",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_max",
+      "kind": "hard",
+      "test": { "field": "derived.age_months", "op": "lte", "value": 6 },
+      "explain": "Pre-incorporation team or company incorporated for at most six months",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "small_enterprise",
+      "kind": "hard",
+      "when": { "field": "company.founded", "op": "eq", "value": true },
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small"] },
+      "explain": "Qualifies as a micro or small enterprise",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: Deep Tech track targets high-tech innovations (typically up to EUR 300k); Innovative Solutions targets non-deep-tech scalable concepts (de minimis). Confirm 2027 to 2029 guideline details upon publication."
+}

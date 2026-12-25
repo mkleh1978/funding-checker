@@ -58,7 +58,7 @@ export interface Call {
 }
 
 export interface Benefit {
-  type: "grant" | "stipend" | "tax_credit" | "investor_grant" | "grant_and_loan";
+  type: "grant" | "stipend" | "tax_credit" | "investor_grant" | "grant_and_loan" | "equity";
   max_amount?: number;
   currency?: string;
   rate?: number; // share of eligible costs covered, 0..1

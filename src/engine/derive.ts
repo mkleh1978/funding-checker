@@ -9,14 +9,25 @@ export const EU_MEMBERS = [
   "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE",
   "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
 ];
-export const ASSOCIATED_UNCONFIRMED = ["NO", "IS", "GB", "CH", "TR", "IL", "UA"];
+export const ASSOCIATED_UNCONFIRMED = ["NO", "IS", "LI", "GB", "CH", "TR", "IL", "UA"];
+
+/** Horizon Europe WIDERA widening EU Member States (15 states). */
+export const EU_WIDENING_MEMBERS = [
+  "BG", "HR", "CY", "CZ", "EE", "GR", "HU", "LV", "LT", "MT", "PL", "PT", "RO", "SK", "SI",
+];
+
+/** EIT Regional Innovation Scheme (RIS) EU Member States (17 states). */
+export const EIT_RIS_EU_MEMBERS = [...EU_WIDENING_MEMBERS, "IT", "ES"];
 
 export const DE_MINIMIS_CEILING_EUR = 300_000; // per company over three years; unverified, see docs/concept.md
 
 export interface Derived {
   age_months?: number;
   sme_class?: "micro" | "small" | "medium" | "large";
+  in_eu?: boolean;
   in_eu_or_associated?: boolean;
+  in_widening_country?: boolean;
+  in_eit_ris_country?: boolean;
   de_minimis_headroom_eur?: number;
 }
 
@@ -57,9 +68,17 @@ export function derive(profile: Profile, referenceDate: string): Derived {
   }
 
   if (c.country) {
-    if (EU_MEMBERS.includes(c.country)) d.in_eu_or_associated = true;
-    else if (!ASSOCIATED_UNCONFIRMED.includes(c.country)) d.in_eu_or_associated = false;
-    // associated countries stay unknown until the list is verified
+    d.in_eu = EU_MEMBERS.includes(c.country);
+    if (d.in_eu) {
+      d.in_eu_or_associated = true;
+      d.in_widening_country = EU_WIDENING_MEMBERS.includes(c.country);
+      d.in_eit_ris_country = EIT_RIS_EU_MEMBERS.includes(c.country);
+    } else if (!ASSOCIATED_UNCONFIRMED.includes(c.country)) {
+      d.in_eu_or_associated = false;
+      d.in_widening_country = false;
+      d.in_eit_ris_country = false;
+    }
+    // Associated countries stay unknown until the associated-country lists are verified.
   }
 
   const received = profile.funding?.de_minimis_received_eur;

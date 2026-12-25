@@ -92,7 +92,12 @@ function collectMissingForField(facts: Facts, field: string, out: Set<string>): 
     }
     return;
   }
-  if (field === "derived.in_eu_or_associated") {
+  if (
+    field === "derived.in_eu" ||
+    field === "derived.in_eu_or_associated" ||
+    field === "derived.in_widening_country" ||
+    field === "derived.in_eit_ris_country"
+  ) {
     if (!facts.company?.country) out.add("company.country");
     return;
   }

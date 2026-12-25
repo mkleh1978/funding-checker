@@ -1,0 +1,114 @@
+{
+  "id": "eureka-innowwide",
+  "name": "Eureka Innowwide",
+  "provider": "Eureka network (Horizon Europe)",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://www.eurekanetwork.org/programmes-and-calls/innowwide/",
+  "completeness": "draft",
+  "status": "upcoming",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 60000,
+    "currency": "EUR",
+    "rate": 0.7,
+    "notes": "Fixed EUR 60,000 lump sum grant (maximum 70% funding rate, minimum project budget EUR 86,000) for a 6-month market feasibility project outside Europe."
+  },
+  "calls": [
+    {
+      "label": "Call 5 (Autumn 2026)",
+      "deadline": "2026-12-01"
+    },
+    {
+      "label": "Next annual call (expected 2027)",
+      "deadline": null,
+      "lead_time_note": "Requires an independent local subcontractor in a non-European target country."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": { "field": "derived.in_eu_or_associated", "op": "eq", "value": true },
+      "explain": "Established in an EU Member State or participating Horizon Europe associated country (including IS, IL, NO, CH, TR, GB)",
+      "source_url": "https://www.eurekanetwork.org/programmes-and-calls/innowwide/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
+      "explain": "Meets the EU SME definition",
+      "source_url": "https://www.eurekanetwork.org/programmes-and-calls/innowwide/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "founded",
+      "kind": "hard",
+      "test": { "field": "company.founded", "op": "eq", "value": true },
+      "explain": "Company is incorporated as a legal entity",
+      "changeable": true,
+      "near_miss_hint": "Incorporate the company before applying (Innowwide also requires at least two years of trading history).",
+      "source_url": "https://www.eurekanetwork.org/programmes-and-calls/innowwide/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "not_sole_proprietor",
+      "kind": "hard",
+      "when": { "field": "company.founded", "op": "eq", "value": true },
+      "test": { "field": "company.legal_form", "op": "neq", "value": "sole_proprietor" },
+      "explain": "Not a sole trader or natural person",
+      "source_url": "https://www.eurekanetwork.org/programmes-and-calls/innowwide/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "min_age",
+      "kind": "hard",
+      "when": { "field": "company.founded", "op": "eq", "value": true },
+      "test": { "field": "derived.age_months", "op": "gte", "value": 24 },
+      "explain": "Company has been established for at least two years",
+      "source_url": "https://www.eurekanetwork.org/programmes-and-calls/innowwide/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_prior_innowwide",
+      "kind": "hard",
+      "test": {
+        "field": "funding.prior_programmes",
+        "op": "contains_none",
+        "value": ["eureka-innowwide"]
+      },
+      "explain": "Has not previously received an Innowwide grant",
+      "source_url": "https://www.eurekanetwork.org/programmes-and-calls/innowwide/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "trl",
+      "kind": "soft",
+      "test": {
+        "all": [
+          { "field": "project.trl", "op": "gte", "value": 4 },
+          { "field": "project.trl", "op": "lte", "value": 8 }
+        ]
+      },
+      "explain": "Solution is typically between TRL 4 and TRL 8 and ready for international market feasibility validation",
+      "source_url": "https://www.eurekanetwork.org/programmes-and-calls/innowwide/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: requires an independent local subcontractor in a non-European target country (Africa, Americas, Asia or Oceania) and a minimum project budget of EUR 86,000."
+}

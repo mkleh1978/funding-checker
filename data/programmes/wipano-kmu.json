@@ -1,0 +1,74 @@
+{
+  "id": "wipano-kmu",
+  "name": "WIPANO Patentierung für Unternehmen",
+  "provider": "BMWE / Projektträger Jülich",
+  "level": "national",
+  "region": "DE",
+  "official_url": "https://www.innovation-beratung-foerderung.de/INNO/Navigation/DE/WIPANO/wipano.html",
+  "completeness": "draft",
+  "status": "open",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 16000,
+    "currency": "EUR",
+    "rate": 0.5,
+    "de_minimis": true,
+    "notes": "50% grant up to EUR 16,000 total: Module 1 (patent or utility model protection) up to EUR 10,000 plus optional Module 2 (commercialisation) up to EUR 6,000. Current funding period runs 2024 to 2027."
+  },
+  "calls": [
+    {
+      "label": "Continuous intake (2024 to 2027)",
+      "deadline": null,
+      "lead_time_note": "Apply before instructing a patent attorney or filing the patent application."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "DE" },
+      "explain": "Registered office or business establishment in Germany",
+      "source_url": "https://www.innovation-beratung-foerderung.de/INNO/Navigation/DE/WIPANO/wipano.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": "2027-12-31"
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
+      "explain": "Meets the EU SME definition",
+      "source_url": "https://www.innovation-beratung-foerderung.de/INNO/Navigation/DE/WIPANO/wipano.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": "2027-12-31"
+    },
+    {
+      "id": "full_time_business",
+      "kind": "hard",
+      "test": { "field": "founders.all_full_time", "op": "eq", "value": true },
+      "explain": "Commercial business operated as a main occupation (Haupterwerb)",
+      "changeable": true,
+      "near_miss_hint": "Operate the business as a main occupation (Haupterwerb) before applying.",
+      "source_url": "https://www.innovation-beratung-foerderung.de/INNO/Navigation/DE/WIPANO/wipano.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": "2027-12-31"
+    },
+    {
+      "id": "no_prior_wipano",
+      "kind": "hard",
+      "test": {
+        "field": "funding.prior_programmes",
+        "op": "contains_none",
+        "value": ["wipano-kmu"]
+      },
+      "explain": "No prior WIPANO enterprise patent grant received",
+      "source_url": "https://www.innovation-beratung-foerderung.de/INNO/Navigation/DE/WIPANO/wipano.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": "2027-12-31"
+    }
+  ],
+  "notes": "Draft rule set: requires that the company has not filed a patent or utility model within the last three years (first-time or returning patent applicant) and is registered as a commercial enterprise (Gewerbe) or freelance profession."
+}

@@ -1,0 +1,92 @@
+{
+  "id": "eic-step-scale-up",
+  "name": "EIC STEP Scale Up",
+  "provider": "European Innovation Council (EIC Fund)",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities_en",
+  "completeness": "draft",
+  "status": "open",
+  "benefit": {
+    "type": "equity",
+    "max_amount": 30000000,
+    "currency": "EUR",
+    "notes": "Equity-only investments of EUR 10m to EUR 30m targeting total financing rounds of EUR 50m to EUR 150m or more."
+  },
+  "calls": [
+    {
+      "label": "WP 2027 batch 1",
+      "opens_at": "2026-11-18",
+      "deadline": "2027-01-28",
+      "lead_time_days": 30,
+      "requires": ["investor_pre_commitment"],
+      "lead_time_note": "Requires a signed pre-commitment of at least 20% of the target round from a qualified investor."
+    },
+    {
+      "label": "WP 2027 batch 2",
+      "opens_at": "2026-11-18",
+      "deadline": "2027-04-29",
+      "lead_time_days": 30,
+      "requires": ["investor_pre_commitment"],
+      "lead_time_note": "Requires a signed pre-commitment of at least 20% of the target round from a qualified investor."
+    },
+    {
+      "label": "WP 2027 batch 3",
+      "opens_at": "2026-11-18",
+      "deadline": "2027-09-06",
+      "lead_time_days": 30,
+      "requires": ["investor_pre_commitment"],
+      "lead_time_note": "Requires a signed pre-commitment of at least 20% of the target round from a qualified investor."
+    },
+    {
+      "label": "WP 2027 batch 4",
+      "opens_at": "2026-11-18",
+      "deadline": "2027-11-24",
+      "lead_time_days": 30,
+      "requires": ["investor_pre_commitment"],
+      "lead_time_note": "Requires a signed pre-commitment of at least 20% of the target round from a qualified investor."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "all": [
+          { "field": "derived.in_eu_or_associated", "op": "eq", "value": true },
+          { "field": "company.country", "op": "not_in", "value": ["GB"] }
+        ]
+      },
+      "explain": "Established in an EU Member State or eligible Horizon Europe associated country (excluding the UK)",
+      "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_size",
+      "kind": "hard",
+      "test": { "field": "company.fte", "op": "lt", "value": 500 },
+      "explain": "Startup, SME or small mid-cap with fewer than 500 employees",
+      "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "step_priority_area",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": ["ai", "deep-tech", "cybersecurity", "cleantech", "sustainability", "biotech", "energy"]
+      },
+      "explain": "Operates in a STEP strategic sector (digital and deep tech, clean and resource-efficient tech, or biotech)",
+      "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: the required >=20% uninvested pre-commitment from a single qualified investor and EUR 50m+ target round size are not yet captured as profile fields. Budget for 2027 is EUR 290m (plus EUR 100m under STEP Scale Up Defence)."
+}

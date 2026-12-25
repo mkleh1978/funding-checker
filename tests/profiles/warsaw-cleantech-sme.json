@@ -1,0 +1,81 @@
+{
+  "description": "Warsaw CleanTech micro enterprise (9 months old, 6 FTE, TRL 5, EU widening and EIT RIS country) testing EU-wide widening, climate and innovation programmes.",
+  "today": "2026-12-25",
+  "profile": {
+    "company": {
+      "country": "PL",
+      "city": "Warsaw",
+      "founded": true,
+      "registration_date": "2026-03-15",
+      "legal_form": "limited_company",
+      "fte": 6,
+      "turnover_eur": 120000,
+      "balance_eur": 250000,
+      "has_revenue": true,
+      "corporate_shareholders_25": false
+    },
+    "founders": {
+      "count": 2,
+      "all_full_time": true,
+      "university_host": false,
+      "max_years_since_degree": 6,
+      "women_led": false,
+      "enrolled_students": false,
+      "permanent_employment": false
+    },
+    "project": {
+      "tags": ["cleantech", "energy", "sustainability", "deep-tech"],
+      "maturity": "prototype",
+      "trl": 5,
+      "rd_activity": true,
+      "annual_rd_spend_eur": 220000,
+      "foreign_partner_countries": 0,
+      "consortium_partners": 1,
+      "builds_on_eu_project": false
+    },
+    "funding": {
+      "de_minimis_received_eur": 0,
+      "prior_programmes": [],
+      "equity_eur": 150000
+    }
+  },
+  "expected": {
+    "eic-accelerator": "eligible",
+    "eic-pre-accelerator": "eligible",
+    "eic-step-scale-up": "eligible",
+    "eit-jumpstarter": "eligible",
+    "erasmus-young-entrepreneurs": "eligible",
+    "eu-innovation-fund-sme": "eligible",
+    "eu-life-programme": "eligible",
+    "euipo-sme-fund": "eligible",
+    "eurostars": "excluded",
+    "eureka-innowwide": "excluded",
+    "eic-pathfinder-open": "excluded",
+    "eic-transition": "excluded",
+    "women-techeu": "excluded",
+    "creative-europe-games": "excluded",
+    "exist-gruendungsstipendium": "excluded",
+    "exist-forschungstransfer": "excluded",
+    "forschungszulage": "excluded",
+    "zim": "excluded",
+    "kmu-innovativ": "excluded",
+    "wipano-kmu": "excluded",
+    "invest": "excluded",
+    "sibb-incubator": "excluded",
+    "berliner-startup-stipendium": "excluded",
+    "profit-fruehphase-be": "excluded",
+    "gruendungsbonus-plus-be": "excluded",
+    "innofounder-hh": "excluded",
+    "innorampup-hh": "excluded",
+    "bpifrance-ilab": "excluded",
+    "bpifrance-bourse-french-tech": "excluded",
+    "business-finland-sprint": "excluded",
+    "vinnova-innovative-startups": "excluded",
+    "wbso-nl": "excluded",
+    "aws-preseed-at": "excluded",
+    "aws-seedfinancing-at": "excluded",
+    "cdti-neotec-es": "excluded",
+    "innobooster-dk": "excluded",
+    "enterprise-ireland-hpsu": "excluded"
+  }
+}

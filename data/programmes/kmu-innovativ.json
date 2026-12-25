@@ -1,0 +1,88 @@
+{
+  "id": "kmu-innovativ",
+  "name": "KMU-innovativ",
+  "provider": "BMFTR (Federal Ministry of Research, Technology and Space)",
+  "level": "national",
+  "region": "DE",
+  "official_url": "https://www.foerderinfo.bund.de/foerderinfo/de/foerderung/kmu-innovativ/kmu-innovativ_node.html",
+  "completeness": "draft",
+  "status": "open",
+  "benefit": {
+    "type": "grant",
+    "rate": 0.5,
+    "currency": "EUR",
+    "notes": "Typically 50% grant for commercial firms, up to 60% to 70% (and up to 80% in select collaborative projects) including SME bonuses. Typical project duration is 2 to 3 years."
+  },
+  "calls": [
+    {
+      "label": "Spring project outline cut-off 2027",
+      "deadline": "2027-04-15",
+      "lead_time_days": 14,
+      "lead_time_note": "Two-stage procedure starting with a project outline (Projektskizze)."
+    },
+    {
+      "label": "Autumn project outline cut-off 2027",
+      "deadline": "2027-10-15",
+      "lead_time_days": 14,
+      "lead_time_note": "Two-stage procedure starting with a project outline (Projektskizze)."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "DE" },
+      "explain": "Registered office or R&D establishment in Germany",
+      "source_url": "https://www.foerderinfo.bund.de/foerderinfo/de/foerderung/kmu-innovativ/kmu-innovativ_node.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
+      "explain": "Meets the EU SME definition (select KMU-innovativ guidelines also admit mid-sized firms up to 1,000 staff)",
+      "source_url": "https://www.foerderinfo.bund.de/foerderinfo/de/foerderung/kmu-innovativ/kmu-innovativ_node.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd_activity",
+      "kind": "hard",
+      "test": { "field": "project.rd_activity", "op": "eq", "value": true },
+      "explain": "Carries out cutting-edge industrial research or experimental development",
+      "source_url": "https://www.foerderinfo.bund.de/foerderinfo/de/foerderung/kmu-innovativ/kmu-innovativ_node.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "tech_field",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": [
+          "ai",
+          "deep-tech",
+          "cybersecurity",
+          "biotech",
+          "health",
+          "cleantech",
+          "sustainability",
+          "energy",
+          "technology",
+          "software"
+        ]
+      },
+      "explain": "Fits one of the active KMU-innovativ technology fields (e.g. ICT, BioChance, MedTech, Resource Efficiency, Photonics, Electronics, Production)",
+      "source_url": "https://www.foerderinfo.bund.de/foerderinfo/de/foerderung/kmu-innovativ/kmu-innovativ_node.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: each KMU-innovativ thematic module has its own detailed guideline, creditworthiness check and potential mid-cap extension up to 1,000 staff."
+}

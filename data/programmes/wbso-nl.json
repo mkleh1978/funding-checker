@@ -1,0 +1,46 @@
+{
+  "id": "wbso-nl",
+  "name": "WBSO (R&D Tax Credit)",
+  "provider": "Netherlands Enterprise Agency (RVO)",
+  "level": "national",
+  "region": "NL",
+  "official_url": "https://english.rvo.nl/subsidies-financing/wbso",
+  "completeness": "reviewed",
+  "status": "open",
+  "benefit": {
+    "type": "tax_credit",
+    "rate": 0.36,
+    "currency": "EUR",
+    "notes": "2026 payroll tax reduction: 36% (50% for starters) on the first EUR 391,020 of eligible R&D costs (proposed EUR 401,187 in 2027) and 16% above that threshold. Self-employed without staff receive a fixed EUR 15,979 deduction (+EUR 7,996 starter top-up)."
+  },
+  "calls": [
+    {
+      "label": "Continuous (advance filing, up to 4 applications per year)",
+      "deadline": null,
+      "lead_time_note": "Must be filed at least one day before the calendar month in which the R&D work starts."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "NL" },
+      "explain": "Dutch business or Dutch employer conducting R&D within the EU",
+      "source_url": "https://english.rvo.nl/subsidies-financing/wbso",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd_activity",
+      "kind": "hard",
+      "test": { "field": "project.rd_activity", "op": "eq", "value": true },
+      "explain": "Carries out technical-scientific research or develops technically new physical products, production processes or software",
+      "source_url": "https://english.rvo.nl/subsidies-financing/wbso",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Statutory tax scheme open to startups, SMEs and self-employed founders (minimum 500 R&D hours per year for self-employed income-tax deduction). Starter rate (50%) applies during the first 5 years for up to 3 WBSO years."
+}

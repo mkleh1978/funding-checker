@@ -1,0 +1,60 @@
+{
+  "id": "eit-jumpstarter",
+  "name": "EIT Jumpstarter",
+  "provider": "European Institute of Innovation and Technology (EIT)",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://eitjumpstarter.eu/",
+  "completeness": "draft",
+  "status": "upcoming",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 10000,
+    "currency": "EUR",
+    "notes": "Equity-free pre-accelerator with category prizes up to EUR 10,000 (1st), EUR 5,000 (2nd) and EUR 2,500 to EUR 3,000 (3rd), plus up to EUR 3,000 travel budget."
+  },
+  "calls": [
+    {
+      "label": "2027 edition (opens early 2027)",
+      "deadline": null,
+      "lead_time_note": "Annual intake across EIT Knowledge and Innovation Communities."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "ris_country",
+      "kind": "hard",
+      "test": { "field": "derived.in_eit_ris_country", "op": "eq", "value": true },
+      "explain": "Team or startup from an EIT Regional Innovation Scheme (RIS) country (17 EU states including ES, IT, PL, PT, GR, CZ, HU, RO, EE, LV, LT, SI, SK, HR, BG, CY, MT, plus associated RIS countries)",
+      "source_url": "https://eitjumpstarter.eu/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "early_stage",
+      "kind": "hard",
+      "test": { "field": "derived.age_months", "op": "lte", "value": 12 },
+      "explain": "Pre-incorporation team or very early-stage startup (typically incorporated in the current calendar year)",
+      "source_url": "https://eitjumpstarter.eu/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "thematic_fit",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": ["health", "agritech", "energy", "mobility", "sustainability", "cleantech", "deep-tech"]
+      },
+      "explain": "Matches an EIT Jumpstarter thematic track (Health, Food, Raw Materials, Energy, Urban Mobility, Manufacturing or New European Bauhaus)",
+      "source_url": "https://eitjumpstarter.eu/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: EIT Jumpstarter checks founder citizenship or residence in an EIT RIS country (approximated here via company country) and requires not having won an EIT Jumpstarter prize before."
+}

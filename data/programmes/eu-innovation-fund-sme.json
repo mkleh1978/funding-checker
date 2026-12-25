@@ -1,0 +1,83 @@
+{
+  "id": "eu-innovation-fund-sme",
+  "name": "EU Innovation Fund (IF26 SME Call)",
+  "provider": "European Commission (DG CLIMA / CINEA)",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
+  "completeness": "draft",
+  "status": "open",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 12000000,
+    "currency": "EUR",
+    "rate": 0.6,
+    "notes": "Up to 60% of relevant costs for innovative net-zero and cleantech projects with CAPEX between EUR 2.5m and EUR 20m (EUR 200m dedicated SME call budget)."
+  },
+  "calls": [
+    {
+      "label": "IF26 SME Call cut-off 1",
+      "deadline": "2027-03-23",
+      "lead_time_days": 30,
+      "lead_time_note": "Requires full technical, financial and GHG emission avoidance dossier."
+    },
+    {
+      "label": "IF26 SME Call cut-off 2",
+      "deadline": "2027-09-23",
+      "lead_time_days": 30,
+      "lead_time_note": "Requires full technical, financial and GHG emission avoidance dossier."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "any": [
+          { "field": "derived.in_eu", "op": "eq", "value": true },
+          { "field": "company.country", "op": "in", "value": ["IS", "LI", "NO"] }
+        ]
+      },
+      "explain": "Project implemented in an EU Member State, Iceland, Liechtenstein or Norway",
+      "source_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
+      "explain": "Qualifies as a micro, small or medium-sized enterprise",
+      "source_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "independent_sme",
+      "kind": "hard",
+      "test": { "field": "company.corporate_shareholders_25", "op": "eq", "value": false },
+      "explain": "Independent SME not controlled by a larger non-SME enterprise",
+      "source_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "cleantech_focus",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": ["cleantech", "sustainability", "energy"]
+      },
+      "explain": "Net-zero technology, decarbonisation or clean-tech manufacturing project (pure software or service projects are excluded)",
+      "source_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: project CAPEX between EUR 2.5m and EUR 20m and quantified greenhouse gas emission avoidance are not yet modelled in the profile."
+}

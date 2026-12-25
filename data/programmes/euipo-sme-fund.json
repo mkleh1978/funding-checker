@@ -1,0 +1,53 @@
+{
+  "id": "euipo-sme-fund",
+  "name": "EUIPO Ideas Powered for Business SME Fund",
+  "provider": "European Union Intellectual Property Office (EUIPO)",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://www.euipo.europa.eu/en/sme-corner/sme-fund",
+  "completeness": "reviewed",
+  "status": "to_confirm",
+  "status_note": "The 2026 SME Fund closed on 4 December 2026. EUIPO is preparing the 2027 edition; check the official portal for opening dates and updated voucher ceilings.",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 3500,
+    "currency": "EUR",
+    "rate": 0.75,
+    "notes": "2026 voucher ceilings: up to EUR 3,500 for patents (75% or 50%), EUR 700 for trademarks and designs (75%), EUR 1,620 for IP Scan (90%), EUR 1,500 for plant varieties (75%)."
+  },
+  "calls": [
+    {
+      "label": "2027 edition (in preparation)",
+      "deadline": null,
+      "lead_time_note": "First-come, first-served vouchers once the annual window opens."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "any": [
+          { "field": "derived.in_eu", "op": "eq", "value": true },
+          { "field": "company.country", "op": "eq", "value": "UA" }
+        ]
+      },
+      "explain": "Established in an EU Member State or Ukraine",
+      "source_url": "https://www.euipo.europa.eu/en/sme-corner/sme-fund",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
+      "explain": "Meets the EU definition of a micro, small or medium-sized enterprise",
+      "source_url": "https://www.euipo.europa.eu/en/sme-corner/sme-fund",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Reimburses intellectual property registration fees via vouchers. Must apply for the voucher before filing the trademark, design or patent."
+}

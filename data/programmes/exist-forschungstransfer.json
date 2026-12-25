@@ -1,0 +1,108 @@
+{
+  "id": "exist-forschungstransfer",
+  "name": "EXIST-Forschungstransfer (Phase I)",
+  "provider": "BMWE / Projektträger Jülich",
+  "level": "national",
+  "region": "DE",
+  "official_url": "https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-FORSCHUNGSTRANSFER/exist-forschungstransfer.html",
+  "completeness": "reviewed",
+  "status": "open",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 250000,
+    "currency": "EUR",
+    "notes": "Personnel funding for up to 4 FTE (up to 3 researchers plus 1 business specialist) for 18 months (up to 36 months for exceptional technical risk) plus up to EUR 250,000 for materials, equipment and coaching."
+  },
+  "calls": [
+    {
+      "label": "Spring cut-off 2027",
+      "deadline": "2027-03-31",
+      "lead_time_days": 30,
+      "requires": ["host_institution_submission"],
+      "lead_time_note": "Submitted through the host university or public research institution."
+    },
+    {
+      "label": "Summer cut-off 2027",
+      "deadline": "2027-08-31",
+      "lead_time_days": 30,
+      "requires": ["host_institution_submission"],
+      "lead_time_note": "Submitted through the host university or public research institution."
+    },
+    {
+      "label": "Autumn cut-off 2027",
+      "deadline": "2027-11-30",
+      "lead_time_days": 30,
+      "requires": ["host_institution_submission"],
+      "lead_time_note": "Submitted through the host university or public research institution."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "DE" },
+      "explain": "Spin-off planned in Germany via a German university or research institution",
+      "source_url": "https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-FORSCHUNGSTRANSFER/exist-forschungstransfer.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "not_founded_yet",
+      "kind": "hard",
+      "test": { "field": "company.founded", "op": "eq", "value": false },
+      "explain": "Company must not be incorporated yet during Phase I application",
+      "source_url": "https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-FORSCHUNGSTRANSFER/exist-forschungstransfer.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "university_host",
+      "kind": "hard",
+      "test": { "field": "founders.university_host", "op": "eq", "value": true },
+      "explain": "Application is submitted and hosted by a German university or public research institution",
+      "changeable": true,
+      "near_miss_hint": "Partner with a German university or public research institution to host and submit the Phase I application.",
+      "source_url": "https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-FORSCHUNGSTRANSFER/exist-forschungstransfer.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "team_size",
+      "kind": "hard",
+      "test": { "field": "founders.count", "op": "lte", "value": 4 },
+      "explain": "Founding research team of up to four funded positions (up to three researchers and one business role)",
+      "source_url": "https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-FORSCHUNGSTRANSFER/exist-forschungstransfer.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd_activity",
+      "kind": "hard",
+      "test": { "field": "project.rd_activity", "op": "eq", "value": true },
+      "explain": "High-risk research-based development project requiring proof of technical feasibility",
+      "source_url": "https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-FORSCHUNGSTRANSFER/exist-forschungstransfer.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_prior_exist",
+      "kind": "hard",
+      "test": {
+        "field": "funding.prior_programmes",
+        "op": "contains_none",
+        "value": ["exist-gruendungsstipendium", "exist-forschungstransfer"]
+      },
+      "explain": "No prior EXIST-Gründungsstipendium or EXIST-Forschungstransfer funding for this project",
+      "source_url": "https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-FORSCHUNGSTRANSFER/exist-forschungstransfer.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Phase II adds up to EUR 180,000 (75% grant) after incorporation in the form of a capital company. Competitive selection by an expert jury."
+}

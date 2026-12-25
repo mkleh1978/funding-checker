@@ -150,6 +150,34 @@ describe("derived facts", () => {
         .sme_class,
     ).toBe("small");
   });
+  it("derives EU, widening, and EIT RIS membership cleanly", () => {
+    const de = derive({ company: { country: "DE" } }, TODAY);
+    expect(de.in_eu).toBe(true);
+    expect(de.in_eu_or_associated).toBe(true);
+    expect(de.in_widening_country).toBe(false);
+    expect(de.in_eit_ris_country).toBe(false);
+
+    const pl = derive({ company: { country: "PL" } }, TODAY);
+    expect(pl.in_eu).toBe(true);
+    expect(pl.in_widening_country).toBe(true);
+    expect(pl.in_eit_ris_country).toBe(true);
+
+    const es = derive({ company: { country: "ES" } }, TODAY);
+    expect(es.in_eu).toBe(true);
+    expect(es.in_widening_country).toBe(false);
+    expect(es.in_eit_ris_country).toBe(true);
+
+    const ua = derive({ company: { country: "UA" } }, TODAY);
+    expect(ua.in_eu).toBe(false);
+    expect(ua.in_eu_or_associated).toBeUndefined();
+    expect(ua.in_widening_country).toBeUndefined();
+
+    const us = derive({ company: { country: "US" } }, TODAY);
+    expect(us.in_eu).toBe(false);
+    expect(us.in_eu_or_associated).toBe(false);
+    expect(us.in_widening_country).toBe(false);
+    expect(us.in_eit_ris_country).toBe(false);
+  });
   it("computes de minimis headroom", () => {
     expect(derive({ funding: { de_minimis_received_eur: 25000 } }, TODAY).de_minimis_headroom_eur).toBe(
       275000,

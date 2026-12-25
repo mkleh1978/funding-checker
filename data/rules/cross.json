@@ -10,20 +10,95 @@
       "verified_at": "2026-12-25"
     },
     {
+      "id": "exist_tracks_exclusion",
+      "type": "exclusion",
+      "programmes": ["exist-gruendungsstipendium", "exist-forschungstransfer"],
+      "explain": "EXIST-Gründungsstipendium and EXIST-Forschungstransfer cannot both be drawn for the same spin-off project. Teams choose the track matching their technical risk and research intensity.",
+      "source_url": "https://www.exist.de/EXIST/Navigation/DE/Gruendungsfoerderung/EXIST-FORSCHUNGSTRANSFER/exist-forschungstransfer.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25"
+    },
+    {
       "id": "concurrent_stipends_non_combinable",
       "type": "non_combinable",
-      "programmes": ["exist-gruendungsstipendium", "sibb-incubator", "berliner-startup-stipendium", "innofounder-hh"],
-      "explain": "Full-time founder stipends (EXIST, Berliner Startup Stipendium / SIBB, InnoFounder) require full-time dedication to one funded programme and cannot be drawn concurrently.",
+      "programmes": [
+        "exist-gruendungsstipendium",
+        "exist-forschungstransfer",
+        "sibb-incubator",
+        "berliner-startup-stipendium",
+        "innofounder-hh"
+      ],
+      "explain": "Full-time German founder stipends and EXIST research transfer positions require full-time dedication to one funded programme and cannot be drawn concurrently.",
       "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "eic_growth_sequence",
+      "type": "sequence",
+      "programmes": [
+        "eic-pathfinder-open",
+        "eic-transition",
+        "eic-pre-accelerator",
+        "eic-accelerator",
+        "eic-step-scale-up"
+      ],
+      "order": [
+        "eic-pathfinder-open",
+        "eic-transition",
+        "eic-pre-accelerator",
+        "eic-accelerator",
+        "eic-step-scale-up"
+      ],
+      "explain": "European Innovation Council progression: early research (Pathfinder) leads to lab-to-market validation (Transition or Pre-Accelerator in widening countries), then single-SME commercialisation (EIC Accelerator) and EUR 10m to EUR 30m equity scaling (EIC STEP Scale Up).",
+      "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "aws_austria_sequence",
+      "type": "sequence",
+      "programmes": ["aws-preseed-at", "aws-seedfinancing-at"],
+      "order": ["aws-preseed-at", "aws-seedfinancing-at"],
+      "explain": "In Austria, teams typically use aws Preseed before or within 6 months of incorporation and transition to aws Seedfinancing once incorporated and scaling.",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "bpifrance_france_sequence",
+      "type": "sequence",
+      "programmes": ["bpifrance-bourse-french-tech", "bpifrance-ilab"],
+      "order": ["bpifrance-bourse-french-tech", "bpifrance-ilab"],
+      "explain": "In France, early-stage teams often begin with Bourse French Tech (or Émergence) during the first year for feasibility before competing for the larger i-Lab Deep Tech grant.",
+      "source_url": "https://www.bpifrance.fr/catalogue-offres/soutien-a-linnovation/bourse-french-tech",
       "source_status": "official",
       "verified_at": "2026-12-25"
     },
     {
       "id": "berlin_stipend_then_rd_grant",
       "type": "sequence",
-      "programmes": ["sibb-incubator", "berliner-startup-stipendium", "exist-gruendungsstipendium", "profit-fruehphase-be", "zim", "eic-accelerator"],
-      "order": ["exist-gruendungsstipendium", "sibb-incubator", "berliner-startup-stipendium", "profit-fruehphase-be", "zim", "eic-accelerator"],
-      "explain": "Typical sequence for German tech startups: begin with a pre-revenue founder stipend (EXIST or Berlin Startup Scholarship), then move into a project or early-stage R&D grant (Pro FIT, ZIM, or EIC Accelerator).",
+      "programmes": [
+        "sibb-incubator",
+        "berliner-startup-stipendium",
+        "exist-gruendungsstipendium",
+        "exist-forschungstransfer",
+        "profit-fruehphase-be",
+        "zim",
+        "kmu-innovativ",
+        "eic-accelerator"
+      ],
+      "order": [
+        "exist-gruendungsstipendium",
+        "exist-forschungstransfer",
+        "sibb-incubator",
+        "berliner-startup-stipendium",
+        "profit-fruehphase-be",
+        "zim",
+        "kmu-innovativ",
+        "eic-accelerator"
+      ],
+      "explain": "Typical sequence for German tech startups: begin with a pre-revenue founder stipend or EXIST research transfer, then move into early-stage or R&D grants (Pro FIT, ZIM, KMU-innovativ, or EIC Accelerator).",
       "source_url": "https://www.berlin.de/sen/wirtschaft/gruenden-und-foerdern/gruendungs-und-startup-foerderung/finanzielle-foerderung/zuschuesse/20260420_eng_uebersicht_berlinde_final.pdf",
       "source_status": "official",
       "verified_at": "2026-12-25"
@@ -31,9 +106,9 @@
     {
       "id": "hamburg_stipend_then_rampup",
       "type": "sequence",
-      "programmes": ["innofounder-hh", "innorampup-hh", "zim", "eic-accelerator"],
-      "order": ["innofounder-hh", "innorampup-hh", "zim", "eic-accelerator"],
-      "explain": "In Hamburg, startups typically use InnoFounder in the first year (up to 12 months old), then apply to InnoRampUp (under 24 months old), and scale into federal ZIM or EU EIC grants.",
+      "programmes": ["innofounder-hh", "innorampup-hh", "zim", "kmu-innovativ", "eic-accelerator"],
+      "order": ["innofounder-hh", "innorampup-hh", "zim", "kmu-innovativ", "eic-accelerator"],
+      "explain": "In Hamburg, startups typically use InnoFounder in the first year (up to 12 months old), then apply to InnoRampUp (under 24 months old), and scale into federal ZIM, KMU-innovativ or EU EIC grants.",
       "source_url": "https://ifbhh.de/api/services/document/590",
       "source_status": "official",
       "verified_at": "2026-12-25"
@@ -41,8 +116,24 @@
     {
       "id": "forschungszulage_parallel_note",
       "type": "sequence",
-      "programmes": ["forschungszulage", "zim", "profit-fruehphase-be", "innorampup-hh", "eurostars", "eic-accelerator"],
-      "order": ["forschungszulage", "profit-fruehphase-be", "innorampup-hh", "zim", "eurostars", "eic-accelerator"],
+      "programmes": [
+        "forschungszulage",
+        "zim",
+        "kmu-innovativ",
+        "profit-fruehphase-be",
+        "innorampup-hh",
+        "eurostars",
+        "eic-accelerator"
+      ],
+      "order": [
+        "forschungszulage",
+        "profit-fruehphase-be",
+        "innorampup-hh",
+        "zim",
+        "kmu-innovativ",
+        "eurostars",
+        "eic-accelerator"
+      ],
       "explain": "Forschungszulage can run alongside grants from the first R&D euro, provided the same R&D expenses are not double-funded above state-aid limits.",
       "source_url": "https://www.ihk.de/regensburg/fachthemen/innovation/foerderprogramme-fuer-innovationen/steuerliche-forschungsfoerderung-forschungszulage--4824522",
       "source_status": "secondary",

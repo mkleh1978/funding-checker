@@ -1,0 +1,100 @@
+{
+  "id": "cdti-neotec-es",
+  "name": "CDTI NEOTEC",
+  "provider": "CDTI (Centro para el Desarrollo Tecnológico y la Innovación)",
+  "level": "national",
+  "region": "ES",
+  "official_url": "https://www.cdti.es/ayudas/programa-neotec",
+  "completeness": "draft",
+  "status": "upcoming",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 325000,
+    "currency": "EUR",
+    "rate": 0.7,
+    "notes": "Up to 70% grant capped at EUR 250,000, or up to 85% capped at EUR 325,000 if hiring at least one PhD researcher. Minimum eligible project budget is EUR 175,000."
+  },
+  "calls": [
+    {
+      "label": "2026 call",
+      "opens_at": "2026-04-14",
+      "deadline": "2026-05-14"
+    },
+    {
+      "label": "Annual 2027 call (expected spring 2027)",
+      "deadline": null,
+      "lead_time_note": "Annual competitive call typically open for one month in spring."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "ES" },
+      "explain": "Technology-based company incorporated in Spain",
+      "source_url": "https://www.cdti.es/ayudas/programa-neotec",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "founded",
+      "kind": "hard",
+      "test": { "field": "company.founded", "op": "eq", "value": true },
+      "explain": "Company is incorporated",
+      "source_url": "https://www.cdti.es/ayudas/programa-neotec",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "small_enterprise",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small"] },
+      "explain": "Qualifies as an innovative small or micro enterprise",
+      "source_url": "https://www.cdti.es/ayudas/programa-neotec",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_window",
+      "kind": "hard",
+      "when": { "field": "company.founded", "op": "eq", "value": true },
+      "test": {
+        "all": [
+          { "field": "derived.age_months", "op": "gte", "value": 6 },
+          { "field": "derived.age_months", "op": "lte", "value": 36 }
+        ]
+      },
+      "explain": "Incorporated between six months and three years before the call closing date",
+      "source_url": "https://www.cdti.es/ayudas/programa-neotec",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "min_share_capital",
+      "kind": "hard",
+      "test": { "field": "funding.equity_eur", "op": "gte", "value": 20000 },
+      "explain": "Minimum paid-in share capital (including share premium) of EUR 20,000",
+      "changeable": true,
+      "near_miss_hint": "Increase paid-in share capital (or share premium) to at least EUR 20,000 before the call deadline.",
+      "source_url": "https://www.cdti.es/ayudas/programa-neotec",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd_activity",
+      "kind": "hard",
+      "test": { "field": "project.rd_activity", "op": "eq", "value": true },
+      "explain": "Business plan centred on own proprietary technology and R&D",
+      "source_url": "https://www.cdti.es/ayudas/programa-neotec",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: also requires not having distributed profits, not being listed, and a minimum project budget of EUR 175,000. NEOTEC Women Entrepreneurs track reserves dedicated budget for women-led startups."
+}

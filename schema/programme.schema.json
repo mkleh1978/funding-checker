@@ -34,7 +34,7 @@
       "additionalProperties": false,
       "required": ["type"],
       "properties": {
-        "type": { "enum": ["grant", "stipend", "tax_credit", "investor_grant", "grant_and_loan"] },
+        "type": { "enum": ["grant", "stipend", "tax_credit", "investor_grant", "grant_and_loan", "equity"] },
         "max_amount": { "type": "number", "minimum": 0 },
         "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
         "rate": { "type": "number", "minimum": 0, "maximum": 1 },

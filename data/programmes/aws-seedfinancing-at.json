@@ -1,0 +1,80 @@
+{
+  "id": "aws-seedfinancing-at",
+  "name": "aws Seedfinancing (Deep Tech & Innovative Solutions)",
+  "provider": "Austria Wirtschaftsservice (aws)",
+  "level": "national",
+  "region": "AT",
+  "official_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+  "completeness": "draft",
+  "status": "to_confirm",
+  "status_note": "Modelled on the 2024 to 2026 aws guidelines. aws has announced updated 2027 to 2029 guidelines; confirm exact rates and repayment triggers once published.",
+  "benefit": {
+    "type": "grant_and_loan",
+    "max_amount": 1000000,
+    "currency": "EUR",
+    "rate": 0.8,
+    "notes": "Deep Tech: up to EUR 889,000 (EUR 1,000,000 at 90% with Gender Bonus), conditionally repayable on profit or exit. Innovative Solutions: up to EUR 356,000 (EUR 400,000 at 90% with Gender Bonus), non-repayable."
+  },
+  "calls": [
+    {
+      "label": "Continuous (periodic jury meetings)",
+      "deadline": null,
+      "lead_time_note": "Submitted via aws Fördermanager."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "AT" },
+      "explain": "Registered office in Austria",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "founded",
+      "kind": "hard",
+      "test": { "field": "company.founded", "op": "eq", "value": true },
+      "explain": "Company is incorporated as a commercial enterprise",
+      "changeable": true,
+      "near_miss_hint": "Incorporate the company in Austria (GmbH or FlexCo) before applying for Seedfinancing, or apply to aws Preseed first.",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "small_enterprise",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small"] },
+      "explain": "Qualifies as a micro or small enterprise",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_max",
+      "kind": "hard",
+      "test": { "field": "derived.age_months", "op": "lte", "value": 60 },
+      "explain": "Company is at most five years old (54 months at application for Deep Tech)",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "independent",
+      "kind": "hard",
+      "test": { "field": "company.corporate_shareholders_25", "op": "eq", "value": false },
+      "explain": "Independent enterprise not linked to a large corporate shareholder",
+      "source_url": "https://www.aws.at/en/aws-preseed-seedfinancing/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: Deep Tech track requires a capital company (e.g. GmbH or FlexCo) and carries conditional repayment upon profit or exit; confirm 2027 to 2029 guideline details once published."
+}

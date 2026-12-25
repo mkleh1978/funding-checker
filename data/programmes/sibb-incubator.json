@@ -51,17 +51,18 @@
       "id": "residence",
       "kind": "hard",
       "test": {
-        "field": "founders.residence_state",
-        "op": "eq",
-        "value": "BE"
+        "all": [
+          { "field": "company.country", "op": "eq", "value": "DE" },
+          { "field": "founders.residence_state", "op": "eq", "value": "BE" }
+        ]
       },
-      "explain": "Founders have their main residence in Berlin at programme start",
+      "explain": "Startup based in Germany and founders have their main residence in Berlin at programme start",
       "changeable": true,
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Register the founders' main residence in Berlin before programme start."
+      "near_miss_hint": "Register the startup and founders' main residence in Berlin before programme start."
     },
     {
       "id": "no_revenue",

@@ -1,0 +1,62 @@
+{
+  "id": "eu-life-programme",
+  "name": "EU LIFE Programme (Environment, Climate & Clean Energy)",
+  "provider": "European Commission (CINEA)",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://cinea.ec.europa.eu/programmes/life_en",
+  "completeness": "draft",
+  "status": "open",
+  "benefit": {
+    "type": "grant",
+    "rate": 0.6,
+    "currency": "EUR",
+    "notes": "Up to 60% co-financing for Standard Action Projects (up to 67% to 75% for priority nature habitats and up to 95% for Clean Energy Transition coordination actions)."
+  },
+  "calls": [
+    {
+      "label": "Annual LIFE calls",
+      "deadline": null,
+      "lead_time_note": "Annual call topics and cut-offs are published on the EU Funding and Tenders Portal."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": { "field": "derived.in_eu_or_associated", "op": "eq", "value": true },
+      "explain": "Established in an EU Member State or LIFE associated country",
+      "source_url": "https://cinea.ec.europa.eu/programmes/life_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "legal_entity",
+      "kind": "hard",
+      "test": { "field": "company.founded", "op": "eq", "value": true },
+      "explain": "Registered as a legal entity (natural persons are not eligible)",
+      "changeable": true,
+      "near_miss_hint": "Incorporate the startup as a legal entity before submitting a LIFE proposal.",
+      "source_url": "https://cinea.ec.europa.eu/programmes/life_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "climate_focus",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": ["sustainability", "cleantech", "energy"]
+      },
+      "explain": "Addresses circular economy, biodiversity, climate mitigation and adaptation, or clean energy transition",
+      "source_url": "https://cinea.ec.europa.eu/programmes/life_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: specific call topics, co-financing rates and consortium requirements vary across LIFE sub-programmes. Includes LIFE Close-to-Market support for startups commercialising green solutions."
+}

@@ -23,6 +23,7 @@ One JSON file per programme in `data/programmes/`, validated against `schema/pro
 | `when` | Optional condition. If false, the criterion does not apply and passes |
 | `explain` | The requirement in one plain sentence, shown to the founder |
 | `changeable` | `true` if the founder could change the fact (basis for near-miss hints) |
+| `near_miss_hint` | Actionable hint shown when a changeable hard criterion fails |
 | `source_url` | Page the rule was read from |
 | `source_quote` | Short quote in the original language, under 15 words |
 | `source_status` | `official`, `secondary` or `unverified` |
@@ -53,6 +54,7 @@ A missing field always evaluates to unknown.
 | `founders.residence_state` | Land code | |
 | `founders.university_host` | boolean | A university or research institution hosts the team |
 | `founders.max_years_since_degree` | number | Longest time since graduation in the team |
+| `founders.qualifications` | string[] | `doctorate`, `graduate`, `vocational`, `student` |
 | `founders.women_led` | boolean | Optional question |
 | `founders.enrolled_students` | boolean | |
 | `founders.permanent_employment` | boolean | Any founder still in a permanent job |
@@ -60,6 +62,7 @@ A missing field always evaluates to unknown.
 | `project.maturity` | `idea`, `prototype`, `pilot`, `market` | |
 | `project.trl` | 1 to 9 | Self-assessed |
 | `project.rd_activity` | boolean | |
+| `project.annual_rd_spend_eur` | number | Optional, used for Forschungszulage estimate |
 | `project.foreign_partner_countries` | number | Partner countries other than the company's own |
 | `project.consortium_partners` | number | Independent partners including the company |
 | `project.builds_on_eu_project` | boolean | |
@@ -73,12 +76,15 @@ A missing field always evaluates to unknown.
 | --- | --- |
 | `derived.age_months` | Registration date to the programme's `age_reference_date`, or to `today` |
 | `derived.sme_class` | `micro`, `small`, `medium`, `large`; unknown without headcount and money figures or with a corporate shareholder |
+| `derived.in_eu` | `true` for the 27 EU Member States, `false` otherwise |
 | `derived.in_eu_or_associated` | EU members true; unconfirmed associated countries unknown; others false |
+| `derived.in_widening_country` | Horizon Europe WIDERA EU-15 widening members true; other EU members false; unconfirmed associated countries unknown |
+| `derived.in_eit_ris_country` | EIT RIS EU-17 members (widening EU-15 plus ES, IT) true; other EU members false; unconfirmed associated countries unknown |
 | `derived.de_minimis_headroom_eur` | Ceiling minus funding received |
 
 ## Tags in use
 
-`ai`, `trustworthy-ai`, `cybersecurity`, `deep-tech`, `technology`, `software`, `digital`, `creative`, `sustainability`, `games`, `xr`, `fintech`. Add new tags here before using them in a rule.
+`ai`, `trustworthy-ai`, `cybersecurity`, `deep-tech`, `technology`, `software`, `digital`, `creative`, `sustainability`, `cleantech`, `energy`, `biotech`, `health`, `mobility`, `agritech`, `games`, `xr`, `fintech`. Add new tags here before using them in a rule.
 
 ## Example
 

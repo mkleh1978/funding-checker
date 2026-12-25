@@ -1,0 +1,59 @@
+{
+  "id": "bpifrance-bourse-french-tech",
+  "name": "Bourse French Tech & Émergence",
+  "provider": "Bpifrance",
+  "level": "national",
+  "region": "FR",
+  "official_url": "https://www.bpifrance.fr/catalogue-offres/soutien-a-linnovation/bourse-french-tech",
+  "completeness": "reviewed",
+  "status": "open",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 90000,
+    "currency": "EUR",
+    "rate": 0.7,
+    "de_minimis": true,
+    "notes": "Up to EUR 30,000 (standard Bourse French Tech) or up to EUR 90,000 (Bourse French Tech Émergence for Deep Tech startups), covering 50% to 70% of eligible feasibility and early R&D costs."
+  },
+  "calls": [
+    {
+      "label": "Continuous intake",
+      "deadline": null,
+      "lead_time_note": "Apply through your regional Bpifrance office."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "FR" },
+      "explain": "Company created or being created in France",
+      "source_url": "https://www.bpifrance.fr/catalogue-offres/soutien-a-linnovation/bourse-french-tech",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_max",
+      "kind": "hard",
+      "test": { "field": "derived.age_months", "op": "lt", "value": 12 },
+      "explain": "Pre-incorporation project or company incorporated for less than one year",
+      "source_url": "https://www.bpifrance.fr/catalogue-offres/soutien-a-linnovation/bourse-french-tech",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "when": { "field": "company.founded", "op": "eq", "value": true },
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
+      "explain": "Meets the EU SME definition",
+      "source_url": "https://www.bpifrance.fr/catalogue-offres/soutien-a-linnovation/bourse-french-tech",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Covers feasibility studies, prototyping, IP analysis and early R&D. Émergence track (up to EUR 90,000) specifically targets Deep Tech projects."
+}

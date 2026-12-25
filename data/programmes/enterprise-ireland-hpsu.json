@@ -1,0 +1,56 @@
+{
+  "id": "enterprise-ireland-hpsu",
+  "name": "Enterprise Ireland HPSU (Feasibility, PSSF & iHPSU)",
+  "provider": "Enterprise Ireland",
+  "level": "national",
+  "region": "IE",
+  "official_url": "https://www.enterprise-ireland.com/en/supports/start-a-business/high-potential-start-ups",
+  "completeness": "draft",
+  "status": "open",
+  "benefit": {
+    "type": "grant_and_loan",
+    "max_amount": 1200000,
+    "currency": "EUR",
+    "notes": "Staged support: HPSU Feasibility Grant up to EUR 30,000 (70%), Pre-Seed Start Fund (PSSF) EUR 50,000 to EUR 100,000 convertible loan note, and Innovative HPSU co-funded equity up to EUR 1.2m."
+  },
+  "calls": [
+    {
+      "label": "Continuous intake",
+      "deadline": null,
+      "lead_time_note": "Engage with an Enterprise Ireland Development Adviser before applying."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "country",
+      "kind": "hard",
+      "test": { "field": "company.country", "op": "eq", "value": "IE" },
+      "explain": "Headquartered and controlled in Ireland",
+      "source_url": "https://www.enterprise-ireland.com/en/supports/start-a-business/high-potential-start-ups",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_max",
+      "kind": "hard",
+      "test": { "field": "derived.age_months", "op": "lt", "value": 60 },
+      "explain": "Startup less than five years old",
+      "source_url": "https://www.enterprise-ireland.com/en/supports/start-a-business/high-potential-start-ups",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "commercial_maturity",
+      "kind": "soft",
+      "test": { "field": "project.maturity", "op": "in", "value": ["prototype", "pilot", "market"] },
+      "explain": "Developing a new or innovative product or service for international markets",
+      "source_url": "https://www.enterprise-ireland.com/en/supports/start-a-business/high-potential-start-ups",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Draft rule set: HPSU status requires export orientation and the potential to create 10 jobs and EUR 1m in sales within three years; iHPSU equity requires matching private investment."
+}

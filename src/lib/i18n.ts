@@ -1,20 +1,40 @@
 export type Locale = "de" | "en";
 
 export const COUNTRIES: { code: string; label: Record<Locale, string> }[] = [
+  // 27 EU Member States
   { code: "DE", label: { de: "Deutschland", en: "Germany" } },
+  { code: "AT", label: { de: "Österreich", en: "Austria" } },
   { code: "FR", label: { de: "Frankreich", en: "France" } },
+  { code: "NL", label: { de: "Niederlande", en: "Netherlands" } },
+  { code: "ES", label: { de: "Spanien", en: "Spain" } },
+  { code: "DK", label: { de: "Dänemark", en: "Denmark" } },
   { code: "SE", label: { de: "Schweden", en: "Sweden" } },
   { code: "FI", label: { de: "Finnland", en: "Finland" } },
-  { code: "NL", label: { de: "Niederlande", en: "Netherlands" } },
-  { code: "AT", label: { de: "Österreich", en: "Austria" } },
+  { code: "IE", label: { de: "Irland", en: "Ireland" } },
   { code: "BE", label: { de: "Belgien", en: "Belgium" } },
-  { code: "DK", label: { de: "Dänemark", en: "Denmark" } },
-  { code: "ES", label: { de: "Spanien", en: "Spain" } },
+  { code: "BG", label: { de: "Bulgarien", en: "Bulgaria" } },
+  { code: "CY", label: { de: "Zypern", en: "Cyprus" } },
+  { code: "CZ", label: { de: "Tschechien", en: "Czechia" } },
+  { code: "EE", label: { de: "Estland", en: "Estonia" } },
+  { code: "GR", label: { de: "Griechenland", en: "Greece" } },
+  { code: "HR", label: { de: "Kroatien", en: "Croatia" } },
+  { code: "HU", label: { de: "Ungarn", en: "Hungary" } },
   { code: "IT", label: { de: "Italien", en: "Italy" } },
+  { code: "LT", label: { de: "Litauen", en: "Lithuania" } },
+  { code: "LU", label: { de: "Luxemburg", en: "Luxembourg" } },
+  { code: "LV", label: { de: "Lettland", en: "Latvia" } },
+  { code: "MT", label: { de: "Malta", en: "Malta" } },
   { code: "PL", label: { de: "Polen", en: "Poland" } },
+  { code: "PT", label: { de: "Portugal", en: "Portugal" } },
+  { code: "RO", label: { de: "Rumänien", en: "Romania" } },
+  { code: "SI", label: { de: "Slowenien", en: "Slovenia" } },
+  { code: "SK", label: { de: "Slowakei", en: "Slovakia" } },
+  // Associated / EEA / Non-EU
   { code: "CH", label: { de: "Schweiz (assoziiert, Status unbestätigt)", en: "Switzerland (associated, unconfirmed)" } },
   { code: "GB", label: { de: "Vereinigtes Königreich (assoziiert, Status unbestätigt)", en: "United Kingdom (associated, unconfirmed)" } },
-  { code: "NO", label: { de: "Norwegen (assoziiert, Status unbestätigt)", en: "Norway (associated, unconfirmed)" } },
+  { code: "NO", label: { de: "Norwegen (EWR / assoziiert, Status unbestätigt)", en: "Norway (EEA / associated, unconfirmed)" } },
+  { code: "IS", label: { de: "Island (EWR / assoziiert, Status unbestätigt)", en: "Iceland (EEA / associated, unconfirmed)" } },
+  { code: "UA", label: { de: "Ukraine (assoziiert, Status unbestätigt)", en: "Ukraine (associated, unconfirmed)" } },
   { code: "US", label: { de: "USA (außerhalb EU)", en: "United States (outside EU)" } },
 ];
 
@@ -46,7 +66,13 @@ export const PROJECT_TAGS: { id: string; label: Record<Locale, string> }[] = [
   { id: "software", label: { de: "Software", en: "Software" } },
   { id: "digital", label: { de: "Digitales Geschäftsmodell", en: "Digital business model" } },
   { id: "fintech", label: { de: "FinTech", en: "FinTech" } },
+  { id: "cleantech", label: { de: "CleanTech / Klimaschutz", en: "CleanTech / Net-zero" } },
+  { id: "energy", label: { de: "Energie", en: "Energy" } },
   { id: "sustainability", label: { de: "Nachhaltigkeit", en: "Sustainability" } },
+  { id: "biotech", label: { de: "Biotechnologie", en: "Biotechnology" } },
+  { id: "health", label: { de: "Gesundheit / MedTech", en: "Health / MedTech" } },
+  { id: "mobility", label: { de: "Mobilität", en: "Mobility" } },
+  { id: "agritech", label: { de: "Agrar- und Ernährungstechnologie", en: "AgriFood tech" } },
   { id: "creative", label: { de: "Kreativwirtschaft", en: "Creative industries" } },
   { id: "games", label: { de: "Videospiele", en: "Video games" } },
   { id: "xr", label: { de: "XR und immersive Inhalte", en: "XR and immersive content" } },
@@ -56,7 +82,10 @@ export const PRIOR_PROGRAMMES: { id: string; label: string }[] = [
   { id: "berliner-startup-stipendium", label: "Berliner Startup Stipendium" },
   { id: "sibb-incubator", label: "SIBB Incubator" },
   { id: "exist-gruendungsstipendium", label: "EXIST Gründungsstipendium" },
+  { id: "exist-forschungstransfer", label: "EXIST Forschungstransfer" },
+  { id: "wipano-kmu", label: "WIPANO Patentierung" },
   { id: "innofounder-hh", label: "InnoFounder Hamburg" },
+  { id: "eureka-innowwide", label: "Eureka Innowwide" },
   { id: "vinnova-innovative-startups-2025", label: "Vinnova Innovative Startups (2025)" },
   { id: "business-finland-sprint", label: "Business Finland Sprint" },
   { id: "business-finland-tempo", label: "Business Finland Tempo" },
@@ -67,6 +96,10 @@ export const REQUIREMENT_LABELS: Record<string, Record<Locale, string>> = {
   short_proposal_go: {
     de: "Vorheriges GO für den Kurzantrag erforderlich",
     en: "Requires prior GO on the short proposal",
+  },
+  investor_pre_commitment: {
+    de: "Verbindliche Vorabzusage eines qualifizierten Investors (mind. 20 % der Runde)",
+    en: "Requires signed >=20% pre-commitment from a qualified investor",
   },
   eligibility_letter: {
     de: "Vorheriger Eligibility Letter erforderlich (wöchentliche Stichtage)",
@@ -94,9 +127,9 @@ export interface Copy {
   navWizard: string;
   navResults: string;
   heroTitle: string;
-  heroLead: string;
+  heroLead: (count: number) => string;
   startButton: string;
-  browseAllButton: string;
+  browseAllButton: (count: number) => string;
   howItWorksTitle: string;
   pillar1Title: string;
   pillar1Body: string;
@@ -252,6 +285,7 @@ export interface Copy {
     tax_credit: string;
     investor_grant: string;
     grant_and_loan: string;
+    equity: string;
   };
   emptySection: string;
   footerNote: string;
@@ -266,10 +300,10 @@ export const COPY: Record<Locale, Copy> = {
     navWizard: "Fragebogen",
     navResults: "Ergebnis",
     heroTitle: "In unter fünf Minuten prüfen, für welche Förderprogramme Ihr Startup antragsberechtigt ist",
-    heroLead:
-      "Beantworten Sie bis zu 14 Kernfragen. Eine deterministische Regel-Engine prüft Ihre Angaben gegen 19 kuratierte Programme auf EU-, Bundes- und Landesebene. Jede Bewertung verweist auf die geprüfte Quelle und das Prüfdatum.",
+    heroLead: (count) =>
+      `Beantworten Sie bis zu 14 Kernfragen. Eine deterministische Regel-Engine prüft Ihre Angaben gegen ${count} kuratierte Programme auf EU-, nationaler und regionaler Ebene. Jede Bewertung verweist auf die geprüfte Quelle und das Prüfdatum.`,
     startButton: "Prüfung starten",
-    browseAllButton: "Alle 19 Programme ansehen",
+    browseAllButton: (count) => `Alle ${count} Programme ansehen`,
     howItWorksTitle: "So arbeitet die Prüfung",
     pillar1Title: "Drei klare Zustände",
     pillar1Body:
@@ -282,7 +316,7 @@ export const COPY: Record<Locale, Copy> = {
       "Wenn genau ein veränderbares Kriterium fehlt, zeigt das Programm den konkreten Schritt an, der das Ergebnis ändert.",
     examplesTitle: "Direkt mit einem Beispielprofil testen",
     examplesSub:
-      "Laden Sie eines der fünf geprüften Referenzprofile, um das Ergebnis, die Betragsberechnung und die adaptiven Rückfragen sofort zu sehen.",
+      "Laden Sie eines der geprüften Referenzprofile, um das Ergebnis, die Betragsberechnung und die adaptiven Rückfragen sofort zu sehen.",
     loadExample: "Profil laden",
     wizardStepOf: (s, t) => `Schritt ${s} von ${t}`,
     wizardSkipNote:
@@ -349,7 +383,7 @@ export const COPY: Record<Locale, Copy> = {
       equity: "Eingezahltes Eigenkapital in der Bilanz (EUR, optional)",
     },
     legalForms: {
-      limited_company: "Kapitalgesellschaft (GmbH, UG, Oy, SAS)",
+      limited_company: "Kapitalgesellschaft (GmbH, UG, Oy, SAS, SL)",
       partnership: "Personengesellschaft (GbR, OHG, KG)",
       sole_proprietor: "Einzelunternehmen",
       other: "Sonstige Rechtsform",
@@ -380,7 +414,7 @@ export const COPY: Record<Locale, Copy> = {
     resetProfile: "Neu starten",
     disclaimerTitle: "Hinweis zur Rechtsverbindlichkeit",
     disclaimerBody:
-      "Die Prüfung zeigt an, für welche Programme das Startup auf Basis der gemachten Angaben antragsberechtigt ist. Auf Zuschüsse besteht kein Rechtsanspruch (Ausnahme: steuerliche Forschungszulage). Maßgeblich ist ausschließlich die verlinkte offizielle Förderrichtlinie.",
+      "Die Prüfung zeigt an, für welche Programme das Startup auf Basis der gemachten Angaben antragsberechtigt ist. Auf Zuschüsse besteht kein Rechtsanspruch (Ausnahme: steuerliche Forschungszulage und WBSO). Maßgeblich ist ausschließlich die verlinkte offizielle Förderrichtlinie.",
     verdictEligible: "Auf Basis der Angaben antragsberechtigt",
     verdictNeedsCheck: "Prüfung erforderlich",
     verdictExcluded: "Ausgeschlossen",
@@ -438,10 +472,11 @@ export const COPY: Record<Locale, Copy> = {
       tax_credit: "Steuerliche Förderung",
       investor_grant: "Investorenzuschuss",
       grant_and_loan: "Zuschuss und Darlehen",
+      equity: "Beteiligungskapital",
     },
     emptySection: "Keine Programme in dieser Kategorie.",
     footerNote:
-      "Datenstand des Basisdatensatzes: 25.12.2026. Alle Entscheidungen werden deterministisch im Browser berechnet.",
+      "Datenstand des kuratierten Datensatzes: 25.12.2026. Alle Entscheidungen werden deterministisch im Browser berechnet.",
   },
   en: {
     appName: "Funding Eligibility Checker",
@@ -451,10 +486,10 @@ export const COPY: Record<Locale, Copy> = {
     navWizard: "Questionnaire",
     navResults: "Results",
     heroTitle: "Find out in under five minutes which public funding programmes your startup can apply to",
-    heroLead:
-      "Answer up to 14 core questions. A deterministic rule engine tests your facts against 19 curated EU, national and state programmes. Every verdict links to its source and verification date.",
+    heroLead: (count) =>
+      `Answer up to 14 core questions. A deterministic rule engine tests your facts against ${count} curated EU, national and state programmes. Every verdict links to its source and verification date.`,
     startButton: "Start eligibility check",
-    browseAllButton: "Browse all 19 programmes",
+    browseAllButton: (count) => `Browse all ${count} programmes`,
     howItWorksTitle: "How the check works",
     pillar1Title: "Three explicit states",
     pillar1Body:
@@ -467,7 +502,7 @@ export const COPY: Record<Locale, Copy> = {
       "When exactly one changeable hard criterion fails, the card states the concrete change that flips the verdict.",
     examplesTitle: "Try a reference profile right away",
     examplesSub:
-      "Load one of five tested reference profiles to inspect verdicts, amount estimates, reachable deadlines and adaptive follow-ups.",
+      "Load one of the tested reference profiles to inspect verdicts, amount estimates, reachable deadlines and adaptive follow-ups.",
     loadExample: "Load profile",
     wizardStepOf: (s, t) => `Step ${s} of ${t}`,
     wizardSkipNote:
@@ -534,7 +569,7 @@ export const COPY: Record<Locale, Copy> = {
       equity: "Balance-sheet equity financing (EUR, optional)",
     },
     legalForms: {
-      limited_company: "Limited liability company (GmbH, UG, Oy, SAS)",
+      limited_company: "Limited liability company (GmbH, UG, Oy, SAS, SL)",
       partnership: "Partnership (GbR, OHG, KG)",
       sole_proprietor: "Sole proprietorship",
       other: "Other legal form",
@@ -565,7 +600,7 @@ export const COPY: Record<Locale, Copy> = {
     resetProfile: "Start over",
     disclaimerTitle: "Legal notice",
     disclaimerBody:
-      "Verdicts indicate whether the startup is eligible to apply on the stated facts. Public grants carry no legal entitlement (exception: the tax-based Forschungszulage). Only the linked official programme guideline is binding.",
+      "Verdicts indicate whether the startup is eligible to apply on the stated facts. Public grants carry no legal entitlement (exception: tax-based schemes such as Forschungszulage and WBSO). Only the linked official programme guideline is binding.",
     verdictEligible: "Eligible on stated facts",
     verdictNeedsCheck: "Needs a check",
     verdictExcluded: "Excluded",
@@ -623,9 +658,10 @@ export const COPY: Record<Locale, Copy> = {
       tax_credit: "Tax credit",
       investor_grant: "Investor grant",
       grant_and_loan: "Grant and loan",
+      equity: "Equity",
     },
     emptySection: "No programmes in this category.",
     footerNote:
-      "Seed dataset verified 2026-12-25. All verdicts are computed deterministically in your browser.",
+      "Curated dataset verified 2026-12-25. All verdicts are computed deterministically in your browser.",
   },
 };

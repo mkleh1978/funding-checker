@@ -1,0 +1,57 @@
+{
+  "id": "eic-pre-accelerator",
+  "name": "EIC Pre-Accelerator (Widening)",
+  "provider": "European Innovation Council (EIC / WIDERA)",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pre-accelerator_en",
+  "completeness": "reviewed",
+  "status": "upcoming",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 1000000,
+    "currency": "EUR",
+    "rate": 0.7,
+    "notes": "Lump sum grant of EUR 500,000 to EUR 1,000,000 (70% funding rate) for up to 2 years. 2027 call budget is EUR 40m."
+  },
+  "calls": [
+    {
+      "label": "2027 Widening call",
+      "opens_at": "2027-05-05",
+      "deadline": "2027-11-18"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "widening_country",
+      "kind": "hard",
+      "test": { "field": "derived.in_widening_country", "op": "eq", "value": true },
+      "explain": "Established in one of the 15 Horizon Europe widening EU Member States (or an eligible widening associated country)",
+      "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pre-accelerator_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
+      "explain": "Single deep-tech startup or SME (small mid-caps up to 499 staff may also qualify in select cases)",
+      "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pre-accelerator_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "trl",
+      "kind": "soft",
+      "test": { "field": "project.trl", "op": "gte", "value": 4 },
+      "explain": "Technology validated in lab environment (TRL 4 or higher) preparing for EIC Accelerator or private investment",
+      "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pre-accelerator_en",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Joint EIC and WIDERA pilot designed to prepare deep-tech startups from widening countries (BG, HR, CY, CZ, EE, GR, HU, LV, LT, MT, PL, PT, RO, SK, SI and widening associated countries) for the EIC Accelerator."
+}
