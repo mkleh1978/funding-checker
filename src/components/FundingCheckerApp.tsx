@@ -45,6 +45,19 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
     [programmes, profile, today],
   );
 
+  const euCount = useMemo(
+    () => programmes.filter((p) => p.level === "eu").length,
+    [programmes],
+  );
+  const nationalCountryCount = useMemo(
+    () => new Set(programmes.filter((p) => p.level === "national").map((p) => p.region)).size,
+    [programmes],
+  );
+  const eligibleCount = useMemo(
+    () => results.filter((r) => r.verdict === "eligible").length,
+    [results],
+  );
+
   const handleLoadPreset = (preset: ProfilePreset) => {
     setProfile(preset.profile);
     setToday(preset.today);
@@ -77,16 +90,16 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-slate-900">
-      {/* Top navigation */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-xs print:hidden">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
+      {/* Clean Top Navigation */}
+      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm print:hidden">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => setView("intro")}
-            className="flex items-center gap-2.5 text-left focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-md"
+            className="flex items-center gap-2.5 text-left focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-lg"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-700 text-sm font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-700 text-xs font-bold tracking-tight text-white shadow-xs">
               FC
             </span>
             <div>
@@ -95,7 +108,7 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
             </div>
           </button>
 
-          <nav className="flex items-center gap-1 sm:gap-2" aria-label="Main navigation">
+          <nav className="flex items-center gap-1" aria-label="Main navigation">
             {(
               [
                 { id: "intro", label: t.navStart },
@@ -107,26 +120,37 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
                 key={item.id}
                 type="button"
                 onClick={() => setView(item.id)}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                   view === item.id
                     ? "bg-slate-900 text-white"
-                    : "text-slate-700 hover:bg-slate-100"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.id === "results" && eligibleCount > 0 && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${
+                      view === "results"
+                        ? "bg-emerald-500 text-white"
+                        : "bg-emerald-100 text-emerald-800"
+                    }`}
+                  >
+                    {eligibleCount}
+                  </span>
+                )}
               </button>
             ))}
 
-            <div className="ml-2 flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+            <div className="ml-2 flex items-center rounded-xl border border-slate-200 bg-slate-100/70 p-0.5">
               {(["de", "en"] as const).map((lang) => (
                 <button
                   key={lang}
                   type="button"
                   onClick={() => setLocale(lang)}
                   aria-pressed={locale === lang}
-                  className={`rounded-md px-2 py-1 text-xs font-semibold uppercase transition-colors ${
+                  className={`rounded-lg px-2 py-1 text-[11px] font-semibold uppercase transition-colors ${
                     locale === lang
-                      ? "bg-white text-slate-950 shadow-xs"
+                      ? "bg-white text-slate-950 shadow-2xs"
                       : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
@@ -138,19 +162,19 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
         </div>
       </header>
 
-      {/* Main content */}
-      <main className="flex-1 px-4 py-8 sm:px-6 sm:py-10">
+      {/* Main Content */}
+      <main className="flex-1 px-4 py-7 sm:px-6 sm:py-10">
         {view === "intro" && (
-          <div className="mx-auto max-w-5xl space-y-10">
-            {/* Hero */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 space-y-6 shadow-xs">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900">
+          <div className="mx-auto max-w-5xl space-y-8">
+            {/* Airy Hero */}
+            <section className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 shadow-2xs space-y-7">
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200/80">
                 <Lock className="h-3.5 w-3.5 text-emerald-700" />
                 <span>{t.privacyBadge}</span>
               </div>
 
-              <div className="space-y-3 max-w-3xl">
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 leading-tight">
+              <div className="space-y-3 max-w-2xl">
+                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 leading-[1.15]">
                   {t.heroTitle}
                 </h1>
                 <p className="text-base text-slate-600 leading-relaxed">
@@ -158,11 +182,11 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setView("wizard")}
-                  className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition-colors"
                 >
                   <span>{t.startButton}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -171,66 +195,91 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
                 <button
                   type="button"
                   onClick={() => setView("results")}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-colors"
                 >
-                  <BookOpen className="h-4 w-4 text-slate-600" />
+                  <BookOpen className="h-4 w-4 text-slate-500" />
                   <span>{t.browseAllButton(programmes.length)}</span>
                 </button>
               </div>
-            </section>
 
-            {/* Three pillars */}
-            <section className="space-y-4">
-              <h2 className="text-lg font-semibold text-slate-950">{t.howItWorksTitle}</h2>
-              <div className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-700" />
-                  <h3 className="text-sm font-semibold text-slate-950">{t.pillar1Title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{t.pillar1Body}</p>
+              {/* Clean key numbers strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-100 pt-6">
+                <div>
+                  <div className="font-mono text-2xl font-bold text-slate-950">{programmes.length}</div>
+                  <div className="text-xs text-slate-500">{t.heroStatProgrammes}</div>
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
-                  <FileSearch className="h-5 w-5 text-blue-700" />
-                  <h3 className="text-sm font-semibold text-slate-950">{t.pillar2Title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{t.pillar2Body}</p>
+                <div>
+                  <div className="font-mono text-2xl font-bold text-slate-950">{euCount}</div>
+                  <div className="text-xs text-slate-500">{t.heroStatEu}</div>
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
-                  <Sparkles className="h-5 w-5 text-indigo-700" />
-                  <h3 className="text-sm font-semibold text-slate-950">{t.pillar3Title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{t.pillar3Body}</p>
+                <div>
+                  <div className="font-mono text-2xl font-bold text-slate-950">{nationalCountryCount}</div>
+                  <div className="text-xs text-slate-500">{t.heroStatCountries}</div>
+                </div>
+                <div>
+                  <div className="font-mono text-2xl font-bold text-emerald-700">100%</div>
+                  <div className="text-xs text-slate-500">{t.heroStatPrivacy}</div>
                 </div>
               </div>
             </section>
 
-            {/* Example profiles */}
-            <section className="space-y-4">
-              <div className="space-y-1">
-                <h2 className="text-lg font-semibold text-slate-950">{t.examplesTitle}</h2>
-                <p className="text-xs text-slate-600">{t.examplesSub}</p>
+            {/* Compact 3-Step Strip */}
+            <section className="grid gap-3.5 md:grid-cols-3">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 space-y-2">
+                <CheckCircle2 className="h-5 w-5 text-blue-700" />
+                <h2 className="text-sm font-bold text-slate-950">{t.pillar1Title}</h2>
+                <p className="text-xs text-slate-600 leading-relaxed">{t.pillar1Body}</p>
+              </div>
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 space-y-2">
+                <FileSearch className="h-5 w-5 text-emerald-700" />
+                <h2 className="text-sm font-bold text-slate-950">{t.pillar2Title}</h2>
+                <p className="text-xs text-slate-600 leading-relaxed">{t.pillar2Body}</p>
+              </div>
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-5 space-y-2">
+                <Sparkles className="h-5 w-5 text-indigo-600" />
+                <h2 className="text-sm font-bold text-slate-950">{t.pillar3Title}</h2>
+                <p className="text-xs text-slate-600 leading-relaxed">{t.pillar3Body}</p>
+              </div>
+            </section>
+
+            {/* Clean Example Profiles */}
+            <section className="space-y-3.5">
+              <div>
+                <h2 className="text-base font-bold text-slate-950">{t.examplesTitle}</h2>
+                <p className="text-xs text-slate-500">{t.examplesSub}</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {PROFILE_PRESETS.map((preset) => (
-                  <div
-                    key={preset.id}
-                    className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 space-y-4 hover:border-blue-300 transition-colors"
-                  >
-                    <div className="space-y-1.5">
-                      <h3 className="text-sm font-semibold text-slate-950">
-                        {preset.title[locale]}
-                      </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">
-                        {preset.summary[locale]}
-                      </p>
-                    </div>
+                {PROFILE_PRESETS.map((preset) => {
+                  const regionLabel = preset.profile.company?.state
+                    ? `${preset.profile.company.country}-${preset.profile.company.state}`
+                    : preset.profile.company?.country ?? "EU";
+                  return (
                     <button
+                      key={preset.id}
                       type="button"
                       onClick={() => handleLoadPreset(preset)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-100 transition-colors"
+                      className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 text-left space-y-3 hover:border-blue-400 hover:shadow-xs transition-all focus:outline-none focus:ring-2 focus:ring-blue-600"
                     >
-                      <span>{t.loadExample}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
+                            {regionLabel}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 group-hover:translate-x-0.5 transition-transform">
+                            {t.loadExample}
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </span>
+                        </div>
+                        <h3 className="text-sm font-bold text-slate-950 group-hover:text-blue-800 transition-colors">
+                          {preset.title[locale]}
+                        </h3>
+                        <p className="text-xs text-slate-500 leading-relaxed">
+                          {preset.summary[locale]}
+                        </p>
+                      </div>
                     </button>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           </div>
@@ -241,6 +290,7 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
             locale={locale}
             profile={profile}
             today={today}
+            results={results}
             onChange={setProfile}
             onFinish={handleFinishWizard}
             onBackToStart={() => setView("intro")}
@@ -265,9 +315,9 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white px-4 py-5 text-xs text-slate-500 print:hidden">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
+      {/* Minimal Footer */}
+      <footer className="border-t border-slate-200/80 bg-white px-4 py-4 text-xs text-slate-500 print:hidden">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2">
           <span>{t.footerNote}</span>
           <span>{t.privacyBadge}</span>
         </div>

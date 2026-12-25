@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Clock,
   ExternalLink,
   HelpCircle,
   Sparkles,
@@ -42,34 +41,34 @@ function CriterionRow({
   const isFail = criterion.result === false && criterion.kind === "hard";
 
   return (
-    <li className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-xs space-y-1.5">
+    <li className="flex flex-col gap-1.5 rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-2.5 text-xs">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="flex items-start gap-2">
+        <div className="flex items-start gap-2 min-w-0">
           {isPass ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
           ) : isFail ? (
-            <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-700" />
+            <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           ) : (
-            <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+            <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           )}
-          <div>
+          <div className="min-w-0">
             <p className="font-medium text-slate-900">{criterion.explain}</p>
             {criterion.source_quote && (
-              <p className="mt-0.5 italic text-slate-600">&ldquo;{criterion.source_quote}&rdquo;</p>
+              <p className="mt-0.5 italic text-slate-500">&ldquo;{criterion.source_quote}&rdquo;</p>
             )}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[11px] text-slate-700">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <span className="rounded-md bg-white border border-slate-200 px-1.5 py-0.5 text-[11px] text-slate-600">
             {criterion.kind === "hard" ? t.cardHard : t.cardSoft}
           </span>
           <span
-            className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+            className={`rounded-md px-1.5 py-0.5 text-[11px] font-medium ${
               criterion.source_status === "official"
-                ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                ? "bg-emerald-50 text-emerald-800"
                 : criterion.source_status === "secondary"
-                  ? "bg-amber-50 text-amber-800 border border-amber-200"
-                  : "bg-slate-100 text-slate-700 border border-slate-200"
+                  ? "bg-amber-50 text-amber-800"
+                  : "bg-slate-100 text-slate-600"
             }`}
           >
             {criterion.source_status === "official"
@@ -79,14 +78,14 @@ function CriterionRow({
                 : t.cardSourceUnverified}
           </span>
           {criterion.stale_verification && (
-            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-900">
+            <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-900">
               {t.staleBadge}
             </span>
           )}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-6 text-[11px] text-slate-500">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-6 text-[11px] text-slate-500">
         <span className="font-mono">
           {t.cardVerified}: {criterion.verified_at}
         </span>
@@ -114,116 +113,223 @@ export function ProgrammeCard({
   const [expanded, setExpanded] = useState(false);
   const t = COPY[locale];
 
-  const verdictStyles =
+  const accentBorder =
     result.verdict === "eligible"
-      ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+      ? "border-l-emerald-500"
       : result.verdict === "needs_check"
-        ? "border-amber-200 bg-amber-50 text-amber-900"
-        : "border-rose-200 bg-rose-50 text-rose-900";
+        ? "border-l-amber-400"
+        : result.near_miss
+          ? "border-l-indigo-500"
+          : "border-l-slate-300";
 
-  const verdictText =
+  const verdictBadge =
+    result.verdict === "eligible"
+      ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
+      : result.verdict === "needs_check"
+        ? "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
+        : result.near_miss
+          ? "bg-indigo-50 text-indigo-800 ring-1 ring-indigo-200"
+          : "bg-slate-100 text-slate-600";
+
+  const verdictLabel =
     result.verdict === "eligible"
       ? t.verdictEligible
       : result.verdict === "needs_check"
         ? t.verdictNeedsCheck
-        : t.verdictExcluded;
+        : result.near_miss
+          ? t.nearMissBadge
+          : t.verdictExcluded;
 
   const skippedUnreachable = result.calls.filter(
     (c) => !c.reachable && c.deadline !== null && c.status !== "closed",
   );
 
-  const levelBadge =
-    programme.level === "eu"
-      ? "EU"
-      : programme.level === "national"
-        ? programme.region
-        : programme.region;
-
   return (
-    <article className="rounded-xl border border-slate-200 bg-white shadow-xs transition-shadow hover:shadow-sm">
-      <div className="p-4 sm:p-5 space-y-4">
-        {/* Top header */}
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1.5">
+    <article
+      className={`rounded-2xl border border-slate-200/90 border-l-4 ${accentBorder} bg-white shadow-2xs transition-shadow hover:shadow-sm`}
+    >
+      <div className="p-4 sm:p-5 space-y-3.5">
+        {/* Clean single header row */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <span
-                className={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold ${verdictStyles}`}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${verdictBadge}`}
               >
-                {verdictText}
+                {result.near_miss && <Sparkles className="h-3 w-3" />}
+                {verdictLabel}
               </span>
-              {result.near_miss && (
-                <span className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-800">
-                  <Sparkles className="h-3 w-3" />
-                  {t.nearMissBadge}
-                </span>
-              )}
+              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                {programme.region}
+              </span>
+              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">
+                {t.benefitTypes[programme.benefit.type]}
+              </span>
               {result.completeness === "draft" && (
                 <span
                   title={t.draftTooltip}
-                  className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800"
+                  className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800"
                 >
-                  <AlertTriangle className="h-3 w-3" />
                   {t.draftBadge}
                 </span>
               )}
               {result.status === "to_confirm" && (
-                <span className="inline-flex items-center gap-1 rounded-md border border-orange-200 bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-900">
-                  <Clock className="h-3 w-3" />
+                <span className="rounded-md bg-orange-50 px-1.5 py-0.5 text-[11px] font-medium text-orange-800">
                   {t.statusToConfirm}
                 </span>
               )}
             </div>
 
-            <h3 className="text-base sm:text-lg font-semibold text-slate-950">{programme.name}</h3>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-              <span>{programme.provider}</span>
-              <span className="text-slate-300">/</span>
-              <span className="font-mono rounded bg-slate-100 px-1.5 py-0.5 text-slate-700">
-                {levelBadge}
-              </span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-700">
-                {t.benefitTypes[programme.benefit.type]}
-              </span>
-            </div>
+            <h3 className="text-base font-bold text-slate-950 leading-snug">{programme.name}</h3>
+            <p className="text-xs text-slate-500">{programme.provider}</p>
           </div>
 
           <button
             type="button"
             onClick={() => onToggleShortlist(programme.id)}
             aria-pressed={shortlisted}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 print:hidden ${
+            className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 print:hidden ${
               shortlisted
                 ? "border-blue-700 bg-blue-700 text-white"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
             }`}
           >
             {shortlisted ? (
               <>
                 <BookmarkCheck className="h-3.5 w-3.5" />
-                {t.shortlistAdded}
+                <span>{t.shortlistAdded}</span>
               </>
             ) : (
               <>
                 <Bookmark className="h-3.5 w-3.5" />
-                {t.shortlistAdd}
+                <span>{t.shortlistAdd}</span>
               </>
             )}
           </button>
         </div>
 
-        {/* Status note (e.g. INVEST 2027 confirmation) */}
+        {/* Unified horizontal key facts strip */}
+        <div className="grid gap-3 sm:grid-cols-2 rounded-xl bg-slate-50/90 px-3.5 py-3 border border-slate-100">
+          <div className="space-y-0.5">
+            <div className="text-[11px] font-medium text-slate-500">{t.cardAmountLabel}</div>
+            <div className="font-mono text-sm font-bold text-slate-950">
+              {result.amount.estimated_amount !== undefined ? (
+                <span>
+                  {t.cardEstimatedPrefix}{" "}
+                  {formatMoney(result.amount.estimated_amount, result.amount.currency)}
+                </span>
+              ) : result.amount.max_amount !== undefined ? (
+                <span>
+                  {t.cardMaxPrefix}{" "}
+                  {formatMoney(result.amount.max_amount, result.amount.currency)}
+                </span>
+              ) : (
+                <span className="font-sans text-xs font-medium text-slate-700">
+                  {programme.benefit.notes ?? t.cardOfficialLink}
+                </span>
+              )}
+            </div>
+            {result.amount.rate !== undefined && (
+              <div className="text-[11px] text-slate-500">
+                {Math.round(result.amount.rate * 100)}%{" "}
+                {locale === "de" ? "Förderquote" : "funding rate"}
+                {result.amount.own_contribution_rate !== undefined &&
+                  result.amount.own_contribution_rate > 0 && (
+                    <span>
+                      {" · "}
+                      {Math.round(result.amount.own_contribution_rate * 100)}%{" "}
+                      {t.cardOwnContribution}
+                    </span>
+                  )}
+              </div>
+            )}
+          </div>
+
+          <div className="space-y-0.5 sm:border-l sm:border-slate-200/80 sm:pl-3.5">
+            <div className="text-[11px] font-medium text-slate-500 flex items-center gap-1">
+              <Calendar className="h-3 w-3" />
+              <span>{t.cardNextDeadline}</span>
+            </div>
+            {result.next_reachable_deadline ? (
+              <div>
+                <div className="font-mono text-sm font-bold text-slate-950">
+                  {result.next_reachable_deadline.deadline ? (
+                    <>
+                      {result.next_reachable_deadline.deadline}{" "}
+                      {result.next_reachable_deadline.days_remaining !== null && (
+                        <span className="font-sans text-[11px] font-medium text-blue-700">
+                          ({t.cardDaysLeft(result.next_reachable_deadline.days_remaining)})
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <span className="font-sans text-sm font-semibold text-slate-900">
+                      {t.cardContinuous}
+                    </span>
+                  )}
+                </div>
+                {result.next_reachable_deadline.requires.length > 0 && (
+                  <div className="text-[11px] text-slate-500 truncate">
+                    {result.next_reachable_deadline.requires
+                      .map((req) => REQUIREMENT_LABELS[req]?.[locale] ?? req)
+                      .join(" · ")}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-xs font-medium text-slate-600">{t.cardNoReachable}</div>
+            )}
+            {skippedUnreachable.length > 0 && (
+              <div className="text-[11px] text-amber-700">
+                {t.cardUnreachableSkipped(
+                  skippedUnreachable[0].label,
+                  skippedUnreachable[0].deadline ?? "",
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Actionable single-line summary based on verdict */}
+        {result.near_miss_hints.length > 0 && (
+          <div className="flex items-start gap-2 rounded-xl bg-indigo-50/80 px-3.5 py-2.5 text-xs text-indigo-950">
+            <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600" />
+            <div>
+              <span className="font-semibold">{t.nearMissSectionLabel}: </span>
+              {result.near_miss_hints.join(" ")}
+            </div>
+          </div>
+        )}
+
+        {result.verdict === "needs_check" && result.open.length > 0 && (
+          <div className="flex items-start gap-2 rounded-xl bg-amber-50/70 px-3.5 py-2.5 text-xs text-amber-950">
+            <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+            <div>
+              <span className="font-semibold">{t.cardOpen}: </span>
+              {result.open.map((o) => o.explain).join(" · ")}
+            </div>
+          </div>
+        )}
+
+        {result.verdict === "excluded" && !result.near_miss && result.failed.length > 0 && (
+          <div className="flex items-start gap-2 text-xs text-slate-600 px-0.5">
+            <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-500" />
+            <span>{result.failed.map((f) => f.explain).join(" · ")}</span>
+          </div>
+        )}
+
+        {/* Warnings (only if relevant) */}
         {programme.status_note && (
-          <div className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-orange-950">
+          <div className="rounded-xl bg-orange-50/80 px-3.5 py-2 text-xs text-orange-900">
             {programme.status_note}
           </div>
         )}
 
-        {/* De minimis headroom warning */}
         {result.amount.de_minimis_exceeded &&
           result.amount.de_minimis_shortfall_eur !== undefined &&
           result.amount.de_minimis_headroom_eur !== undefined && (
-            <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950 flex items-start gap-2">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+            <div className="flex items-start gap-2 rounded-xl bg-amber-50 px-3.5 py-2 text-xs text-amber-950">
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
               <span>
                 {t.deMinimisWarning(
                   formatMoney(result.amount.de_minimis_shortfall_eur, "EUR"),
@@ -233,150 +339,13 @@ export function ProgrammeCard({
             </div>
           )}
 
-        {/* Key numbers: amount & next reachable deadline */}
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-              {t.cardAmountLabel}
-            </div>
-            <div className="font-mono text-sm font-semibold text-slate-950">
-              {result.amount.estimated_amount !== undefined ? (
-                <span>
-                  {t.cardEstimatedPrefix}:{" "}
-                  {formatMoney(result.amount.estimated_amount, result.amount.currency)}
-                </span>
-              ) : result.amount.max_amount !== undefined ? (
-                <span>
-                  {t.cardMaxPrefix}: {formatMoney(result.amount.max_amount, result.amount.currency)}
-                </span>
-              ) : (
-                <span className="font-sans font-medium text-slate-700">
-                  {programme.benefit.notes ?? t.cardOfficialLink}
-                </span>
-              )}
-            </div>
-            {result.amount.rate !== undefined && (
-              <div className="text-xs text-slate-600">
-                {Math.round(result.amount.rate * 100)}%{" "}
-                {locale === "de" ? "Förderquote" : "funding rate"}
-                {result.amount.own_contribution_rate !== undefined &&
-                  result.amount.own_contribution_rate > 0 && (
-                    <span>
-                      , {t.cardOwnContribution}: {Math.round(result.amount.own_contribution_rate * 100)}%
-                    </span>
-                  )}
-              </div>
-            )}
-            {result.amount.formula_note && (
-              <p className="text-xs text-slate-600 leading-relaxed">{result.amount.formula_note}</p>
-            )}
-          </div>
-
-          <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-1">
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5" />
-              <span>{t.cardNextDeadline}</span>
-            </div>
-            {result.next_reachable_deadline ? (
-              <div className="space-y-1">
-                <div className="font-mono text-sm font-semibold text-slate-950">
-                  {result.next_reachable_deadline.deadline ? (
-                    <>
-                      {result.next_reachable_deadline.deadline}{" "}
-                      <span className="font-sans text-xs font-normal text-slate-600">
-                        ({result.next_reachable_deadline.label})
-                      </span>
-                    </>
-                  ) : (
-                    <span className="font-sans">{t.cardContinuous}</span>
-                  )}
-                </div>
-                {result.next_reachable_deadline.days_remaining !== null && (
-                  <div className="text-xs text-slate-600">
-                    {t.cardDaysLeft(result.next_reachable_deadline.days_remaining)}
-                  </div>
-                )}
-                {result.next_reachable_deadline.requires.map((req) => (
-                  <div key={req} className="text-xs text-slate-700">
-                    {REQUIREMENT_LABELS[req]?.[locale] ?? req}
-                  </div>
-                ))}
-                {result.next_reachable_deadline.lead_time_note && (
-                  <p className="text-xs text-slate-600">
-                    {result.next_reachable_deadline.lead_time_note}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div className="text-xs font-medium text-slate-700">{t.cardNoReachable}</div>
-            )}
-
-            {skippedUnreachable.length > 0 && (
-              <div className="pt-1 border-t border-slate-200 text-[11px] text-amber-800 space-y-0.5">
-                {skippedUnreachable.map((c) => (
-                  <div key={c.label}>
-                    {t.cardUnreachableSkipped(c.label, c.deadline ?? "")}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Immediate reason summary for excluded / open */}
-        {result.failed.length > 0 && (
-          <div className="rounded-lg border border-rose-200 bg-rose-50/70 p-3 space-y-1.5">
-            <div className="text-xs font-semibold text-rose-900">
-              {t.cardFailed} ({result.failed.length})
-            </div>
-            <ul className="space-y-1 text-xs text-rose-900">
-              {result.failed.map((f) => (
-                <li key={f.id} className="flex items-start gap-1.5">
-                  <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-700" />
-                  <span>{f.explain}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {result.near_miss_hints.length > 0 && (
-          <div className="rounded-lg border border-indigo-200 bg-indigo-50/80 p-3 space-y-1">
-            <div className="text-xs font-semibold text-indigo-950 flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-indigo-700" />
-              <span>{t.nearMissSectionLabel}</span>
-            </div>
-            <ul className="space-y-1 text-xs text-indigo-900">
-              {result.near_miss_hints.map((hint, i) => (
-                <li key={i}>{hint}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {result.verdict === "needs_check" && result.open.length > 0 && (
-          <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 space-y-1.5">
-            <div className="text-xs font-semibold text-amber-950">
-              {t.cardOpen} ({result.open.length})
-            </div>
-            <ul className="space-y-1 text-xs text-amber-950">
-              {result.open.map((o) => (
-                <li key={o.id} className="flex items-start gap-1.5">
-                  <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
-                  <span>{o.explain}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {/* Footer actions */}
+        {/* Compact footer */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-blue-700 focus:outline-none focus:underline print:hidden"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-700 transition-colors print:hidden"
           >
             {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             <span>
@@ -389,18 +358,21 @@ export function ProgrammeCard({
             href={programme.official_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 hover:underline"
           >
             <span>{t.cardOfficialLink}</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
 
-        {/* Expanded criterion-by-criterion breakdown */}
+        {/* Expanded details */}
         {expanded && (
-          <div className="space-y-3 border-t border-slate-200 pt-4">
+          <div className="space-y-3 border-t border-slate-100 pt-3.5">
+            {result.amount.formula_note && (
+              <p className="text-xs text-slate-600">{result.amount.formula_note}</p>
+            )}
             {programme.notes && (
-              <p className="text-xs text-slate-600 bg-slate-50 rounded-lg p-2.5 border border-slate-200">
+              <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed">
                 {programme.notes}
               </p>
             )}

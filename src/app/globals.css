@@ -7,10 +7,16 @@
 
 @layer base {
   body {
-    background-color: #fafaf8;
+    background-color: #f8fafc;
     color: #0f172a;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
   }
 }
 

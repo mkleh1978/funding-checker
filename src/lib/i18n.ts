@@ -1,5 +1,7 @@
 export type Locale = "de" | "en";
 
+export const QUICK_COUNTRY_CODES = ["DE", "AT", "FR", "NL", "ES", "PL"] as const;
+
 export const COUNTRIES: { code: string; label: Record<Locale, string> }[] = [
   // 27 EU Member States
   { code: "DE", label: { de: "Deutschland", en: "Germany" } },
@@ -72,10 +74,10 @@ export const PROJECT_TAGS: { id: string; label: Record<Locale, string> }[] = [
   { id: "biotech", label: { de: "Biotechnologie", en: "Biotechnology" } },
   { id: "health", label: { de: "Gesundheit / MedTech", en: "Health / MedTech" } },
   { id: "mobility", label: { de: "Mobilität", en: "Mobility" } },
-  { id: "agritech", label: { de: "Agrar- und Ernährungstechnologie", en: "AgriFood tech" } },
+  { id: "agritech", label: { de: "Agrar- und Ernährungstech", en: "AgriFood tech" } },
   { id: "creative", label: { de: "Kreativwirtschaft", en: "Creative industries" } },
   { id: "games", label: { de: "Videospiele", en: "Video games" } },
-  { id: "xr", label: { de: "XR und immersive Inhalte", en: "XR and immersive content" } },
+  { id: "xr", label: { de: "XR / Immersive Inhalte", en: "XR / Immersive" } },
 ];
 
 export const PRIOR_PROGRAMMES: { id: string; label: string }[] = [
@@ -128,6 +130,10 @@ export interface Copy {
   navResults: string;
   heroTitle: string;
   heroLead: (count: number) => string;
+  heroStatProgrammes: string;
+  heroStatEu: string;
+  heroStatCountries: string;
+  heroStatPrivacy: string;
   startButton: string;
   browseAllButton: (count: number) => string;
   howItWorksTitle: string;
@@ -145,8 +151,17 @@ export interface Copy {
   wizardPrev: string;
   wizardNext: string;
   wizardFinish: string;
+  wizardShowResults: (eligible: number) => string;
   wizardClearField: string;
   wizardUnknown: string;
+  wizardAdvancedShow: (count: number) => string;
+  wizardAdvancedHide: string;
+  wizardLiveTitle: string;
+  wizardLiveEligible: string;
+  wizardLiveOpen: string;
+  wizardLiveNearMiss: string;
+  wizardQuickCountries: string;
+  wizardAllCountries: string;
   yes: string;
   no: string;
   derivedPreviewTitle: string;
@@ -158,7 +173,12 @@ export interface Copy {
   steps: {
     location: string;
     company: string;
-    team: string;
+    project: string;
+    funding: string;
+  };
+  stepSubtitles: {
+    location: string;
+    company: string;
     project: string;
     funding: string;
   };
@@ -225,6 +245,7 @@ export interface Copy {
     large: string;
   };
   resultsTitle: string;
+  resultsSubtitle: (total: number) => string;
   referenceDateLabel: string;
   editAnswers: string;
   exportPdf: string;
@@ -233,10 +254,13 @@ export interface Copy {
   disclaimerTitle: string;
   disclaimerBody: string;
   verdictEligible: string;
+  verdictEligibleShort: string;
   verdictNeedsCheck: string;
   verdictExcluded: string;
   nearMissBadge: string;
   nearMissSectionLabel: string;
+  tabAll: string;
+  searchPlaceholder: string;
   draftBadge: string;
   draftTooltip: string;
   statusToConfirm: string;
@@ -248,14 +272,20 @@ export interface Copy {
   levelEu: string;
   levelNational: string;
   levelState: string;
-  onlyNearMisses: string;
   followUpTitle: string;
   followUpSubtitle: (count: number) => string;
+  followUpEmptyPrompt: string;
+  followUpStartWizard: string;
+  followUpShowAll: (remaining: number) => string;
+  followUpShowLess: string;
+  followUpProgrammesImpact: (count: number) => string;
   shortlistTitle: string;
   shortlistSubtitle: string;
   shortlistAdd: string;
   shortlistAdded: string;
   shortlistEmpty: string;
+  shortlistShowDetails: string;
+  shortlistHideDetails: string;
   conflictsTitle: string;
   sequenceTitle: string;
   cardAmountLabel: string;
@@ -267,6 +297,7 @@ export interface Copy {
   cardNoReachable: string;
   cardUnreachableSkipped: (label: string, date: string) => string;
   cardDaysLeft: (days: number) => string;
+  cardCriteriaScore: (passed: number, total: number) => string;
   cardShowCriteria: string;
   cardHideCriteria: string;
   cardOfficialLink: string;
@@ -288,99 +319,111 @@ export interface Copy {
     equity: string;
   };
   emptySection: string;
+  emptyFilterResult: string;
+  resetFilters: string;
   footerNote: string;
 }
 
 export const COPY: Record<Locale, Copy> = {
   de: {
     appName: "Fördermittel-Check",
-    tagline: "Regelbasierte Prüfung der Antragsberechtigung für Startups",
-    privacyBadge: "Läuft lokal im Browser. Keine Datenübertragung.",
+    tagline: "Antragsberechtigung für Startups prüfen",
+    privacyBadge: "100 % lokal im Browser. Keine Datenübertragung.",
     navStart: "Start",
     navWizard: "Fragebogen",
-    navResults: "Ergebnis",
-    heroTitle: "In unter fünf Minuten prüfen, für welche Förderprogramme Ihr Startup antragsberechtigt ist",
+    navResults: "Ergebnisse",
+    heroTitle: "Finden Sie in 2 Minuten die passenden Förderprogramme für Ihr Startup",
     heroLead: (count) =>
-      `Beantworten Sie bis zu 14 Kernfragen. Eine deterministische Regel-Engine prüft Ihre Angaben gegen ${count} kuratierte Programme auf EU-, nationaler und regionaler Ebene. Jede Bewertung verweist auf die geprüfte Quelle und das Prüfdatum.`,
+      `Beantworten Sie nur die wichtigsten Fragen zu Standort, Team und Projekt. Unsere deterministische Regel-Engine prüft ${count} Programme auf EU-, nationaler und regionaler Ebene mit direkten Quellenlinks.`,
+    heroStatProgrammes: "Programme",
+    heroStatEu: "EU-weit",
+    heroStatCountries: "EU-Länder abgedeckt",
+    heroStatPrivacy: "Ohne Login",
     startButton: "Prüfung starten",
     browseAllButton: (count) => `Alle ${count} Programme ansehen`,
-    howItWorksTitle: "So arbeitet die Prüfung",
-    pillar1Title: "Drei klare Zustände",
-    pillar1Body:
-      "Auf Basis der Angaben antragsberechtigt, Prüfung erforderlich oder ausgeschlossen. Fehlende Angaben schließen ein Programm niemals aus.",
-    pillar2Title: "Jede Regel mit Quelle",
-    pillar2Body:
-      "Jedes Kriterium nennt die Fundstelle, den Quellenstatus und das letzte Prüfdatum. Erreichbare Fristen berücksichtigen Vorlaufzeiten.",
-    pillar3Title: "Knappe Ausschlüsse sichtbar",
-    pillar3Body:
-      "Wenn genau ein veränderbares Kriterium fehlt, zeigt das Programm den konkreten Schritt an, der das Ergebnis ändert.",
-    examplesTitle: "Direkt mit einem Beispielprofil testen",
-    examplesSub:
-      "Laden Sie eines der geprüften Referenzprofile, um das Ergebnis, die Betragsberechnung und die adaptiven Rückfragen sofort zu sehen.",
-    loadExample: "Profil laden",
+    howItWorksTitle: "Wie es funktioniert",
+    pillar1Title: "1. Kurzprofil ausfüllen",
+    pillar1Body: "Jede Frage ist optional. Offene Punkte schließen niemals ein Programm aus.",
+    pillar2Title: "2. Klare Ergebnisse mit Quelle",
+    pillar2Body: "Sofort sortiert nach Antragsberechtigung, Förderhöhe und nächster erreichbarer Frist.",
+    pillar3Title: "3. Shortlist & PDF-Export",
+    pillar3Body: "Prüft Ausschlüsse zwischen Programmen, zeigt knappe Chancen und exportiert eine Seite als PDF.",
+    examplesTitle: "Oder direkt ein Beispielprofil testen",
+    examplesSub: "Ein Klick lädt ein realistisches Startup-Profil inklusive Ergebnisübersicht.",
+    loadExample: "Testen",
     wizardStepOf: (s, t) => `Schritt ${s} von ${t}`,
-    wizardSkipNote:
-      "Jede Frage ist optional. Lassen Sie Felder frei oder wählen Sie \"Weiß ich nicht\", wenn eine Angabe noch offen ist.",
+    wizardSkipNote: "Alle Angaben sind optional. Unbekanntes einfach offen lassen.",
     wizardPrev: "Zurück",
     wizardNext: "Weiter",
-    wizardFinish: "Ergebnis berechnen",
-    wizardClearField: "Zurücksetzen",
-    wizardUnknown: "Weiß ich nicht",
+    wizardFinish: "Ergebnisse ansehen",
+    wizardShowResults: (n) => (n > 0 ? `Ergebnisse ansehen (${n} Treffer)` : "Ergebnisse ansehen"),
+    wizardClearField: "Leeren",
+    wizardUnknown: "Offen",
+    wizardAdvancedShow: (n) => `Erweiterte Angaben anzeigen (${n} optional)`,
+    wizardAdvancedHide: "Erweiterte Angaben ausblenden",
+    wizardLiveTitle: "Live-Vorschau",
+    wizardLiveEligible: "Antragsberechtigt",
+    wizardLiveOpen: "Prüfung offen",
+    wizardLiveNearMiss: "Knapp ausgeschlossen",
+    wizardQuickCountries: "Häufig gewählt",
+    wizardAllCountries: "Alle Länder (27 EU-Staaten & weitere)",
     yes: "Ja",
     no: "Nein",
-    derivedPreviewTitle: "Abgeleitete Kennzahlen",
+    derivedPreviewTitle: "Automatisch berechnet",
     derivedSme: "KMU-Klasse",
-    derivedAge: "Unternehmensalter",
-    derivedDeMinimis: "De-minimis-Spielraum",
-    monthsUnit: "Monate",
+    derivedAge: "Alter",
+    derivedDeMinimis: "De-minimis frei",
+    monthsUnit: "Mon.",
     notDetermined: "Offen",
     steps: {
-      location: "Standort",
-      company: "Unternehmen",
-      team: "Gründerteam",
-      project: "Projekt und F&E",
+      location: "Standort & Gründung",
+      company: "Größe & Team",
+      project: "Projekt & F&E",
       funding: "Vorherige Förderung",
+    },
+    stepSubtitles: {
+      location: "Wo sitzt das Startup und ist es bereits gegründet?",
+      company: "Unternehmensgröße und Kerndaten zum Gründerteam.",
+      project: "Themenfeld, Reifegrad und Forschungsanteil Ihres Vorhabens.",
+      funding: "Bisher erhaltene Förderungen und Beihilfen.",
     },
     fields: {
       country: "Land des Unternehmenssitzes",
-      state: "Bundesland des Unternehmenssitzes",
+      state: "Bundesland",
       city: "Stadt (optional)",
       residenceState: "Hauptwohnsitz der Gründer (Bundesland)",
       founded: "Ist das Unternehmen bereits gegründet?",
-      registrationDate: "Datum der Handelsregistereintragung oder Gründung",
+      registrationDate: "Gründungsdatum / Handelsregister",
       legalForm: "Rechtsform",
-      fte: "Mitarbeiterzahl in Vollzeitäquivalenten (VZÄ)",
+      fte: "Mitarbeiter (VZÄ)",
       turnover: "Jahresumsatz (EUR)",
       balance: "Bilanzsumme (EUR)",
-      hasRevenue: "Erzielt das Unternehmen bereits Umsätze?",
-      corpShareholders: "Halten andere Unternehmen 25 % oder mehr der Anteile?",
-      corpShareholdersHelp:
-        "Bei Unternehmensbeteiligungen ab 25 % muss der KMU-Status über verbundene Unternehmen gesondert geprüft werden.",
+      hasRevenue: "Gibt es bereits erste Umsätze?",
+      corpShareholders: "Halten andere Unternehmen >= 25 % Anteile?",
+      corpShareholdersHelp: "Relevant für den unabhängigen EU-KMU-Status.",
       foundersCount: "Anzahl der Gründer",
-      allFullTime: "Arbeiten alle geförderten Gründer in Vollzeit am Startup?",
-      qualifications: "Qualifikation der Gründer (für EXIST-Betragsberechnung)",
-      qualificationsHelp:
-        "Optional: Ermöglicht die monatliche Stipendienberechnung (Promotion 3.000 EUR, Abschluss 2.500 EUR, Ausbildung 2.000 EUR, Studium 1.000 EUR).",
-      maxYearsDegree: "Maximal vergangene Jahre seit dem Abschluss im Team",
-      universityHost: "Unterstützt eine Hochschule oder Forschungseinrichtung den Antrag?",
-      enrolledStudents: "Sind Gründer aktuell als Studierende eingeschrieben?",
+      allFullTime: "Arbeiten alle geförderten Gründer in Vollzeit?",
+      qualifications: "Qualifikation der Gründer (für EXIST-Betrag)",
+      qualificationsHelp: "Optional für die genaue monatliche Stipendienberechnung.",
+      maxYearsDegree: "Max. Jahre seit Studienabschluss im Team",
+      universityHost: "Unterstützung durch Hochschule oder Forschungseinrichtung?",
+      enrolledStudents: "Sind Gründer noch als Studierende eingeschrieben?",
       permanentEmployment: "Besteht nebenbei eine unbefristete Festanstellung?",
-      womenLed: "Optional: Ist eine Frau in einer leitenden Rolle im Gründungsteam?",
-      womenLedHelp:
-        "Diese Angabe ist freiwillig, wird nur auf Teamebene abgefragt und ausschließlich für Programme wie Women TechEU verwendet.",
+      womenLed: "Frau in leitender Rolle im Gründungsteam?",
+      womenLedHelp: "Freiwillig. Wird nur für Programme wie Women TechEU genutzt.",
       tags: "Branche und Technologiefokus",
       maturity: "Reifegrad des Projekts",
-      trl: "Technologiereifegrad (TRL 1 bis 9, Selbsteinschätzung)",
-      trlHelp: "TRL 5 entspricht einer validierten Technologie in relevanter Umgebung (wichtig für den EIC Accelerator).",
-      rdActivity: "Führt das Unternehmen eigene Forschung und Entwicklung (F&E) durch?",
-      annualRdSpend: "Geschätzte jährliche F&E-Aufwendungen (EUR, optional)",
-      foreignPartners: "Anzahl Partnerländer im Ausland (ohne eigenes Land)",
-      consortiumPartners: "Gesamtanzahl unabhängiger Konsortialpartner (inkl. eigenem Unternehmen)",
-      buildsOnEu: "Baut das Vorhaben auf Ergebnissen eines EU-geförderten Forschungsprojekts auf?",
-      deMinimis: "Erhaltene De-minimis-Beihilfen in den letzten drei Jahren (EUR)",
-      deMinimisHelp: "Der De-minimis-Höchstbetrag liegt bei 300.000 EUR in drei Jahren.",
+      trl: "Technologiereifegrad (TRL 1 bis 9)",
+      trlHelp: "TRL 5 bedeutet validierte Technologie in relevanter Umgebung.",
+      rdActivity: "Eigene Forschung und Entwicklung (F&E)?",
+      annualRdSpend: "Jährliche F&E-Ausgaben (EUR, optional)",
+      foreignPartners: "Partnerländer im Ausland (ohne eigenes Land)",
+      consortiumPartners: "Unabhängige Konsortialpartner gesamt (inkl. eigenem Startup)",
+      buildsOnEu: "Baut auf Ergebnissen eines EU-Forschungsprojekts auf?",
+      deMinimis: "Erhaltene De-minimis-Beihilfen (letzte 3 Jahre, EUR)",
+      deMinimisHelp: "Der EU-Höchstbetrag liegt bei 300.000 EUR in drei Jahren.",
       priorProgrammes: "Bereits erhaltene Förderprogramme",
-      equity: "Eingezahltes Eigenkapital in der Bilanz (EUR, optional)",
+      equity: "Eingezahltes Eigenkapital (EUR, optional)",
     },
     legalForms: {
       limited_company: "Kapitalgesellschaft (GmbH, UG, Oy, SAS, SL)",
@@ -390,278 +433,310 @@ export const COPY: Record<Locale, Copy> = {
     },
     maturities: {
       idea: "Idee / Konzept",
-      prototype: "Funktionsfähiger Prototyp",
-      pilot: "Pilotphase mit ersten Nutzern",
-      market: "Am Markt etabliert",
+      prototype: "Prototyp",
+      pilot: "Pilotphase",
+      market: "Am Markt",
     },
     qualifications: {
-      doctorate: "Promotion (3.000 EUR/Monat)",
-      graduate: "Hochschulabschluss (2.500 EUR/Monat)",
-      vocational: "Technische Ausbildung (2.000 EUR/Monat)",
-      student: "Studium (1.000 EUR/Monat)",
+      doctorate: "Promotion (3.000 EUR/Mon.)",
+      graduate: "Hochschulabschluss (2.500 EUR/Mon.)",
+      vocational: "Ausbildung (2.000 EUR/Mon.)",
+      student: "Studium (1.000 EUR/Mon.)",
     },
     smeClasses: {
-      micro: "Kleinstunternehmen (Micro)",
-      small: "Kleines Unternehmen (Small)",
-      medium: "Mittleres Unternehmen (Medium)",
-      large: "Großunternehmen (Large)",
+      micro: "Kleinst (Micro)",
+      small: "Klein (Small)",
+      medium: "Mittel (Medium)",
+      large: "Groß (Large)",
     },
-    resultsTitle: "Prüfergebnis",
-    referenceDateLabel: "Stichtag der Bewertung",
-    editAnswers: "Angaben bearbeiten",
-    exportPdf: "Shortlist als PDF",
+    resultsTitle: "Ihre Förderprogramme",
+    resultsSubtitle: (n) => `${n} geprüfte Programme auf Basis Ihrer Angaben`,
+    referenceDateLabel: "Stichtag",
+    editAnswers: "Angaben ändern",
+    exportPdf: "PDF-Shortlist",
     printShortlist: "Drucken",
     resetProfile: "Neu starten",
-    disclaimerTitle: "Hinweis zur Rechtsverbindlichkeit",
+    disclaimerTitle: "Hinweis",
     disclaimerBody:
-      "Die Prüfung zeigt an, für welche Programme das Startup auf Basis der gemachten Angaben antragsberechtigt ist. Auf Zuschüsse besteht kein Rechtsanspruch (Ausnahme: steuerliche Forschungszulage und WBSO). Maßgeblich ist ausschließlich die verlinkte offizielle Förderrichtlinie.",
+      "Die Bewertung zeigt die Antragsberechtigung auf Basis Ihrer Angaben. Maßgeblich ist ausschließlich die verlinkte offizielle Richtlinie (kein Rechtsanspruch auf Zuschüsse, Ausnahme: steuerliche Förderung).",
     verdictEligible: "Auf Basis der Angaben antragsberechtigt",
-    verdictNeedsCheck: "Prüfung erforderlich",
+    verdictEligibleShort: "Antragsberechtigt",
+    verdictNeedsCheck: "Prüfung offen",
     verdictExcluded: "Ausgeschlossen",
-    nearMissBadge: "Knapper Ausschluss",
-    nearMissSectionLabel: "Was das Ergebnis ändern würde",
-    draftBadge: "Regelwerk im Entwurf",
-    draftTooltip: "Für dieses Programm sind noch nicht alle Kriterien aus der Richtlinie vollständig modelliert.",
-    statusToConfirm: "Status für 2027 zu bestätigen",
+    nearMissBadge: "Knapp ausgeschlossen",
+    nearMissSectionLabel: "So wird es möglich",
+    tabAll: "Alle",
+    searchPlaceholder: "Programm, Anbieter oder Land suchen...",
+    draftBadge: "Entwurf",
+    draftTooltip: "Einzelne Detailkriterien aus der Richtlinie sind noch nicht vollständig modelliert.",
+    statusToConfirm: "2027 offen",
     statusClosed: "Geschlossen",
     statusUpcoming: "Angekündigt",
-    staleBadge: "Prüfdatum älter als 90 Tage",
+    staleBadge: "Prüfdatum > 90 Tage",
     deMinimisWarning: (shortfall, headroom) =>
-      `De-minimis-Hinweis: Der mögliche Förderbetrag überschreitet den verbleibenden Spielraum (${headroom}) um ${shortfall}.`,
+      `De-minimis-Grenze überschritten: Förderbetrag übersteigt freien Spielraum (${headroom}) um ${shortfall}.`,
     levelAll: "Alle Ebenen",
     levelEu: "EU",
-    levelNational: "Bund / National",
-    levelState: "Land / Stadt",
-    onlyNearMisses: "Nur knappe Ausschlüsse",
-    followUpTitle: "Offene Rückfragen klären",
+    levelNational: "National",
+    levelState: "Regional",
+    followUpTitle: "Offene Programme direkt klären",
     followUpSubtitle: (n) =>
-      `Nur die ${n} Angaben, die für aktuell offene Programme noch eine Entscheidung herbeiführen können.`,
-    shortlistTitle: "Shortlist und Förderreihenfolge",
-    shortlistSubtitle:
-      "Wählen Sie Programme für Ihre Shortlist aus, um Ausschlüsse zwischen Programmen, Kombinationen und die empfohlene Reihenfolge zu prüfen.",
-    shortlistAdd: "Auf Shortlist",
-    shortlistAdded: "Auf Shortlist",
-    shortlistEmpty: "Wählen Sie mindestens ein Programm aus, um die Shortlist als PDF zu exportieren.",
-    conflictsTitle: "Ausschlüsse und Unvereinbarkeiten",
+      `Beantworten Sie die wichtigsten offenen Fragen (${n}), um weitere Programme eindeutig zuzuordnen.`,
+    followUpEmptyPrompt:
+      "Noch keine Angaben hinterlegt. Starten Sie den kurzen Fragebogen oder beantworten Sie hier die ersten Schlüsselfragen.",
+    followUpStartWizard: "Fragebogen starten",
+    followUpShowAll: (n) => `${n} weitere offene Fragen anzeigen`,
+    followUpShowLess: "Weniger anzeigen",
+    followUpProgrammesImpact: (n) => `entscheidet ${n} ${n === 1 ? "Programm" : "Programme"}`,
+    shortlistTitle: "Shortlist",
+    shortlistSubtitle: "Kombinationen, Ausschlüsse und Reihenfolge prüfen",
+    shortlistAdd: "Merken",
+    shortlistAdded: "Gemerkt",
+    shortlistEmpty: "Klicken Sie bei Programmen auf \"Merken\", um Ausschlüsse und Reihenfolge zu prüfen.",
+    shortlistShowDetails: "Details & Reihenfolge",
+    shortlistHideDetails: "Ausblenden",
+    conflictsTitle: "Ausschlüsse & Konflikte",
     sequenceTitle: "Empfohlene Reihenfolge",
     cardAmountLabel: "Förderhöhe",
-    cardEstimatedPrefix: "Geschätzt für Ihr Profil",
-    cardMaxPrefix: "Maximalbetrag",
+    cardEstimatedPrefix: "Geschätzt",
+    cardMaxPrefix: "Bis zu",
     cardOwnContribution: "Eigenanteil",
-    cardNextDeadline: "Nächste erreichbare Frist",
-    cardContinuous: "Laufende Antragstellung",
-    cardNoReachable: "Keine erreichbare Frist ermittelt",
-    cardUnreachableSkipped: (label, date) =>
-      `Frist übersprungen wegen Vorlaufzeit: ${label} (${date})`,
-    cardDaysLeft: (d) => `${d} Tage verbleibend`,
-    cardShowCriteria: "Kriterien und Quellen anzeigen",
-    cardHideCriteria: "Kriterien ausblenden",
-    cardOfficialLink: "Zur offiziellen Richtlinie",
+    cardNextDeadline: "Nächste Frist",
+    cardContinuous: "Laufend möglich",
+    cardNoReachable: "Derzeit keine erreichbare Frist",
+    cardUnreachableSkipped: (label, date) => `Übersprungen wegen Vorlaufzeit: ${label} (${date})`,
+    cardDaysLeft: (d) => `noch ${d} Tage`,
+    cardCriteriaScore: (p, t) => `${p} von ${t} Kriterien erfüllt`,
+    cardShowCriteria: "Details & Quellen",
+    cardHideCriteria: "Details ausblenden",
+    cardOfficialLink: "Richtlinie öffnen",
     cardPassed: "Erfüllt",
     cardOpen: "Offen",
     cardFailed: "Nicht erfüllt",
-    cardHard: "Hartes Kriterium",
-    cardSoft: "Weiches Kriterium",
-    cardVerified: "Geprüft am",
-    cardSourceOfficial: "Offizielle Quelle",
-    cardSourceSecondary: "Sekundärquelle",
+    cardHard: "Pflicht",
+    cardSoft: "Empfehlung",
+    cardVerified: "Geprüft",
+    cardSourceOfficial: "Offiziell",
+    cardSourceSecondary: "Sekundär",
     cardSourceUnverified: "Ungeprüft",
     benefitTypes: {
       grant: "Zuschuss",
       stipend: "Stipendium",
-      tax_credit: "Steuerliche Förderung",
+      tax_credit: "Steuervorteil",
       investor_grant: "Investorenzuschuss",
-      grant_and_loan: "Zuschuss und Darlehen",
-      equity: "Beteiligungskapital",
+      grant_and_loan: "Zuschuss & Darlehen",
+      equity: "Beteiligung",
     },
     emptySection: "Keine Programme in dieser Kategorie.",
-    footerNote:
-      "Datenstand des kuratierten Datensatzes: 25.12.2026. Alle Entscheidungen werden deterministisch im Browser berechnet.",
+    emptyFilterResult: "Keine Programme passen zum aktuellen Filter.",
+    resetFilters: "Filter zurücksetzen",
+    footerNote: "Datenstand: 25.12.2026 · Deterministische Berechnung im Browser",
   },
   en: {
     appName: "Funding Eligibility Checker",
-    tagline: "Deterministic eligibility check for startup funding programmes",
-    privacyBadge: "Runs locally in your browser. Nothing is transmitted or stored.",
+    tagline: "Startup funding eligibility in minutes",
+    privacyBadge: "100% local in your browser. Nothing is transmitted.",
     navStart: "Start",
     navWizard: "Questionnaire",
     navResults: "Results",
-    heroTitle: "Find out in under five minutes which public funding programmes your startup can apply to",
+    heroTitle: "Find the right public funding programmes for your startup in 2 minutes",
     heroLead: (count) =>
-      `Answer up to 14 core questions. A deterministic rule engine tests your facts against ${count} curated EU, national and state programmes. Every verdict links to its source and verification date.`,
+      `Answer just the key questions on location, team and project. A deterministic rule engine checks ${count} EU, national and regional programmes with verified official source links.`,
+    heroStatProgrammes: "Programmes",
+    heroStatEu: "EU-wide",
+    heroStatCountries: "EU countries covered",
+    heroStatPrivacy: "No sign-up",
     startButton: "Start eligibility check",
     browseAllButton: (count) => `Browse all ${count} programmes`,
-    howItWorksTitle: "How the check works",
-    pillar1Title: "Three explicit states",
-    pillar1Body:
-      "Eligible on stated facts, needs a check, or excluded with the exact reason. Unknown answers never exclude a programme.",
-    pillar2Title: "Every rule carries a source",
-    pillar2Body:
-      "Each criterion lists its source link, official or secondary status, and last verification date. Deadlines account for lead time.",
-    pillar3Title: "Actionable near misses",
-    pillar3Body:
-      "When exactly one changeable hard criterion fails, the card states the concrete change that flips the verdict.",
-    examplesTitle: "Try a reference profile right away",
-    examplesSub:
-      "Load one of the tested reference profiles to inspect verdicts, amount estimates, reachable deadlines and adaptive follow-ups.",
-    loadExample: "Load profile",
+    howItWorksTitle: "How it works",
+    pillar1Title: "1. Fill in a short profile",
+    pillar1Body: "Every question is optional. Unknown answers never exclude a programme.",
+    pillar2Title: "2. Clear, sourced verdicts",
+    pillar2Body: "Sorted by eligibility, funding estimate and next reachable deadline.",
+    pillar3Title: "3. Shortlist & PDF export",
+    pillar3Body: "Checks conflicts between programmes, highlights near misses and exports a one-page PDF.",
+    examplesTitle: "Or try a reference startup profile",
+    examplesSub: "One click loads a realistic startup profile straight into the results.",
+    loadExample: "Try profile",
     wizardStepOf: (s, t) => `Step ${s} of ${t}`,
-    wizardSkipNote:
-      "Every question is optional. Leave fields blank or select \"I do not know\" if a fact is not settled yet.",
+    wizardSkipNote: "Every field is optional. Leave anything unsettled blank.",
     wizardPrev: "Back",
     wizardNext: "Next",
-    wizardFinish: "Calculate results",
+    wizardFinish: "See results",
+    wizardShowResults: (n) => (n > 0 ? `See results (${n} eligible)` : "See results"),
     wizardClearField: "Clear",
-    wizardUnknown: "I do not know",
+    wizardUnknown: "Unsure",
+    wizardAdvancedShow: (n) => `Show advanced options (${n} optional)`,
+    wizardAdvancedHide: "Hide advanced options",
+    wizardLiveTitle: "Live preview",
+    wizardLiveEligible: "Eligible",
+    wizardLiveOpen: "Needs check",
+    wizardLiveNearMiss: "Near miss",
+    wizardQuickCountries: "Popular",
+    wizardAllCountries: "All countries (27 EU states & more)",
     yes: "Yes",
     no: "No",
-    derivedPreviewTitle: "Derived profile facts",
+    derivedPreviewTitle: "Computed automatically",
     derivedSme: "SME class",
     derivedAge: "Company age",
-    derivedDeMinimis: "De minimis headroom",
-    monthsUnit: "months",
-    notDetermined: "Unknown",
+    derivedDeMinimis: "De minimis free",
+    monthsUnit: "mo",
+    notDetermined: "Open",
     steps: {
-      location: "Location",
-      company: "Company",
-      team: "Founding team",
-      project: "Project and R&D",
+      location: "Location & stage",
+      company: "Size & team",
+      project: "Project & R&D",
       funding: "Prior funding",
+    },
+    stepSubtitles: {
+      location: "Where is your startup based and is it incorporated yet?",
+      company: "Company size and key facts about your founding team.",
+      project: "Technology focus, maturity and research activity.",
+      funding: "Previous public grants and state aid received.",
     },
     fields: {
       country: "Country of registered office",
-      state: "German federal state of registered office",
+      state: "German federal state",
       city: "City (optional)",
       residenceState: "Main residence of founders (German state)",
       founded: "Is the company already incorporated?",
-      registrationDate: "Date of incorporation or commercial register entry",
+      registrationDate: "Incorporation / commercial register date",
       legalForm: "Legal form",
-      fte: "Headcount in full-time equivalents (FTE)",
+      fte: "Headcount (FTE)",
       turnover: "Annual turnover (EUR)",
       balance: "Balance sheet total (EUR)",
-      hasRevenue: "Does the company already generate revenue?",
-      corpShareholders: "Do other companies hold 25% or more of shares?",
-      corpShareholdersHelp:
-        "Corporate shareholdings of 25% or more require linked-enterprise checks, so SME class stays unknown.",
+      hasRevenue: "Generating revenue already?",
+      corpShareholders: "Do other companies hold >= 25% shares?",
+      corpShareholdersHelp: "Needed to determine independent EU SME status.",
       foundersCount: "Number of founders",
-      allFullTime: "Do all funded founders work full time on the startup?",
-      qualifications: "Founder qualifications (for EXIST stipend estimate)",
-      qualificationsHelp:
-        "Optional: calculates monthly stipend rates (doctorate EUR 3,000, graduate EUR 2,500, vocational EUR 2,000, student EUR 1,000).",
-      maxYearsDegree: "Longest time since graduation in the team (years)",
-      universityHost: "Does a university or research institution host the application?",
-      enrolledStudents: "Are any founders currently enrolled students?",
-      permanentEmployment: "Does any founder hold permanent employment alongside?",
-      womenLed: "Optional: Is a woman in a leading role in the founding team?",
-      womenLedHelp:
-        "Optional and asked at team level only. Used exclusively for programmes such as Women TechEU.",
-      tags: "Sector and technology tags",
+      allFullTime: "All funded founders working full time?",
+      qualifications: "Founder qualifications (for EXIST estimate)",
+      qualificationsHelp: "Optional: calculates exact monthly stipend rates.",
+      maxYearsDegree: "Max years since graduation in the team",
+      universityHost: "Hosted by a university or research institution?",
+      enrolledStudents: "Any founders currently enrolled as students?",
+      permanentEmployment: "Any founder in permanent employment alongside?",
+      womenLed: "Woman in a leading role in the founding team?",
+      womenLedHelp: "Optional. Used exclusively for programmes such as Women TechEU.",
+      tags: "Sector and technology focus",
       maturity: "Project maturity",
-      trl: "Technology Readiness Level (TRL 1 to 9, self-assessed)",
-      trlHelp: "TRL 5 means technology validated in a relevant environment (relevant for EIC Accelerator).",
-      rdActivity: "Does the company carry out its own R&D?",
-      annualRdSpend: "Estimated annual R&D spend (EUR, optional)",
-      foreignPartners: "Partner countries abroad (excluding your own country)",
-      consortiumPartners: "Total independent consortium partners (including your company)",
-      buildsOnEu: "Does the project build on results of an EU-funded research project?",
-      deMinimis: "De minimis aid received over the last three years (EUR)",
-      deMinimisHelp: "The EU de minimis ceiling is EUR 300,000 per company over three years.",
+      trl: "Technology Readiness Level (TRL 1 to 9)",
+      trlHelp: "TRL 5 means technology validated in a relevant environment.",
+      rdActivity: "Own research and development (R&D)?",
+      annualRdSpend: "Annual R&D spend (EUR, optional)",
+      foreignPartners: "Partner countries abroad (excluding your own)",
+      consortiumPartners: "Total independent consortium partners (incl. you)",
+      buildsOnEu: "Builds on results of an EU-funded research project?",
+      deMinimis: "De minimis aid received (last 3 years, EUR)",
+      deMinimisHelp: "The EU de minimis ceiling is EUR 300,000 over three years.",
       priorProgrammes: "Public funding programmes received so far",
-      equity: "Balance-sheet equity financing (EUR, optional)",
+      equity: "Paid-in equity on balance sheet (EUR, optional)",
     },
     legalForms: {
-      limited_company: "Limited liability company (GmbH, UG, Oy, SAS, SL)",
+      limited_company: "Limited company (GmbH, UG, Oy, SAS, SL)",
       partnership: "Partnership (GbR, OHG, KG)",
       sole_proprietor: "Sole proprietorship",
       other: "Other legal form",
     },
     maturities: {
       idea: "Idea / concept",
-      prototype: "Working prototype",
-      pilot: "Pilot phase with early users",
+      prototype: "Prototype",
+      pilot: "Pilot",
       market: "On the market",
     },
     qualifications: {
-      doctorate: "Doctorate (EUR 3,000/month)",
-      graduate: "University graduate (EUR 2,500/month)",
-      vocational: "Vocational qualification (EUR 2,000/month)",
-      student: "Student (EUR 1,000/month)",
+      doctorate: "Doctorate (EUR 3,000/mo)",
+      graduate: "Graduate (EUR 2,500/mo)",
+      vocational: "Vocational (EUR 2,000/mo)",
+      student: "Student (EUR 1,000/mo)",
     },
     smeClasses: {
-      micro: "Micro enterprise",
-      small: "Small enterprise",
-      medium: "Medium enterprise",
-      large: "Large enterprise",
+      micro: "Micro",
+      small: "Small",
+      medium: "Medium",
+      large: "Large",
     },
-    resultsTitle: "Eligibility results",
-    referenceDateLabel: "Evaluation reference date",
-    editAnswers: "Edit answers",
-    exportPdf: "Export shortlist PDF",
+    resultsTitle: "Your funding programmes",
+    resultsSubtitle: (n) => `${n} curated programmes checked against your profile`,
+    referenceDateLabel: "Reference date",
+    editAnswers: "Edit profile",
+    exportPdf: "Export PDF",
     printShortlist: "Print",
     resetProfile: "Start over",
-    disclaimerTitle: "Legal notice",
+    disclaimerTitle: "Notice",
     disclaimerBody:
-      "Verdicts indicate whether the startup is eligible to apply on the stated facts. Public grants carry no legal entitlement (exception: tax-based schemes such as Forschungszulage and WBSO). Only the linked official programme guideline is binding.",
+      "Verdicts indicate eligibility to apply on the stated facts. Only the linked official programme guideline is binding (no legal entitlement to grants, except statutory tax credits).",
     verdictEligible: "Eligible on stated facts",
-    verdictNeedsCheck: "Needs a check",
+    verdictEligibleShort: "Eligible",
+    verdictNeedsCheck: "Needs check",
     verdictExcluded: "Excluded",
     nearMissBadge: "Near miss",
-    nearMissSectionLabel: "What would change the verdict",
-    draftBadge: "Rule set in draft",
-    draftTooltip: "Some criteria from the official guideline are not modelled yet for this programme.",
-    statusToConfirm: "2027 status to confirm",
+    nearMissSectionLabel: "How to qualify",
+    tabAll: "All",
+    searchPlaceholder: "Search programme, provider or country...",
+    draftBadge: "Draft",
+    draftTooltip: "Some guideline details are not modelled yet for this programme.",
+    statusToConfirm: "2027 TBC",
     statusClosed: "Closed",
     statusUpcoming: "Upcoming",
-    staleBadge: "Verified over 90 days ago",
+    staleBadge: "Verified > 90d ago",
     deMinimisWarning: (shortfall, headroom) =>
-      `De minimis warning: Estimated or maximum aid exceeds remaining headroom (${headroom}) by ${shortfall}.`,
+      `De minimis limit exceeded: aid exceeds remaining headroom (${headroom}) by ${shortfall}.`,
     levelAll: "All levels",
     levelEu: "EU",
     levelNational: "National",
-    levelState: "State / City",
-    onlyNearMisses: "Near misses only",
-    followUpTitle: "Resolve open follow-up questions",
+    levelState: "Regional",
+    followUpTitle: "Resolve open programmes",
     followUpSubtitle: (n) =>
-      `Showing only the ${n} missing field(s) that can decide programmes still in play.`,
-    shortlistTitle: "Shortlist and funding sequence",
-    shortlistSubtitle:
-      "Select programmes for your shortlist to check cross-programme exclusions, incompatibilities and suggested order.",
-    shortlistAdd: "Add to shortlist",
-    shortlistAdded: "In shortlist",
-    shortlistEmpty: "Select at least one programme to export your one-page PDF shortlist.",
-    conflictsTitle: "Conflicts and exclusions",
+      `Answer the highest-impact open questions (${n}) to turn open programmes into clear verdicts.`,
+    followUpEmptyPrompt:
+      "No profile facts entered yet. Start the short questionnaire or answer the first key questions below.",
+    followUpStartWizard: "Start questionnaire",
+    followUpShowAll: (n) => `Show ${n} more open questions`,
+    followUpShowLess: "Show fewer",
+    followUpProgrammesImpact: (n) => `decides ${n} ${n === 1 ? "programme" : "programmes"}`,
+    shortlistTitle: "Shortlist",
+    shortlistSubtitle: "Check conflicts, incompatibilities and suggested order",
+    shortlistAdd: "Save",
+    shortlistAdded: "Saved",
+    shortlistEmpty: "Click \"Save\" on programmes to check conflicts and suggested sequence.",
+    shortlistShowDetails: "Details & order",
+    shortlistHideDetails: "Hide",
+    conflictsTitle: "Conflicts & exclusions",
     sequenceTitle: "Suggested sequence",
-    cardAmountLabel: "Funding amount",
-    cardEstimatedPrefix: "Estimated for your profile",
-    cardMaxPrefix: "Maximum amount",
-    cardOwnContribution: "Own contribution",
-    cardNextDeadline: "Next reachable deadline",
+    cardAmountLabel: "Funding",
+    cardEstimatedPrefix: "Est.",
+    cardMaxPrefix: "Up to",
+    cardOwnContribution: "own share",
+    cardNextDeadline: "Next deadline",
     cardContinuous: "Continuous intake",
-    cardNoReachable: "No reachable deadline found",
-    cardUnreachableSkipped: (label, date) =>
-      `Skipped due to lead time: ${label} (${date})`,
+    cardNoReachable: "No reachable deadline right now",
+    cardUnreachableSkipped: (label, date) => `Skipped due to lead time: ${label} (${date})`,
     cardDaysLeft: (d) => `${d} days left`,
-    cardShowCriteria: "Show criteria and sources",
-    cardHideCriteria: "Hide criteria",
+    cardCriteriaScore: (p, t) => `${p} of ${t} criteria met`,
+    cardShowCriteria: "Details & sources",
+    cardHideCriteria: "Hide details",
     cardOfficialLink: "Official guideline",
     cardPassed: "Passed",
     cardOpen: "Open",
     cardFailed: "Failed",
-    cardHard: "Hard criterion",
-    cardSoft: "Soft criterion",
+    cardHard: "Required",
+    cardSoft: "Guidance",
     cardVerified: "Verified",
-    cardSourceOfficial: "Official source",
-    cardSourceSecondary: "Secondary source",
+    cardSourceOfficial: "Official",
+    cardSourceSecondary: "Secondary",
     cardSourceUnverified: "Unverified",
     benefitTypes: {
       grant: "Grant",
       stipend: "Stipend",
       tax_credit: "Tax credit",
       investor_grant: "Investor grant",
-      grant_and_loan: "Grant and loan",
+      grant_and_loan: "Grant & loan",
       equity: "Equity",
     },
     emptySection: "No programmes in this category.",
-    footerNote:
-      "Curated dataset verified 2026-12-25. All verdicts are computed deterministically in your browser.",
+    emptyFilterResult: "No programmes match your current filter.",
+    resetFilters: "Reset filters",
+    footerNote: "Dataset verified 2026-12-25 · Computed deterministically in your browser",
   },
 };
