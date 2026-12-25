@@ -5,4 +5,5 @@ out
 .env.*
 .next
 .netlify
+*.tsbuildinfo
 funding-checker-claude-code-package.zip
