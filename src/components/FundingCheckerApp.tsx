@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -9,8 +9,8 @@ import {
   Lock,
   Sparkles,
 } from "lucide-react";
-import { evaluateAll } from "../engine/index";
-import type { CrossRule, Profile, Programme } from "../engine/index";
+import { evaluateAll } from "../engine";
+import type { CrossRule, Profile, Programme } from "../engine";
 import { COPY, type Locale } from "../lib/i18n";
 import { PROFILE_PRESETS, type ProfilePreset } from "../lib/presets";
 import { ResultsView } from "./ResultsView";
@@ -35,6 +35,10 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
   const [shortlistIds, setShortlistIds] = useState<string[]>([]);
 
   const t = COPY[locale];
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [view]);
 
   const results = useMemo(
     () => evaluateAll(programmes, profile, today),
