@@ -35,16 +35,16 @@ Gate: `npm test` green, every programme has an expected verdict in every referen
 
 Gate: an expert reviews the verdicts of 50 test profiles; at least 95% of hard-criteria verdicts are correct. Record the review in `docs/review-log.md`.
 
-## Milestone 3: web app
+## Milestone 3: web app (built)
 
-- [ ] Scaffold Next.js (App Router), TypeScript, Tailwind; import `src/engine` unchanged
-- [ ] Wizard for the 14 core questions, one block per screen, every question skippable ("I do not know")
-- [ ] Result page with three lists; excluded programmes show the single reason; near misses are marked
-- [ ] Programme card: verdict per criterion, source link, verified date, amount, own contribution, next reachable deadline, "rule set in draft" flag
-- [ ] Adaptive follow-up questions: ask only for fields that are unknown in programmes still in play
-- [ ] German and English UI following the copy rules in `CLAUDE.md`
-- [ ] PDF export of the shortlist (one page)
-- [ ] Accessibility: keyboard navigation, labels, contrast; works on a phone
+- [x] Scaffold Next.js (App Router), TypeScript, Tailwind; import `src/engine` unchanged
+- [x] Wizard for the 14 core questions, one block per screen, every question skippable ("I do not know")
+- [x] Result page with three lists; excluded programmes show the single reason; near misses are marked
+- [x] Programme card: verdict per criterion, source link, verified date, amount, own contribution, next reachable deadline, "rule set in draft" flag
+- [x] Adaptive follow-up questions: ask only for fields that are unknown in programmes still in play
+- [x] German and English UI following the copy rules in `CLAUDE.md`
+- [x] PDF export of the shortlist (one page)
+- [x] Accessibility: keyboard navigation, labels, contrast; works on a phone
 - [ ] Playwright smoke test: worked example from start to result
 
 Gate: median time from first question to result under five minutes in five moderated test sessions.
@@ -55,7 +55,7 @@ Gate: median time from first question to result under five minutes in five moder
 - [ ] Import script from `data/programmes/*.json`; the JSON files stay the reviewed source of truth until the admin screen is live
 - [ ] Admin review screen: old rule, proposed rule and source text side by side; approve or correct
 - [ ] Ingestion worker: scheduled fetch of official pages, hash comparison, LLM proposal of rule diffs into the review queue (read the current Anthropic API documentation first)
-- [ ] 90-day rule: criteria not verified for 90 days show "to be confirmed" on the card
+- [x] 90-day rule: criteria not verified for 90 days show "to be confirmed" on the card
 
 Gate: a changed official page leads to a reviewed, published rule update within two working days, shown in the change log.
 
