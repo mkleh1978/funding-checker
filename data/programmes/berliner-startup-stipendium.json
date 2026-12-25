@@ -1,0 +1,54 @@
+{
+  "id": "berliner-startup-stipendium",
+  "name": "Berliner Startup Stipendium (other incubators)",
+  "provider": "Land Berlin / incubators",
+  "level": "state",
+  "region": "DE-BE",
+  "official_url": "https://www.berlin.de/sen/wirtschaft/gruenden-und-foerdern/gruendungs-und-startup-foerderung/finanzielle-foerderung/zuschuesse/20260420_eng_uebersicht_berlinde_final.pdf",
+  "benefit": {
+    "type": "stipend",
+    "notes": "Awarded through several incubators, each with its own focus and batch dates"
+  },
+  "calls": [
+    {
+      "label": "Per incubator",
+      "deadline": null,
+      "lead_time_note": "Batch dates differ per incubator"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "residence",
+      "kind": "hard",
+      "test": {
+        "field": "founders.residence_state",
+        "op": "eq",
+        "value": "BE"
+      },
+      "explain": "Founders live in Berlin",
+      "changeable": true,
+      "source_url": "https://www.berlin.de/sen/wirtschaft/gruenden-und-foerdern/gruendungs-und-startup-foerderung/finanzielle-foerderung/zuschuesse/20260420_eng_uebersicht_berlinde_final.pdf",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_prior_bss",
+      "kind": "hard",
+      "test": {
+        "field": "funding.prior_programmes",
+        "op": "contains_none",
+        "value": [
+          "berliner-startup-stipendium",
+          "sibb-incubator"
+        ]
+      },
+      "explain": "No earlier Berlin Startup Scholarship",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Split into one programme record per incubator in M2."
+}

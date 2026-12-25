@@ -1,0 +1,68 @@
+{
+  "id": "zim",
+  "name": "ZIM (Zentrales Innovationsprogramm Mittelstand)",
+  "provider": "BMWE",
+  "level": "national",
+  "region": "DE",
+  "official_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/fue-einzelprojekte-zim.html",
+  "benefit": {
+    "type": "grant",
+    "rate": 0.45,
+    "notes": "Eligible costs up to EUR 690,000 for a single project. Small young companies: 45% single, 50% national cooperation, 60% international cooperation. At most two projects a year."
+  },
+  "calls": [
+    {
+      "label": "Continuous",
+      "deadline": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "company.country",
+        "op": "eq",
+        "value": "DE"
+      },
+      "explain": "Company in Germany",
+      "source_url": "https://www.ihk.de/nordschwarzwald/innovationn/innovation/foerderprogramme/zim-6415284",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "size",
+      "kind": "hard",
+      "test": {
+        "field": "derived.sme_class",
+        "op": "in",
+        "value": [
+          "micro",
+          "small",
+          "medium"
+        ]
+      },
+      "explain": "Small or medium-sized company",
+      "source_url": "https://www.ihk.de/nordschwarzwald/innovationn/innovation/foerderprogramme/zim-6415284",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd",
+      "kind": "hard",
+      "test": {
+        "field": "project.rd_activity",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "R&D project with technical risk",
+      "source_url": "https://www.ihk.de/nordschwarzwald/innovationn/innovation/foerderprogramme/zim-6415284",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Larger mid-sized companies are eligible at lower rates and are not modelled. Feasibility studies for companies up to 10 years old are a separate module."
+}

@@ -1,0 +1,137 @@
+{
+  "id": "business-finland-sprint",
+  "name": "Business Finland Sprint Grant",
+  "provider": "Business Finland",
+  "level": "national",
+  "region": "FI",
+  "official_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 100000,
+    "currency": "EUR",
+    "rate": 0.75,
+    "notes": "De minimis grant. Two thirds of costs must be R&D."
+  },
+  "calls": [
+    {
+      "label": "Continuous since 1 Sep 2026",
+      "deadline": null,
+      "lead_time_note": "Meeting with a Business Finland expert before applying"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "company.country",
+        "op": "eq",
+        "value": "FI"
+      },
+      "explain": "Finnish limited liability company operating in Finland",
+      "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "legal_form",
+      "kind": "hard",
+      "test": {
+        "field": "company.legal_form",
+        "op": "eq",
+        "value": "limited_company"
+      },
+      "explain": "Limited liability company",
+      "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "small",
+      "kind": "hard",
+      "test": {
+        "field": "derived.sme_class",
+        "op": "in",
+        "value": [
+          "micro",
+          "small"
+        ]
+      },
+      "explain": "Small enterprise under the EU definition",
+      "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "equity",
+      "kind": "hard",
+      "test": {
+        "field": "funding.equity_eur",
+        "op": "gte",
+        "value": 50000
+      },
+      "explain": "At least EUR 50,000 equity financing on the balance sheet",
+      "changeable": true,
+      "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "team",
+      "kind": "hard",
+      "test": {
+        "field": "founders.count",
+        "op": "gte",
+        "value": 2
+      },
+      "explain": "At least two committed people working in Finland",
+      "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_prior_bf",
+      "kind": "hard",
+      "test": {
+        "field": "funding.prior_programmes",
+        "op": "contains_none",
+        "value": [
+          "business-finland-sprint",
+          "business-finland-tempo",
+          "business-finland-rd",
+          "business-finland-yic",
+          "business-finland-dta"
+        ]
+      },
+      "when": {
+        "field": "derived.age_months",
+        "op": "lt",
+        "value": 60
+      },
+      "explain": "No earlier Business Finland funding",
+      "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd",
+      "kind": "soft",
+      "test": {
+        "field": "project.rd_activity",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Project is mostly R&D",
+      "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ]
+}

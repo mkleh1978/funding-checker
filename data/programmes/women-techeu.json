@@ -1,0 +1,72 @@
+{
+  "id": "women-techeu",
+  "name": "Women TechEU",
+  "provider": "Women TechEU 2 EIC consortium",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://womentecheurope.eu/active-calls/",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 75000,
+    "currency": "EUR"
+  },
+  "calls": [
+    {
+      "label": "Full proposal deadline 6",
+      "deadline": "2027-01-14",
+      "lead_time_note": "Eligibility letter required first (weekly cut-offs)"
+    },
+    {
+      "label": "Later 2027 deadlines",
+      "deadline": null,
+      "lead_time_note": "Dates differ between the programme site and third-party listings. Verify on the official page."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "derived.in_eu_or_associated",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Established in an EU Member State or associated country",
+      "source_url": "https://womentecheurope.eu/active-calls/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "women_led",
+      "kind": "hard",
+      "test": {
+        "field": "founders.women_led",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Woman in a leading role in the company",
+      "source_url": "https://womentecheurope.eu/active-calls/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "deep_tech",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": [
+          "deep-tech"
+        ]
+      },
+      "explain": "Early-stage deep tech startup",
+      "source_url": "https://womentecheurope.eu/active-calls/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Detailed criteria (company age, prior funding) are in the Guidelines for Applicants and are not modelled yet."
+}

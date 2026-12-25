@@ -1,0 +1,61 @@
+{
+  "description": "Worked example from docs/concept.md: Berlin GmbH, eight months old, three full-time founders, four staff, AI fraud-detection prototype, no revenue, no foreign partner, no public funding so far.",
+  "today": "2026-12-25",
+  "profile": {
+    "company": {
+      "country": "DE",
+      "state": "BE",
+      "city": "Berlin",
+      "founded": true,
+      "registration_date": "2026-04-20",
+      "legal_form": "limited_company",
+      "fte": 4,
+      "turnover_eur": 0,
+      "balance_eur": 150000,
+      "has_revenue": false,
+      "corporate_shareholders_25": false
+    },
+    "founders": {
+      "count": 3,
+      "all_full_time": true,
+      "residence_state": "BE",
+      "max_years_since_degree": 3,
+      "women_led": false,
+      "enrolled_students": false
+    },
+    "project": {
+      "tags": ["ai", "technology", "software", "fintech"],
+      "maturity": "prototype",
+      "rd_activity": true,
+      "foreign_partner_countries": 0,
+      "consortium_partners": 1,
+      "builds_on_eu_project": false
+    },
+    "funding": {
+      "de_minimis_received_eur": 0,
+      "prior_programmes": [],
+      "equity_eur": 25000
+    }
+  },
+  "expected": {
+    "profit-fruehphase-be": "eligible",
+    "forschungszulage": "eligible",
+    "zim": "eligible",
+    "invest": "eligible",
+    "gruendungsbonus-plus-be": "eligible",
+    "berliner-startup-stipendium": "eligible",
+    "sibb-incubator": "needs_check",
+    "exist-gruendungsstipendium": "needs_check",
+    "eic-accelerator": "needs_check",
+    "eurostars": "excluded",
+    "eic-pathfinder-open": "excluded",
+    "eic-transition": "excluded",
+    "innofounder-hh": "excluded",
+    "innorampup-hh": "excluded",
+    "vinnova-innovative-startups": "excluded",
+    "business-finland-sprint": "excluded",
+    "bpifrance-ilab": "excluded",
+    "women-techeu": "excluded",
+    "creative-europe-games": "excluded"
+  }
+}

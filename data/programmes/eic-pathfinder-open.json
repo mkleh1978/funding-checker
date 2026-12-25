@@ -1,0 +1,72 @@
+{
+  "id": "eic-pathfinder-open",
+  "name": "EIC Pathfinder Open",
+  "provider": "European Innovation Council",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 4000000,
+    "currency": "EUR",
+    "notes": "Per project, shared by the consortium"
+  },
+  "calls": [
+    {
+      "label": "Stage 1 2027",
+      "deadline": "2027-02-25"
+    },
+    {
+      "label": "Stage 2 2027",
+      "deadline": "2027-09-16",
+      "lead_time_note": "Only for consortia shortlisted in stage 1"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "derived.in_eu_or_associated",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Established in an EU Member State or associated country",
+      "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "consortium_size",
+      "kind": "hard",
+      "test": {
+        "field": "project.consortium_partners",
+        "op": "gte",
+        "value": 3
+      },
+      "explain": "Consortium of at least three partners",
+      "changeable": true,
+      "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "consortium_countries",
+      "kind": "hard",
+      "test": {
+        "field": "project.foreign_partner_countries",
+        "op": "gte",
+        "value": 2
+      },
+      "explain": "Partners from at least three countries",
+      "changeable": true,
+      "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Early-stage research. Two-stage procedure with interview is new in 2027."
+}

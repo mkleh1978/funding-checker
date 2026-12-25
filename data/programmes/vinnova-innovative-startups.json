@@ -1,0 +1,82 @@
+{
+  "id": "vinnova-innovative-startups",
+  "name": "Vinnova Innovative Startups 2026",
+  "provider": "Vinnova",
+  "level": "national",
+  "region": "SE",
+  "official_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
+  "age_reference_date": "2027-03-23",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 500000,
+    "currency": "SEK",
+    "rate": 1.0,
+    "notes": "Project of up to nine months"
+  },
+  "calls": [
+    {
+      "label": "2026 call",
+      "deadline": "2027-01-12"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "company.country",
+        "op": "eq",
+        "value": "SE"
+      },
+      "explain": "Swedish company",
+      "source_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "headcount",
+      "kind": "hard",
+      "test": {
+        "field": "company.fte",
+        "op": "lte",
+        "value": 10
+      },
+      "explain": "At most 10 full-time equivalents",
+      "source_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_max",
+      "kind": "hard",
+      "test": {
+        "field": "derived.age_months",
+        "op": "lte",
+        "value": 120
+      },
+      "explain": "At most 10 years old on the decision date 23 March 2027",
+      "source_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_prior_2025",
+      "kind": "hard",
+      "test": {
+        "field": "funding.prior_programmes",
+        "op": "contains_none",
+        "value": [
+          "vinnova-innovative-startups-2025"
+        ]
+      },
+      "explain": "Not funded in the 2025 call",
+      "source_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ]
+}

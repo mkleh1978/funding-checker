@@ -1,0 +1,78 @@
+{
+  "id": "innorampup-hh",
+  "name": "InnoRampUp",
+  "provider": "IFB Hamburg / IFB Innovationsstarter",
+  "level": "state",
+  "region": "DE-HH",
+  "official_url": "https://www.innovationsstarter.com",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 150000,
+    "currency": "EUR"
+  },
+  "calls": [
+    {
+      "label": "Continuous",
+      "deadline": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "all": [
+          {
+            "field": "company.country",
+            "op": "eq",
+            "value": "DE"
+          },
+          {
+            "field": "company.state",
+            "op": "eq",
+            "value": "HH"
+          }
+        ]
+      },
+      "explain": "Seat in Hamburg",
+      "changeable": true,
+      "source_url": "https://ifbhh.de/api/services/document/590",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_max",
+      "kind": "hard",
+      "test": {
+        "field": "derived.age_months",
+        "op": "lt",
+        "value": 24
+      },
+      "explain": "Exists for less than two years",
+      "source_url": "https://ifbhh.de/api/services/document/590",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "innovation",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": [
+          "technology",
+          "deep-tech",
+          "ai",
+          "software"
+        ]
+      },
+      "explain": "Technologically highly innovative",
+      "source_url": "https://ifbhh.de/api/services/document/590",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ]
+}

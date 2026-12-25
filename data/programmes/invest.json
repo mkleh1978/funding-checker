@@ -1,0 +1,79 @@
+{
+  "id": "invest",
+  "name": "INVEST Zuschuss für Wagniskapital",
+  "provider": "BAFA",
+  "level": "national",
+  "region": "DE",
+  "official_url": "https://www.bundeswirtschaftsministerium.de/INVEST",
+  "benefit": {
+    "type": "investor_grant",
+    "rate": 0.15,
+    "notes": "Paid to the business angel, 15% of the investment"
+  },
+  "calls": [
+    {
+      "label": "Continuous",
+      "deadline": null
+    }
+  ],
+  "status_note": "Guideline is dated to run until December 2026. Confirm the 2027 status before showing this programme.",
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "company.country",
+        "op": "eq",
+        "value": "DE"
+      },
+      "explain": "Company with seat or branch in Germany",
+      "source_url": "https://www.bundeswirtschaftsministerium.de/INVEST",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "founded",
+      "kind": "hard",
+      "test": {
+        "field": "company.founded",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Company exists",
+      "source_url": "https://www.bundeswirtschaftsministerium.de/INVEST",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_max",
+      "kind": "hard",
+      "test": {
+        "field": "derived.age_months",
+        "op": "lte",
+        "value": 84
+      },
+      "explain": "Not older than seven years",
+      "source_url": "https://www.bundeswirtschaftsministerium.de/INVEST",
+      "source_quote": "nicht älter als sieben Jahre",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "headcount",
+      "kind": "hard",
+      "test": {
+        "field": "company.fte",
+        "op": "lt",
+        "value": 50
+      },
+      "explain": "Fewer than 50 full-time equivalents",
+      "source_url": "https://www.bundeswirtschaftsministerium.de/INVEST",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ]
+}

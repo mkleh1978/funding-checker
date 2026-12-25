@@ -1,0 +1,90 @@
+{
+  "id": "eic-accelerator",
+  "name": "EIC Accelerator",
+  "provider": "European Innovation Council",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://eic.ec.europa.eu/eic-frequently-asked-questions/faqs-eic-accelerator_en",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 2500000,
+    "currency": "EUR",
+    "rate": 0.7,
+    "notes": "Grant below EUR 2.5m at 70%; optional equity of EUR 1m to 10m"
+  },
+  "calls": [
+    {
+      "label": "Full proposals batch 1",
+      "deadline": "2027-01-20",
+      "lead_time_note": "Requires a GO on the short proposal beforehand"
+    },
+    {
+      "label": "Full proposals batch 2",
+      "deadline": "2027-03-17",
+      "lead_time_note": "Requires a GO on the short proposal beforehand"
+    },
+    {
+      "label": "Full proposals batch 3",
+      "deadline": "2027-09-01",
+      "lead_time_note": "Requires a GO on the short proposal beforehand"
+    },
+    {
+      "label": "Full proposals batch 4",
+      "deadline": "2027-11-04",
+      "lead_time_note": "Requires a GO on the short proposal beforehand"
+    },
+    {
+      "label": "Short proposals",
+      "deadline": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "derived.in_eu_or_associated",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Established in an EU Member State or associated country",
+      "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": {
+        "field": "derived.sme_class",
+        "op": "in",
+        "value": [
+          "micro",
+          "small",
+          "medium"
+        ]
+      },
+      "explain": "Single start-up or SME",
+      "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "trl",
+      "kind": "soft",
+      "test": {
+        "field": "project.trl",
+        "op": "gte",
+        "value": 5
+      },
+      "explain": "Technology at TRL 5 or higher",
+      "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Three unsuccessful submissions by the same legal entity end eligibility. Grant-only support once per legal entity."
+}

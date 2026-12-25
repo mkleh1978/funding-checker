@@ -1,0 +1,69 @@
+{
+  "id": "eurostars",
+  "name": "Eurostars",
+  "provider": "Eureka network and national agencies",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://www.eurekanetwork.org/programmes-and-calls/eurostars/",
+  "benefit": {
+    "type": "grant",
+    "rate": 0.5,
+    "notes": "National funding. NL: up to EUR 500,000 for the Dutch share at 50% for SMEs. DE (secondary source): up to 50%, capped at EUR 500,000 for all German partners."
+  },
+  "calls": [
+    {
+      "label": "Call 12",
+      "deadline": "2027-03-04"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "sme",
+      "kind": "hard",
+      "test": {
+        "field": "derived.sme_class",
+        "op": "in",
+        "value": [
+          "micro",
+          "small",
+          "medium"
+        ]
+      },
+      "explain": "Led by an innovative SME",
+      "source_url": "https://www.rvo.nl/nl/subsidies-financiering/eurostars",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd",
+      "kind": "hard",
+      "test": {
+        "field": "project.rd_activity",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Company performs its own R&D",
+      "source_url": "https://www.rvo.nl/nl/subsidies-financiering/eurostars",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "partner_abroad",
+      "kind": "hard",
+      "test": {
+        "field": "project.foreign_partner_countries",
+        "op": "gte",
+        "value": 1
+      },
+      "explain": "At least one partner from a second Eurostars country",
+      "changeable": true,
+      "source_url": "https://www.rvo.nl/nl/subsidies-financiering/eurostars",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Amounts and rates differ per country. Model them per country in M2."
+}

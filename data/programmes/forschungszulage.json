@@ -1,0 +1,50 @@
+{
+  "id": "forschungszulage",
+  "name": "Forschungszulage",
+  "provider": "Finanzamt / Bescheinigungsstelle Forschungszulage",
+  "level": "national",
+  "region": "DE",
+  "official_url": "https://www.ihk.de/regensburg/fachthemen/innovation/foerderprogramme-fuer-innovationen/steuerliche-forschungsfoerderung-forschungszulage--4824522",
+  "benefit": {
+    "type": "tax_credit",
+    "rate": 0.35,
+    "notes": "25% of eligible R&D costs, 35% for SMEs. Assessment base up to EUR 12m a year from 2026."
+  },
+  "calls": [
+    {
+      "label": "Continuous",
+      "deadline": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "company.country",
+        "op": "eq",
+        "value": "DE"
+      },
+      "explain": "Taxable in Germany",
+      "source_url": "https://www.ihk.de/regensburg/fachthemen/innovation/foerderprogramme-fuer-innovationen/steuerliche-forschungsfoerderung-forschungszulage--4824522",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "rd",
+      "kind": "hard",
+      "test": {
+        "field": "project.rd_activity",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Carries out an eligible R&D project",
+      "source_url": "https://www.ihk.de/regensburg/fachthemen/innovation/foerderprogramme-fuer-innovationen/steuerliche-forschungsfoerderung-forschungszulage--4824522",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Next step is certification of the R&D project. SME status only decides the rate, not eligibility."
+}

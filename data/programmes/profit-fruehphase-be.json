@@ -1,0 +1,84 @@
+{
+  "id": "profit-fruehphase-be",
+  "name": "Pro FIT Frühphasenfinanzierung",
+  "provider": "Investitionsbank Berlin",
+  "level": "state",
+  "region": "DE-BE",
+  "official_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
+  "benefit": {
+    "type": "grant_and_loan",
+    "max_amount": 500000,
+    "currency": "EUR",
+    "notes": "Grants and loans for launch costs"
+  },
+  "calls": [
+    {
+      "label": "Continuous",
+      "deadline": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "all": [
+          {
+            "field": "company.country",
+            "op": "eq",
+            "value": "DE"
+          },
+          {
+            "field": "company.state",
+            "op": "eq",
+            "value": "BE"
+          }
+        ]
+      },
+      "explain": "Based in Berlin",
+      "changeable": true,
+      "source_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "small",
+      "kind": "hard",
+      "test": {
+        "field": "derived.sme_class",
+        "op": "in",
+        "value": [
+          "micro",
+          "small"
+        ]
+      },
+      "explain": "Small enterprise",
+      "source_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "technology",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": [
+          "technology",
+          "ai",
+          "deep-tech",
+          "cybersecurity",
+          "software"
+        ]
+      },
+      "explain": "Technology-oriented company",
+      "source_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Phase 1 is limited to companies up to 12 months old according to a secondary source. Model once verified."
+}

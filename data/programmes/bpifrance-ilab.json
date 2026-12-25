@@ -1,0 +1,55 @@
+{
+  "id": "bpifrance-ilab",
+  "name": "Concours d'innovation i-Lab",
+  "provider": "Bpifrance",
+  "level": "national",
+  "region": "FR",
+  "official_url": "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 600000,
+    "currency": "EUR",
+    "notes": "Eligible expenses capped at EUR 1m"
+  },
+  "calls": [
+    {
+      "label": "29th edition",
+      "deadline": "2027-01-28"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "company.country",
+        "op": "eq",
+        "value": "FR"
+      },
+      "explain": "Company is created in France",
+      "source_url": "https://les-aides.fr/aide/Uk_f/oseo/concours-national-d-aide-a-la-creation-d-entreprises-de-technologies-innovantes-du-ministere-de-la-recherche.html",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "registration",
+      "kind": "hard",
+      "test": {
+        "field": "company.registration_date",
+        "op": "after",
+        "value": "2024-12-01"
+      },
+      "when": {
+        "field": "company.founded",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "If already founded, registered after 1 December 2024",
+      "source_url": "https://les-aides.fr/aide/Uk_f/oseo/concours-national-d-aide-a-la-creation-d-entreprises-de-technologies-innovantes-du-ministere-de-la-recherche.html",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ]
+}

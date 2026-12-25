@@ -1,0 +1,54 @@
+{
+  "id": "creative-europe-games",
+  "name": "Creative Europe: video games and immersive content",
+  "provider": "EACEA",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://euagenda.eu/events/2027/02/02/european-video-games-and-immersive-content-crea-media-2027-devvgim",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 200000,
+    "currency": "EUR",
+    "notes": "Maximum taken from a secondary source"
+  },
+  "calls": [
+    {
+      "label": "CREA-MEDIA-2027-DEVVGIM",
+      "deadline": "2027-02-02"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "derived.in_eu_or_associated",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Established in a country participating in Creative Europe MEDIA",
+      "source_url": "https://euagenda.eu/events/2027/02/02/european-video-games-and-immersive-content-crea-media-2027-devvgim",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "sector",
+      "kind": "hard",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": [
+          "games",
+          "xr"
+        ]
+      },
+      "explain": "Video game producer, XR studio or audiovisual production company",
+      "source_url": "https://euagenda.eu/events/2027/02/02/european-video-games-and-immersive-content-crea-media-2027-devvgim",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Development phase of narrative games and immersive content only. The Creative Europe country list differs from Horizon Europe and needs its own list."
+}

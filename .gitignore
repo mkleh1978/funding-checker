@@ -1,0 +1,8 @@
+node_modules
+dist
+out
+.env
+.env.*
+.next
+.netlify
+funding-checker-claude-code-package.zip

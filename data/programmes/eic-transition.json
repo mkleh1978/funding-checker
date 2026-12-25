@@ -1,0 +1,65 @@
+{
+  "id": "eic-transition",
+  "name": "EIC Transition",
+  "provider": "European Innovation Council",
+  "level": "eu",
+  "region": "EU",
+  "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en",
+  "benefit": {
+    "type": "grant",
+    "max_amount": 2500000,
+    "currency": "EUR"
+  },
+  "calls": [
+    {
+      "label": "2027 call",
+      "deadline": "2027-09-14",
+      "lead_time_note": "Some summaries state 16 September 2027. The Funding and Tenders Portal is binding."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "derived.in_eu_or_associated",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Established in an EU Member State or associated country",
+      "source_url": "https://www.bayfor.org/en/eu-funding/research-funding-programmes-for-smes/eic-transition.html",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "feeder_project",
+      "kind": "hard",
+      "test": {
+        "field": "project.builds_on_eu_project",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "Builds on results of an eligible EU-funded project",
+      "source_url": "https://www.bayfor.org/en/eu-funding/research-funding-programmes-for-smes/eic-transition.html",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "not_large",
+      "kind": "hard",
+      "test": {
+        "field": "derived.sme_class",
+        "op": "neq",
+        "value": "large"
+      },
+      "explain": "Large companies cannot apply as single applicant",
+      "source_url": "https://www.bayfor.org/en/eu-funding/research-funding-programmes-for-smes/eic-transition.html",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Single applicants only from 2027. Video pitch required. Feeder project generally ended less than 24 months before the deadline."
+}

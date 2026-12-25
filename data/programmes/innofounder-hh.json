@@ -1,0 +1,75 @@
+{
+  "id": "innofounder-hh",
+  "name": "InnoFounder",
+  "provider": "IFB Hamburg / IFB Innovationsstarter",
+  "level": "state",
+  "region": "DE-HH",
+  "official_url": "https://www.innovationsstarter.com",
+  "benefit": {
+    "type": "stipend",
+    "max_amount": 75000,
+    "currency": "EUR",
+    "notes": "EUR 2,500 per person per month, up to 18 months. EUR 45,000 for solo founders. At most three funded persons."
+  },
+  "calls": [
+    {
+      "label": "Continuous",
+      "deadline": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "all": [
+          {
+            "field": "company.country",
+            "op": "eq",
+            "value": "DE"
+          },
+          {
+            "field": "company.state",
+            "op": "eq",
+            "value": "HH"
+          }
+        ]
+      },
+      "explain": "Registered office in Hamburg",
+      "changeable": true,
+      "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Hamburg/innofounder-wissensbasierte-gruendungsvorhaben.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "company_age_max",
+      "kind": "hard",
+      "test": {
+        "field": "derived.age_months",
+        "op": "lte",
+        "value": 12
+      },
+      "explain": "Startup is at most one year old",
+      "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Hamburg/innofounder-wissensbasierte-gruendungsvorhaben.html",
+      "source_quote": "Ihr Startup höchstens 1 Jahr alt ist",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "headcount",
+      "kind": "hard",
+      "test": {
+        "field": "company.fte",
+        "op": "lte",
+        "value": 5
+      },
+      "explain": "At most five employees",
+      "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Hamburg/innofounder-wissensbasierte-gruendungsvorhaben.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ]
+}

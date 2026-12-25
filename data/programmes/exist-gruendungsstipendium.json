@@ -1,0 +1,78 @@
+{
+  "id": "exist-gruendungsstipendium",
+  "name": "EXIST Gründungsstipendium",
+  "provider": "BMWE / Projektträger Jülich",
+  "level": "national",
+  "region": "DE",
+  "official_url": "https://www.exist.de",
+  "benefit": {
+    "type": "stipend",
+    "notes": "Per month for 12 months: EUR 3,000 doctorate, EUR 2,500 graduate, EUR 2,000 vocational qualification, EUR 1,000 student. Plus material costs up to EUR 30,000 (teams) and EUR 5,000 coaching."
+  },
+  "calls": [
+    {
+      "label": "Continuous until 31 Dec 2029",
+      "deadline": null,
+      "lead_time_note": "Application is prepared with and submitted through the host institution"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "field": "company.country",
+        "op": "eq",
+        "value": "DE"
+      },
+      "explain": "Founding in Germany",
+      "source_url": "https://www.ptj.de/exist/gruenderstipendium",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "team_size",
+      "kind": "hard",
+      "test": {
+        "field": "founders.count",
+        "op": "lte",
+        "value": 3
+      },
+      "explain": "Team of at most three",
+      "source_url": "https://www.ptj.de/exist/gruenderstipendium",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "host",
+      "kind": "hard",
+      "test": {
+        "field": "founders.university_host",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "A university or research institution hosts and submits the application",
+      "changeable": true,
+      "source_url": "https://www.ptj.de/exist/gruenderstipendium",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "degree_recency",
+      "kind": "soft",
+      "test": {
+        "field": "founders.max_years_since_degree",
+        "op": "lte",
+        "value": 5
+      },
+      "explain": "Graduates within five years of their degree (one team member may be an exception)",
+      "source_url": "https://www.ptj.de/exist/gruenderstipendium",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ]
+}

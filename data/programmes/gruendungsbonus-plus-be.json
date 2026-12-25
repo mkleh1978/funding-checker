@@ -1,0 +1,66 @@
+{
+  "id": "gruendungsbonus-plus-be",
+  "name": "GründungsBONUS Plus",
+  "provider": "IBB Business Team",
+  "level": "state",
+  "region": "DE-BE",
+  "official_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Berlin/gruendungsbonusplus-unterstuetzung-aufbau-startup.html",
+  "benefit": {
+    "type": "grant",
+    "notes": "Amount not verified"
+  },
+  "calls": [
+    {
+      "label": "Continuous",
+      "deadline": null
+    }
+  ],
+  "criteria": [
+    {
+      "id": "location",
+      "kind": "hard",
+      "test": {
+        "all": [
+          {
+            "field": "company.country",
+            "op": "eq",
+            "value": "DE"
+          },
+          {
+            "field": "company.state",
+            "op": "eq",
+            "value": "BE"
+          }
+        ]
+      },
+      "explain": "Based in Berlin",
+      "changeable": true,
+      "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Berlin/gruendungsbonusplus-unterstuetzung-aufbau-startup.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "model",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": [
+          "technology",
+          "digital",
+          "creative",
+          "sustainability",
+          "ai",
+          "software"
+        ]
+      },
+      "explain": "Technological, digital, creative or sustainable business model",
+      "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Berlin/gruendungsbonusplus-unterstuetzung-aufbau-startup.html",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ],
+  "notes": "Criteria incomplete. Company age and funding rate still to be modelled from the guideline."
+}

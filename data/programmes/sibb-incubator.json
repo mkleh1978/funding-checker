@@ -1,0 +1,172 @@
+{
+  "id": "sibb-incubator",
+  "name": "SIBB Incubator (Berliner Startup Stipendium)",
+  "provider": "SIBB e.V.",
+  "level": "state",
+  "region": "DE-BE",
+  "official_url": "https://sibb.de/en/incubator-apply/",
+  "benefit": {
+    "type": "stipend",
+    "max_amount": 100000,
+    "currency": "EUR",
+    "notes": "EUR 2,500 per founder per month for 10 months. Counts as de minimis aid."
+  },
+  "calls": [
+    {
+      "label": "2027 cohort",
+      "deadline": "2027-02-07"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "team_size",
+      "kind": "hard",
+      "test": {
+        "all": [
+          {
+            "field": "founders.count",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "field": "founders.count",
+            "op": "lte",
+            "value": 4
+          }
+        ]
+      },
+      "explain": "Team of two to four founders",
+      "changeable": true,
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_quote": "2 to 4 founders",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "residence",
+      "kind": "hard",
+      "test": {
+        "field": "founders.residence_state",
+        "op": "eq",
+        "value": "BE"
+      },
+      "explain": "Founders have their main residence in Berlin at programme start",
+      "changeable": true,
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_revenue",
+      "kind": "hard",
+      "test": {
+        "field": "company.has_revenue",
+        "op": "eq",
+        "value": false
+      },
+      "explain": "No revenue or sales yet",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "prototype",
+      "kind": "hard",
+      "test": {
+        "field": "project.maturity",
+        "op": "in",
+        "value": [
+          "prototype",
+          "pilot"
+        ]
+      },
+      "explain": "Working prototype exists, no market entry yet",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "full_time",
+      "kind": "hard",
+      "test": {
+        "field": "founders.all_full_time",
+        "op": "eq",
+        "value": true
+      },
+      "explain": "All funded founders work full time on the startup",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_employment",
+      "kind": "hard",
+      "test": {
+        "field": "founders.permanent_employment",
+        "op": "eq",
+        "value": false
+      },
+      "explain": "No permanent employment alongside",
+      "changeable": true,
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_students",
+      "kind": "hard",
+      "test": {
+        "field": "founders.enrolled_students",
+        "op": "eq",
+        "value": false
+      },
+      "explain": "Founders are generally not enrolled students",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "no_prior_bss",
+      "kind": "hard",
+      "test": {
+        "field": "funding.prior_programmes",
+        "op": "contains_none",
+        "value": [
+          "berliner-startup-stipendium",
+          "sibb-incubator"
+        ]
+      },
+      "explain": "No earlier Berlin Startup Scholarship",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    },
+    {
+      "id": "focus",
+      "kind": "soft",
+      "test": {
+        "field": "project.tags",
+        "op": "contains_any",
+        "value": [
+          "cybersecurity",
+          "trustworthy-ai",
+          "ai",
+          "deep-tech"
+        ]
+      },
+      "explain": "Fits the focus on cybersecurity, trustworthy AI or deep tech",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25",
+      "valid_to": null
+    }
+  ]
+}
