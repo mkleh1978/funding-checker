@@ -5,6 +5,8 @@
   "level": "national",
   "region": "FR",
   "official_url": "https://www.bpifrance.fr/nos-appels-a-projets-concours/concours-dinnovation-i-lab",
+  "completeness": "reviewed",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "max_amount": 600000,

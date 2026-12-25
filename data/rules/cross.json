@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "id": "bss_sibb_exclusion",
+      "type": "exclusion",
+      "programmes": ["sibb-incubator", "berliner-startup-stipendium"],
+      "explain": "SIBB Incubator is part of the Berliner Startup Stipendium. Receiving the scholarship from one incubator excludes applying to another Berlin Startup Scholarship incubator.",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "concurrent_stipends_non_combinable",
+      "type": "non_combinable",
+      "programmes": ["exist-gruendungsstipendium", "sibb-incubator", "berliner-startup-stipendium", "innofounder-hh"],
+      "explain": "Full-time founder stipends (EXIST, Berliner Startup Stipendium / SIBB, InnoFounder) require full-time dedication to one funded programme and cannot be drawn concurrently.",
+      "source_url": "https://sibb.de/en/incubator-apply/",
+      "source_status": "official",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "berlin_stipend_then_rd_grant",
+      "type": "sequence",
+      "programmes": ["sibb-incubator", "berliner-startup-stipendium", "exist-gruendungsstipendium", "profit-fruehphase-be", "zim", "eic-accelerator"],
+      "order": ["exist-gruendungsstipendium", "sibb-incubator", "berliner-startup-stipendium", "profit-fruehphase-be", "zim", "eic-accelerator"],
+      "explain": "Typical sequence for German tech startups: begin with a pre-revenue founder stipend (EXIST or Berlin Startup Scholarship), then move into a project or early-stage R&D grant (Pro FIT, ZIM, or EIC Accelerator).",
+      "source_url": "https://www.berlin.de/sen/wirtschaft/gruenden-und-foerdern/gruendungs-und-startup-foerderung/finanzielle-foerderung/zuschuesse/20260420_eng_uebersicht_berlinde_final.pdf",
+      "source_status": "official",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "hamburg_stipend_then_rampup",
+      "type": "sequence",
+      "programmes": ["innofounder-hh", "innorampup-hh", "zim", "eic-accelerator"],
+      "order": ["innofounder-hh", "innorampup-hh", "zim", "eic-accelerator"],
+      "explain": "In Hamburg, startups typically use InnoFounder in the first year (up to 12 months old), then apply to InnoRampUp (under 24 months old), and scale into federal ZIM or EU EIC grants.",
+      "source_url": "https://ifbhh.de/api/services/document/590",
+      "source_status": "official",
+      "verified_at": "2026-12-25"
+    },
+    {
+      "id": "forschungszulage_parallel_note",
+      "type": "sequence",
+      "programmes": ["forschungszulage", "zim", "profit-fruehphase-be", "innorampup-hh", "eurostars", "eic-accelerator"],
+      "order": ["forschungszulage", "profit-fruehphase-be", "innorampup-hh", "zim", "eurostars", "eic-accelerator"],
+      "explain": "Forschungszulage can run alongside grants from the first R&D euro, provided the same R&D expenses are not double-funded above state-aid limits.",
+      "source_url": "https://www.ihk.de/regensburg/fachthemen/innovation/foerderprogramme-fuer-innovationen/steuerliche-forschungsfoerderung-forschungszulage--4824522",
+      "source_status": "secondary",
+      "verified_at": "2026-12-25"
+    }
+  ]
+}

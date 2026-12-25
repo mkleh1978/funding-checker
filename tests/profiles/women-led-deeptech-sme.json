@@ -1,0 +1,65 @@
+{
+  "description": "Women-led Berlin deep tech small enterprise (2.5 years old, 12 FTE, pilot with revenue) with a foreign R&D partner.",
+  "today": "2026-12-25",
+  "profile": {
+    "company": {
+      "country": "DE",
+      "state": "BE",
+      "city": "Berlin",
+      "founded": true,
+      "registration_date": "2024-06-01",
+      "legal_form": "limited_company",
+      "fte": 12,
+      "turnover_eur": 800000,
+      "balance_eur": 600000,
+      "has_revenue": true,
+      "corporate_shareholders_25": false
+    },
+    "founders": {
+      "count": 2,
+      "all_full_time": true,
+      "residence_state": "BE",
+      "university_host": false,
+      "max_years_since_degree": 7,
+      "women_led": true,
+      "enrolled_students": false,
+      "permanent_employment": false
+    },
+    "project": {
+      "tags": ["deep-tech", "cybersecurity", "technology"],
+      "maturity": "pilot",
+      "trl": 6,
+      "rd_activity": true,
+      "annual_rd_spend_eur": 500000,
+      "foreign_partner_countries": 1,
+      "consortium_partners": 2,
+      "builds_on_eu_project": false
+    },
+    "funding": {
+      "de_minimis_received_eur": 50000,
+      "prior_programmes": [],
+      "equity_eur": 400000
+    }
+  },
+  "expected": {
+    "women-techeu": "eligible",
+    "eurostars": "eligible",
+    "eic-accelerator": "eligible",
+    "forschungszulage": "eligible",
+    "zim": "eligible",
+    "invest": "eligible",
+    "profit-fruehphase-be": "eligible",
+    "gruendungsbonus-plus-be": "eligible",
+    "berliner-startup-stipendium": "eligible",
+    "sibb-incubator": "excluded",
+    "exist-gruendungsstipendium": "excluded",
+    "eic-pathfinder-open": "excluded",
+    "eic-transition": "excluded",
+    "creative-europe-games": "excluded",
+    "innofounder-hh": "excluded",
+    "innorampup-hh": "excluded",
+    "bpifrance-ilab": "excluded",
+    "business-finland-sprint": "excluded",
+    "vinnova-innovative-startups": "excluded"
+  }
+}

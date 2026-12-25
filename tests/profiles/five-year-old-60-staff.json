@@ -1,0 +1,65 @@
+{
+  "description": "Five-year-old Munich medium-sized tech company with 60 FTE, active R&D, and an international consortium of three partners across three countries.",
+  "today": "2026-12-25",
+  "profile": {
+    "company": {
+      "country": "DE",
+      "state": "BY",
+      "city": "Munich",
+      "founded": true,
+      "registration_date": "2021-10-01",
+      "legal_form": "limited_company",
+      "fte": 60,
+      "turnover_eur": 8500000,
+      "balance_eur": 5000000,
+      "has_revenue": true,
+      "corporate_shareholders_25": false
+    },
+    "founders": {
+      "count": 2,
+      "all_full_time": true,
+      "residence_state": "BY",
+      "university_host": false,
+      "max_years_since_degree": 10,
+      "women_led": false,
+      "enrolled_students": false,
+      "permanent_employment": false
+    },
+    "project": {
+      "tags": ["technology", "software", "ai"],
+      "maturity": "market",
+      "trl": 8,
+      "rd_activity": true,
+      "annual_rd_spend_eur": 1500000,
+      "foreign_partner_countries": 2,
+      "consortium_partners": 3,
+      "builds_on_eu_project": false
+    },
+    "funding": {
+      "de_minimis_received_eur": 100000,
+      "prior_programmes": [],
+      "equity_eur": 2000000
+    }
+  },
+  "expected": {
+    "forschungszulage": "eligible",
+    "zim": "eligible",
+    "eurostars": "eligible",
+    "eic-accelerator": "eligible",
+    "eic-pathfinder-open": "eligible",
+    "invest": "excluded",
+    "profit-fruehphase-be": "excluded",
+    "gruendungsbonus-plus-be": "excluded",
+    "berliner-startup-stipendium": "excluded",
+    "sibb-incubator": "excluded",
+    "exist-gruendungsstipendium": "excluded",
+    "innofounder-hh": "excluded",
+    "innorampup-hh": "excluded",
+    "eic-transition": "excluded",
+    "women-techeu": "excluded",
+    "creative-europe-games": "excluded",
+    "bpifrance-ilab": "excluded",
+    "business-finland-sprint": "excluded",
+    "vinnova-innovative-startups": "excluded"
+  }
+}

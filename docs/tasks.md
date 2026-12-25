@@ -10,16 +10,16 @@ Milestones in order. Each has a gate that must hold before the next one starts. 
 - [x] Reference profile and 53 passing tests
 - [x] CLI `npm run check`
 
-## Milestone 1: harden the engine
+## Milestone 1: harden the engine (done)
 
-- [ ] Add `completeness: "draft" | "reviewed"` to the programme schema and types; set `draft` on every file whose `notes` name missing criteria; expose it in `ProgrammeResult`
-- [ ] Add `status: "open" | "upcoming" | "closed" | "to_confirm"` per programme and derive call status from deadlines and `today`
-- [ ] Reachable-deadline logic: structured `lead_time_days` and `requires` on calls (for example a GO on the short proposal, an eligibility letter); result lists the next reachable deadline
-- [ ] Amount calculator per benefit type; start with EXIST (stipend by qualification), SIBB and InnoFounder (per founder per month, capped), Forschungszulage (rate times R&D cost)
-- [ ] Near-miss hints as text: for each changeable failed criterion a sentence on what would change the verdict
-- [ ] Cross-programme rule file `data/rules/cross.json`: exclusions, benefits that cannot be combined, required order; engine returns conflicts for a set of selected programmes
-- [ ] De minimis check: flag programmes whose grant would exceed the remaining headroom
-- [ ] Four more reference profiles: Hamburg solo founder before incorporation; university spin-off with a host institution; women-led deep tech SME with a foreign partner; five-year-old company with 60 staff
+- [x] Add `completeness: "draft" | "reviewed"` to the programme schema and types; set `draft` on every file whose `notes` name missing criteria; expose it in `ProgrammeResult`
+- [x] Add `status: "open" | "upcoming" | "closed" | "to_confirm"` per programme and derive call status from deadlines and `today`
+- [x] Reachable-deadline logic: structured `lead_time_days` and `requires` on calls (for example a GO on the short proposal, an eligibility letter); result lists the next reachable deadline
+- [x] Amount calculator per benefit type; start with EXIST (stipend by qualification), SIBB and InnoFounder (per founder per month, capped), Forschungszulage (rate times R&D cost)
+- [x] Near-miss hints as text: for each changeable failed criterion a sentence on what would change the verdict
+- [x] Cross-programme rule file `data/rules/cross.json`: exclusions, benefits that cannot be combined, required order; engine returns conflicts for a set of selected programmes
+- [x] De minimis check: flag programmes whose grant would exceed the remaining headroom
+- [x] Four more reference profiles: Hamburg solo founder before incorporation; university spin-off with a host institution; women-led deep tech SME with a foreign partner; five-year-old company with 60 staff
 
 Gate: `npm test` green, every programme has an expected verdict in every reference profile.
 

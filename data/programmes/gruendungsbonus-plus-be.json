@@ -5,6 +5,8 @@
   "level": "state",
   "region": "DE-BE",
   "official_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Berlin/gruendungsbonusplus-unterstuetzung-aufbau-startup.html",
+  "completeness": "draft",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "notes": "Amount not verified"
@@ -38,7 +40,8 @@
       "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Berlin/gruendungsbonusplus-unterstuetzung-aufbau-startup.html",
       "source_status": "official",
       "verified_at": "2026-12-25",
-      "valid_to": null
+      "valid_to": null,
+      "near_miss_hint": "Establish a registered office or operating site in Berlin."
     },
     {
       "id": "model",

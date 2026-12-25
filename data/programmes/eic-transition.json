@@ -5,6 +5,8 @@
   "level": "eu",
   "region": "EU",
   "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en",
+  "completeness": "reviewed",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "max_amount": 2500000,

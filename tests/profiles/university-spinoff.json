@@ -1,0 +1,64 @@
+{
+  "description": "Berlin university spin-off before incorporation: three founders (one doctorate, two graduates) with a university host, building on an EU research project.",
+  "today": "2026-12-25",
+  "profile": {
+    "company": {
+      "country": "DE",
+      "state": "BE",
+      "city": "Berlin",
+      "founded": false,
+      "fte": 3,
+      "turnover_eur": 0,
+      "balance_eur": 0,
+      "has_revenue": false,
+      "corporate_shareholders_25": false
+    },
+    "founders": {
+      "count": 3,
+      "all_full_time": true,
+      "residence_state": "BE",
+      "university_host": true,
+      "max_years_since_degree": 2,
+      "qualifications": ["doctorate", "graduate", "graduate"],
+      "women_led": false,
+      "enrolled_students": false,
+      "permanent_employment": false
+    },
+    "project": {
+      "tags": ["deep-tech", "ai", "technology"],
+      "maturity": "prototype",
+      "trl": 5,
+      "rd_activity": true,
+      "annual_rd_spend_eur": 120000,
+      "foreign_partner_countries": 0,
+      "consortium_partners": 1,
+      "builds_on_eu_project": true
+    },
+    "funding": {
+      "de_minimis_received_eur": 0,
+      "prior_programmes": [],
+      "equity_eur": 0
+    }
+  },
+  "expected": {
+    "exist-gruendungsstipendium": "eligible",
+    "sibb-incubator": "eligible",
+    "berliner-startup-stipendium": "eligible",
+    "profit-fruehphase-be": "eligible",
+    "gruendungsbonus-plus-be": "eligible",
+    "forschungszulage": "eligible",
+    "zim": "eligible",
+    "eic-accelerator": "eligible",
+    "eic-transition": "eligible",
+    "invest": "excluded",
+    "eurostars": "excluded",
+    "eic-pathfinder-open": "excluded",
+    "women-techeu": "excluded",
+    "creative-europe-games": "excluded",
+    "innofounder-hh": "excluded",
+    "innorampup-hh": "excluded",
+    "bpifrance-ilab": "excluded",
+    "business-finland-sprint": "excluded",
+    "vinnova-innovative-startups": "excluded"
+  }
+}

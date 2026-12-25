@@ -5,6 +5,8 @@
   "level": "eu",
   "region": "EU",
   "official_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
+  "completeness": "reviewed",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "max_amount": 4000000,
@@ -14,12 +16,17 @@
   "calls": [
     {
       "label": "Stage 1 2027",
-      "deadline": "2027-02-25"
+      "deadline": "2027-02-25",
+      "lead_time_days": 21
     },
     {
       "label": "Stage 2 2027",
       "deadline": "2027-09-16",
-      "lead_time_note": "Only for consortia shortlisted in stage 1"
+      "lead_time_note": "Only for consortia shortlisted in stage 1",
+      "lead_time_days": 60,
+      "requires": [
+        "stage_1_shortlist"
+      ]
     }
   ],
   "criteria": [
@@ -50,7 +57,8 @@
       "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
-      "valid_to": null
+      "valid_to": null,
+      "near_miss_hint": "Form a research consortium with at least three independent partners."
     },
     {
       "id": "consortium_countries",
@@ -65,7 +73,8 @@
       "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
-      "valid_to": null
+      "valid_to": null,
+      "near_miss_hint": "Include consortium partners from at least three eligible countries."
     }
   ],
   "notes": "Early-stage research. Two-stage procedure with interview is new in 2027."

@@ -5,6 +5,8 @@
   "level": "eu",
   "region": "EU",
   "official_url": "https://www.eurekanetwork.org/programmes-and-calls/eurostars/",
+  "completeness": "draft",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "rate": 0.5,
@@ -62,7 +64,8 @@
       "source_url": "https://www.rvo.nl/nl/subsidies-financiering/eurostars",
       "source_status": "official",
       "verified_at": "2026-12-25",
-      "valid_to": null
+      "valid_to": null,
+      "near_miss_hint": "Add at least one R&D partner from a second Eurostars country."
     }
   ],
   "notes": "Amounts and rates differ per country. Model them per country in M2."

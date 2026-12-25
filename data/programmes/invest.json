@@ -5,6 +5,8 @@
   "level": "national",
   "region": "DE",
   "official_url": "https://www.bundeswirtschaftsministerium.de/INVEST",
+  "completeness": "reviewed",
+  "status": "to_confirm",
   "benefit": {
     "type": "investor_grant",
     "rate": 0.15,

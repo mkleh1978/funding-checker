@@ -1,3 +1,5 @@
+import { estimateAmount } from "./amount.js";
+import { evaluateCall, isVerificationStale, selectNextReachableDeadline } from "./calls.js";
 import { derive } from "./derive.js";
 import type {
   Criterion,
@@ -68,6 +70,54 @@ export function evalTest(facts: Facts, t: Test): Tri {
   return leaf(facts, t);
 }
 
+function collectMissingForField(facts: Facts, field: string, out: Set<string>): void {
+  const actual = get(facts, field);
+  if (actual !== undefined && actual !== null) return;
+
+  if (field === "derived.sme_class") {
+    if (facts.company?.corporate_shareholders_25 === undefined) {
+      out.add("company.corporate_shareholders_25");
+    }
+    if (facts.company?.fte === undefined) out.add("company.fte");
+    if (facts.company?.turnover_eur === undefined && facts.company?.balance_eur === undefined) {
+      out.add("company.turnover_eur");
+      out.add("company.balance_eur");
+    }
+    return;
+  }
+  if (field === "derived.age_months") {
+    if (facts.company?.founded === undefined) out.add("company.founded");
+    else if (facts.company.founded === true && !facts.company.registration_date) {
+      out.add("company.registration_date");
+    }
+    return;
+  }
+  if (field === "derived.in_eu_or_associated") {
+    if (!facts.company?.country) out.add("company.country");
+    return;
+  }
+  if (field === "derived.de_minimis_headroom_eur") {
+    if (facts.funding?.de_minimis_received_eur === undefined) {
+      out.add("funding.de_minimis_received_eur");
+    }
+    return;
+  }
+
+  out.add(field);
+}
+
+function collectMissingInTest(facts: Facts, t: Test, out: Set<string>): void {
+  if ("all" in t) {
+    for (const sub of t.all) collectMissingInTest(facts, sub, out);
+    return;
+  }
+  if ("any" in t) {
+    for (const sub of t.any) collectMissingInTest(facts, sub, out);
+    return;
+  }
+  collectMissingForField(facts, t.field, out);
+}
+
 function evalCriterion(facts: Facts, c: Criterion): Tri {
   if (c.when) {
     const applies = evalTest(facts, c.when);
@@ -91,21 +141,40 @@ function evalCriterion(facts: Facts, c: Criterion): Tri {
  * `today` is passed in so that results are reproducible in tests.
  */
 export function evaluate(programme: Programme, profile: Profile, today: string): ProgrammeResult {
+  const derived = derive(profile, programme.age_reference_date ?? today);
   const facts: Facts = {
     ...profile,
-    derived: derive(profile, programme.age_reference_date ?? today),
+    derived,
   };
 
-  const results: CriterionResult[] = programme.criteria.map((c) => ({
-    id: c.id,
-    kind: c.kind,
-    result: evalCriterion(facts, c),
-    explain: c.explain,
-    changeable: c.changeable ?? false,
-    source_url: c.source_url,
-    source_status: c.source_status,
-    verified_at: c.verified_at,
-  }));
+  const results: CriterionResult[] = programme.criteria.map((c) => {
+    const result = evalCriterion(facts, c);
+    const missing = new Set<string>();
+    if (result === "unknown") {
+      if (c.when) collectMissingInTest(facts, c.when, missing);
+      collectMissingInTest(facts, c.test, missing);
+    }
+    const changeable = c.changeable ?? false;
+    const nearMissHint =
+      changeable && result === false && c.kind === "hard"
+        ? (c.near_miss_hint ?? `Meet requirement: ${c.explain}`)
+        : c.near_miss_hint;
+
+    return {
+      id: c.id,
+      kind: c.kind,
+      result,
+      explain: c.explain,
+      changeable,
+      near_miss_hint: nearMissHint,
+      source_url: c.source_url,
+      source_quote: c.source_quote,
+      source_status: c.source_status,
+      verified_at: c.verified_at,
+      stale_verification: isVerificationStale(c.verified_at, today),
+      missing_fields: Array.from(missing),
+    };
+  });
 
   const hardFailed = results.filter((r) => r.kind === "hard" && r.result === false);
   const open = results.filter(
@@ -115,11 +184,28 @@ export function evaluate(programme: Programme, profile: Profile, today: string):
 
   const verdict = hardFailed.length > 0 ? "excluded" : open.length > 0 ? "needs_check" : "eligible";
 
+  const nearMiss = hardFailed.length === 1 && hardFailed[0].changeable;
+  const nearMissHints = hardFailed
+    .filter((f) => f.changeable && f.near_miss_hint)
+    .map((f) => f.near_miss_hint!);
+
+  const evaluatedCalls = programme.calls.map((call) =>
+    evaluateCall(call, today, programme.status),
+  );
+  const nextReachableDeadline = selectNextReachableDeadline(evaluatedCalls);
+  const amount = estimateAmount(programme, profile, derived);
+
   return {
     programme: programme.id,
     name: programme.name,
     verdict,
-    near_miss: hardFailed.length === 1 && hardFailed[0].changeable,
+    completeness: programme.completeness,
+    status: programme.status,
+    near_miss: nearMiss,
+    near_miss_hints: nearMissHints,
+    calls: evaluatedCalls,
+    next_reachable_deadline: nextReachableDeadline,
+    amount,
     failed: hardFailed,
     open,
     passed,
@@ -135,4 +221,21 @@ export function evaluateAll(
   return programmes
     .map((p) => evaluate(p, profile, today))
     .sort((a, b) => order[a.verdict] - order[b.verdict] || a.name.localeCompare(b.name));
+}
+
+/**
+ * Collect unique profile fields whose answers are currently missing in programmes
+ * that are still in play (verdict === "needs_check"). Used for adaptive follow-up questions.
+ */
+export function collectAdaptiveFollowUpFields(results: ProgrammeResult[]): string[] {
+  const fields = new Set<string>();
+  for (const r of results) {
+    if (r.verdict !== "needs_check") continue;
+    for (const c of r.open) {
+      for (const f of c.missing_fields) {
+        fields.add(f);
+      }
+    }
+  }
+  return Array.from(fields);
 }

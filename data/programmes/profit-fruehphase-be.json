@@ -5,6 +5,8 @@
   "level": "state",
   "region": "DE-BE",
   "official_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
+  "completeness": "draft",
+  "status": "open",
   "benefit": {
     "type": "grant_and_loan",
     "max_amount": 500000,
@@ -40,7 +42,8 @@
       "source_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
       "source_status": "official",
       "verified_at": "2026-12-25",
-      "valid_to": null
+      "valid_to": null,
+      "near_miss_hint": "Establish the company registered office in Berlin."
     },
     {
       "id": "small",

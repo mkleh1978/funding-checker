@@ -5,6 +5,8 @@
   "level": "eu",
   "region": "EU",
   "official_url": "https://euagenda.eu/events/2027/02/02/european-video-games-and-immersive-content-crea-media-2027-devvgim",
+  "completeness": "draft",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "max_amount": 200000,

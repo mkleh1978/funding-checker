@@ -5,6 +5,8 @@
   "level": "eu",
   "region": "EU",
   "official_url": "https://womentecheurope.eu/active-calls/",
+  "completeness": "draft",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "max_amount": 75000,
@@ -14,7 +16,11 @@
     {
       "label": "Full proposal deadline 6",
       "deadline": "2027-01-14",
-      "lead_time_note": "Eligibility letter required first (weekly cut-offs)"
+      "lead_time_note": "Eligibility letter required first (weekly cut-offs)",
+      "lead_time_days": 30,
+      "requires": [
+        "eligibility_letter"
+      ]
     },
     {
       "label": "Later 2027 deadlines",

@@ -5,18 +5,24 @@
   "level": "national",
   "region": "FI",
   "official_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+  "completeness": "reviewed",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "max_amount": 100000,
     "currency": "EUR",
     "rate": 0.75,
-    "notes": "De minimis grant. Two thirds of costs must be R&D."
+    "notes": "De minimis grant. Two thirds of costs must be R&D.",
+    "de_minimis": true
   },
   "calls": [
     {
       "label": "Continuous since 1 Sep 2026",
       "deadline": null,
-      "lead_time_note": "Meeting with a Business Finland expert before applying"
+      "lead_time_note": "Meeting with a Business Finland expert before applying",
+      "requires": [
+        "expert_meeting"
+      ]
     }
   ],
   "criteria": [
@@ -78,7 +84,8 @@
       "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
       "source_status": "official",
       "verified_at": "2026-12-25",
-      "valid_to": null
+      "valid_to": null,
+      "near_miss_hint": "Raise at least EUR 50,000 in balance-sheet equity financing before applying."
     },
     {
       "id": "team",

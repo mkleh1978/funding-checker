@@ -5,6 +5,8 @@
   "level": "national",
   "region": "DE",
   "official_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/fue-einzelprojekte-zim.html",
+  "completeness": "draft",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "rate": 0.45,

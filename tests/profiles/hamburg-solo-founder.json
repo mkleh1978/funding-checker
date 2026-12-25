@@ -1,0 +1,63 @@
+{
+  "description": "Hamburg solo founder before incorporation, working on an AI software prototype with R&D activity and no revenue.",
+  "today": "2026-12-25",
+  "profile": {
+    "company": {
+      "country": "DE",
+      "state": "HH",
+      "city": "Hamburg",
+      "founded": false,
+      "fte": 1,
+      "turnover_eur": 0,
+      "balance_eur": 0,
+      "has_revenue": false,
+      "corporate_shareholders_25": false
+    },
+    "founders": {
+      "count": 1,
+      "all_full_time": true,
+      "residence_state": "HH",
+      "university_host": false,
+      "max_years_since_degree": 4,
+      "women_led": false,
+      "enrolled_students": false,
+      "permanent_employment": false
+    },
+    "project": {
+      "tags": ["technology", "software", "ai"],
+      "maturity": "prototype",
+      "trl": 4,
+      "rd_activity": true,
+      "annual_rd_spend_eur": 40000,
+      "foreign_partner_countries": 0,
+      "consortium_partners": 1,
+      "builds_on_eu_project": false
+    },
+    "funding": {
+      "de_minimis_received_eur": 0,
+      "prior_programmes": [],
+      "equity_eur": 10000
+    }
+  },
+  "expected": {
+    "innofounder-hh": "eligible",
+    "innorampup-hh": "eligible",
+    "forschungszulage": "eligible",
+    "zim": "eligible",
+    "eic-accelerator": "needs_check",
+    "invest": "excluded",
+    "exist-gruendungsstipendium": "excluded",
+    "sibb-incubator": "excluded",
+    "berliner-startup-stipendium": "excluded",
+    "profit-fruehphase-be": "excluded",
+    "gruendungsbonus-plus-be": "excluded",
+    "eurostars": "excluded",
+    "eic-pathfinder-open": "excluded",
+    "eic-transition": "excluded",
+    "women-techeu": "excluded",
+    "creative-europe-games": "excluded",
+    "bpifrance-ilab": "excluded",
+    "business-finland-sprint": "excluded",
+    "vinnova-innovative-startups": "excluded"
+  }
+}

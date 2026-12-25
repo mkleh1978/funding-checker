@@ -5,6 +5,8 @@
   "level": "eu",
   "region": "EU",
   "official_url": "https://eic.ec.europa.eu/eic-frequently-asked-questions/faqs-eic-accelerator_en",
+  "completeness": "reviewed",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "max_amount": 2500000,
@@ -16,22 +18,38 @@
     {
       "label": "Full proposals batch 1",
       "deadline": "2027-01-20",
-      "lead_time_note": "Requires a GO on the short proposal beforehand"
+      "lead_time_note": "Requires a GO on the short proposal beforehand",
+      "lead_time_days": 45,
+      "requires": [
+        "short_proposal_go"
+      ]
     },
     {
       "label": "Full proposals batch 2",
       "deadline": "2027-03-17",
-      "lead_time_note": "Requires a GO on the short proposal beforehand"
+      "lead_time_note": "Requires a GO on the short proposal beforehand",
+      "lead_time_days": 45,
+      "requires": [
+        "short_proposal_go"
+      ]
     },
     {
       "label": "Full proposals batch 3",
       "deadline": "2027-09-01",
-      "lead_time_note": "Requires a GO on the short proposal beforehand"
+      "lead_time_note": "Requires a GO on the short proposal beforehand",
+      "lead_time_days": 45,
+      "requires": [
+        "short_proposal_go"
+      ]
     },
     {
       "label": "Full proposals batch 4",
       "deadline": "2027-11-04",
-      "lead_time_note": "Requires a GO on the short proposal beforehand"
+      "lead_time_note": "Requires a GO on the short proposal beforehand",
+      "lead_time_days": 45,
+      "requires": [
+        "short_proposal_go"
+      ]
     },
     {
       "label": "Short proposals",

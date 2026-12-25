@@ -5,6 +5,8 @@
   "level": "state",
   "region": "DE-HH",
   "official_url": "https://www.innovationsstarter.com",
+  "completeness": "reviewed",
+  "status": "open",
   "benefit": {
     "type": "grant",
     "max_amount": 150000,
@@ -39,7 +41,8 @@
       "source_url": "https://ifbhh.de/api/services/document/590",
       "source_status": "official",
       "verified_at": "2026-12-25",
-      "valid_to": null
+      "valid_to": null,
+      "near_miss_hint": "Establish the company registered office in Hamburg before applying."
     },
     {
       "id": "company_age_max",

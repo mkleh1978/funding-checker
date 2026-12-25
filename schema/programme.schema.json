@@ -4,7 +4,19 @@
   "title": "Programme",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "provider", "level", "region", "official_url", "benefit", "calls", "criteria"],
+  "required": [
+    "id",
+    "name",
+    "provider",
+    "level",
+    "region",
+    "official_url",
+    "completeness",
+    "status",
+    "benefit",
+    "calls",
+    "criteria"
+  ],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "name": { "type": "string", "minLength": 1 },
@@ -12,6 +24,8 @@
     "level": { "enum": ["eu", "national", "state", "city"] },
     "region": { "type": "string", "pattern": "^(EU|[A-Z]{2}(-[A-Z]{2})?)$" },
     "official_url": { "type": "string", "format": "uri" },
+    "completeness": { "enum": ["draft", "reviewed"] },
+    "status": { "enum": ["open", "upcoming", "closed", "to_confirm"] },
     "age_reference_date": { "type": "string", "format": "date" },
     "notes": { "type": "string" },
     "status_note": { "type": "string" },
@@ -24,6 +38,7 @@
         "max_amount": { "type": "number", "minimum": 0 },
         "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
         "rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "de_minimis": { "type": "boolean" },
         "notes": { "type": "string" }
       }
     },
@@ -36,7 +51,13 @@
         "required": ["label", "deadline"],
         "properties": {
           "label": { "type": "string" },
+          "opens_at": { "type": "string", "format": "date" },
           "deadline": { "type": ["string", "null"], "format": "date" },
+          "lead_time_days": { "type": "integer", "minimum": 0 },
+          "requires": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
           "lead_time_note": { "type": "string" }
         }
       }
@@ -53,9 +74,25 @@
       "additionalProperties": false,
       "required": ["field", "op", "value"],
       "properties": {
-        "field": { "type": "string", "pattern": "^(company|founders|project|funding|derived)\\.[a-z0-9_]+$" },
+        "field": {
+          "type": "string",
+          "pattern": "^(company|founders|project|funding|derived)\\.[a-z0-9_]+$"
+        },
         "op": {
-          "enum": ["eq", "neq", "in", "not_in", "lt", "lte", "gt", "gte", "after", "before", "contains_any", "contains_none"]
+          "enum": [
+            "eq",
+            "neq",
+            "in",
+            "not_in",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "after",
+            "before",
+            "contains_any",
+            "contains_none"
+          ]
         },
         "value": {}
       }
@@ -67,13 +104,17 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["all"],
-          "properties": { "all": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/test" } } }
+          "properties": {
+            "all": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/test" } }
+          }
         },
         {
           "type": "object",
           "additionalProperties": false,
           "required": ["any"],
-          "properties": { "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/test" } } }
+          "properties": {
+            "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/test" } }
+          }
         }
       ]
     },
@@ -88,6 +129,7 @@
         "when": { "$ref": "#/definitions/test" },
         "explain": { "type": "string", "minLength": 1 },
         "changeable": { "type": "boolean" },
+        "near_miss_hint": { "type": "string", "minLength": 1 },
         "source_url": { "type": "string", "format": "uri" },
         "source_quote": { "type": "string" },
         "source_status": { "enum": ["official", "secondary", "unverified"] },

@@ -5,12 +5,14 @@
   "level": "national",
   "region": "SE",
   "official_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
+  "completeness": "reviewed",
+  "status": "open",
   "age_reference_date": "2027-03-23",
   "benefit": {
     "type": "grant",
     "max_amount": 500000,
     "currency": "SEK",
-    "rate": 1.0,
+    "rate": 1,
     "notes": "Project of up to nine months"
   },
   "calls": [

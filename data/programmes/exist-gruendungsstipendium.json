@@ -5,6 +5,8 @@
   "level": "national",
   "region": "DE",
   "official_url": "https://www.exist.de",
+  "completeness": "reviewed",
+  "status": "open",
   "benefit": {
     "type": "stipend",
     "notes": "Per month for 12 months: EUR 3,000 doctorate, EUR 2,500 graduate, EUR 2,000 vocational qualification, EUR 1,000 student. Plus material costs up to EUR 30,000 (teams) and EUR 5,000 coaching."
@@ -13,7 +15,10 @@
     {
       "label": "Continuous until 31 Dec 2029",
       "deadline": null,
-      "lead_time_note": "Application is prepared with and submitted through the host institution"
+      "lead_time_note": "Application is prepared with and submitted through the host institution",
+      "requires": [
+        "host_institution_submission"
+      ]
     }
   ],
   "criteria": [
@@ -58,7 +63,8 @@
       "source_url": "https://www.ptj.de/exist/gruenderstipendium",
       "source_status": "official",
       "verified_at": "2026-12-25",
-      "valid_to": null
+      "valid_to": null,
+      "near_miss_hint": "Secure a German university or public research institution to host and submit the application."
     },
     {
       "id": "degree_recency",

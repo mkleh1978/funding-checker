@@ -5,6 +5,8 @@
   "level": "national",
   "region": "DE",
   "official_url": "https://www.ihk.de/regensburg/fachthemen/innovation/foerderprogramme-fuer-innovationen/steuerliche-forschungsfoerderung-forschungszulage--4824522",
+  "completeness": "reviewed",
+  "status": "open",
   "benefit": {
     "type": "tax_credit",
     "rate": 0.35,
