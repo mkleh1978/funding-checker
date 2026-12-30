@@ -164,14 +164,20 @@ export function evaluate(programme: Programme, profile: Profile, today: string):
       changeable && result === false && c.kind === "hard"
         ? (c.near_miss_hint ?? `Meet requirement: ${c.explain}`)
         : c.near_miss_hint;
+    const nearMissHintDe =
+      changeable && result === false && c.kind === "hard" && c.explain_de
+        ? (c.near_miss_hint_de ?? `Voraussetzung erfüllen: ${c.explain_de}`)
+        : c.near_miss_hint_de;
 
     return {
       id: c.id,
       kind: c.kind,
       result,
       explain: c.explain,
+      explain_de: c.explain_de,
       changeable,
       near_miss_hint: nearMissHint,
+      near_miss_hint_de: nearMissHintDe,
       source_url: c.source_url,
       source_quote: c.source_quote,
       source_status: c.source_status,
@@ -193,6 +199,9 @@ export function evaluate(programme: Programme, profile: Profile, today: string):
   const nearMissHints = hardFailed
     .filter((f) => f.changeable && f.near_miss_hint)
     .map((f) => f.near_miss_hint!);
+  const nearMissHintsDe = hardFailed
+    .filter((f) => f.changeable && f.near_miss_hint)
+    .map((f) => f.near_miss_hint_de ?? f.near_miss_hint!);
 
   const evaluatedCalls = programme.calls.map((call) =>
     evaluateCall(call, today, programme.status),
@@ -206,8 +215,10 @@ export function evaluate(programme: Programme, profile: Profile, today: string):
     verdict,
     completeness: programme.completeness,
     status: programme.status,
+    has_official_source: programme.criteria.some((c) => c.source_status === "official"),
     near_miss: nearMiss,
     near_miss_hints: nearMissHints,
+    near_miss_hints_de: nearMissHintsDe,
     calls: evaluatedCalls,
     next_reachable_deadline: nextReachableDeadline,
     amount,

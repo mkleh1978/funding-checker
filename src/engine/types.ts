@@ -37,10 +37,13 @@ export interface Criterion {
   when?: Test;
   /** Plain-language statement of the requirement, shown on the programme card. */
   explain: string;
+  /** German wording of `explain`. */
+  explain_de?: string;
   /** True when the founder could realistically change this fact (basis for near-miss hints). */
   changeable?: boolean;
   /** Actionable sentence explaining what would flip a failed changeable criterion. */
   near_miss_hint?: string;
+  near_miss_hint_de?: string;
   source_url: string;
   source_quote?: string;
   source_status: SourceStatus;
@@ -82,6 +85,7 @@ export interface Programme {
   criteria: Criterion[];
   notes?: string;
   status_note?: string;
+  status_note_de?: string;
 }
 
 /** Founder answers. Every field is optional: a missing field evaluates to "unknown". */
@@ -134,8 +138,10 @@ export interface CriterionResult {
   kind: CriterionKind;
   result: Tri;
   explain: string;
+  explain_de?: string;
   changeable: boolean;
   near_miss_hint?: string;
+  near_miss_hint_de?: string;
   source_url: string;
   source_quote?: string;
   source_status: SourceStatus;
@@ -175,10 +181,13 @@ export interface ProgrammeResult {
   verdict: Verdict;
   completeness: ProgrammeCompleteness;
   status: ProgrammeStatus;
+  /** False when no criterion rests on an official source. */
+  has_official_source: boolean;
   /** True when exactly one hard criterion fails and the founder could change it. */
   near_miss: boolean;
   /** Actionable hints for changeable failed hard criteria. */
   near_miss_hints: string[];
+  near_miss_hints_de: string[];
   calls: EvaluatedCall[];
   next_reachable_deadline: EvaluatedCall | null;
   amount: AmountEstimate;
@@ -196,6 +205,7 @@ export interface CrossRule {
   /** For sequence rules, ordered phases from earliest to latest, or "parallel". */
   order?: string[];
   explain: string;
+  explain_de?: string;
   source_url: string;
   source_status: SourceStatus;
   verified_at: string;
@@ -210,6 +220,7 @@ export interface CrossConflict {
   type: "exclusion" | "non_combinable";
   programmes: string[];
   explain: string;
+  explain_de?: string;
   source_url: string;
   source_status: SourceStatus;
   verified_at: string;
@@ -219,6 +230,7 @@ export interface SequenceStep {
   rule_id: string;
   order: string[];
   explain: string;
+  explain_de?: string;
   source_url: string;
   source_status: SourceStatus;
   verified_at: string;

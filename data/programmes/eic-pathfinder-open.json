@@ -39,6 +39,7 @@
         "value": true
       },
       "explain": "Established in an EU Member State or associated country",
+      "explain_de": "Sitz in einem EU-Mitgliedstaat oder assoziierten Land",
       "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -53,12 +54,14 @@
         "value": 3
       },
       "explain": "Consortium of at least three partners",
+      "explain_de": "Konsortium aus mindestens drei Partnern",
       "changeable": true,
       "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Form a research consortium with at least three independent partners."
+      "near_miss_hint": "Form a research consortium with at least three independent partners.",
+      "near_miss_hint_de": "Bilden Sie ein Forschungskonsortium mit mindestens drei unabhängigen Partnern."
     },
     {
       "id": "consortium_countries",
@@ -69,12 +72,14 @@
         "value": 2
       },
       "explain": "Partners from at least three countries",
+      "explain_de": "Partner aus mindestens drei Ländern",
       "changeable": true,
       "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Include consortium partners from at least three eligible countries."
+      "near_miss_hint": "Include consortium partners from at least three eligible countries.",
+      "near_miss_hint_de": "Nehmen Sie Konsortialpartner aus mindestens drei förderfähigen Ländern auf."
     }
   ],
   "notes": "Early-stage research. Two-stage procedure with interview is new in 2027."

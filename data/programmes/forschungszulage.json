@@ -28,6 +28,7 @@
         "value": "DE"
       },
       "explain": "Taxable in Germany",
+      "explain_de": "Steuerpflichtig in Deutschland",
       "source_url": "https://www.ihk.de/regensburg/fachthemen/innovation/foerderprogramme-fuer-innovationen/steuerliche-forschungsfoerderung-forschungszulage--4824522",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -42,6 +43,7 @@
         "value": true
       },
       "explain": "Carries out an eligible R&D project",
+      "explain_de": "Führt ein begünstigtes F&E-Vorhaben durch",
       "source_url": "https://www.ihk.de/regensburg/fachthemen/innovation/foerderprogramme-fuer-innovationen/steuerliche-forschungsfoerderung-forschungszulage--4824522",
       "source_status": "secondary",
       "verified_at": "2026-12-25",

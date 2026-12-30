@@ -12,7 +12,7 @@ import {
 import { evaluateAll } from "../engine";
 import type { CrossRule, Profile, Programme } from "../engine";
 import { COPY, type Locale } from "../lib/i18n";
-import { PROFILE_PRESETS, type ProfilePreset } from "../lib/presets";
+import { PROFILE_PRESETS, resolvePresetProfile, type ProfilePreset } from "../lib/presets";
 import { ResultsView } from "./ResultsView";
 import { Wizard } from "./Wizard";
 
@@ -59,9 +59,11 @@ export function FundingCheckerApp({ programmes, crossRules }: FundingCheckerAppP
   );
 
   const handleLoadPreset = (preset: ProfilePreset) => {
-    setProfile(preset.profile);
-    setToday(preset.today);
-    const evalRes = evaluateAll(programmes, preset.profile, preset.today);
+    const presetToday = getInitialToday();
+    const presetProfile = resolvePresetProfile(preset, presetToday);
+    setProfile(presetProfile);
+    setToday(presetToday);
+    const evalRes = evaluateAll(programmes, presetProfile, presetToday);
     setShortlistIds(evalRes.filter((r) => r.verdict === "eligible").map((r) => r.programme));
     setView("results");
   };

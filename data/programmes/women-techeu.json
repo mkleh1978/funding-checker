@@ -38,6 +38,7 @@
         "value": true
       },
       "explain": "Established in an EU Member State or associated country",
+      "explain_de": "Sitz in einem EU-Mitgliedstaat oder assoziierten Land",
       "source_url": "https://womentecheurope.eu/active-calls/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -52,6 +53,7 @@
         "value": true
       },
       "explain": "Woman in a leading role in the company",
+      "explain_de": "Frau in leitender Rolle im Unternehmen",
       "source_url": "https://womentecheurope.eu/active-calls/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -68,6 +70,7 @@
         ]
       },
       "explain": "Early-stage deep tech startup",
+      "explain_de": "Deep-Tech-Startup in einer frühen Phase",
       "source_url": "https://womentecheurope.eu/active-calls/",
       "source_status": "official",
       "verified_at": "2026-12-25",

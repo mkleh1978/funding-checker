@@ -15,7 +15,7 @@ import {
   XCircle,
 } from "lucide-react";
 import type { CriterionResult, Programme, ProgrammeResult } from "../engine/index";
-import { COPY, REQUIREMENT_LABELS, type Locale } from "../lib/i18n";
+import { COPY, REQUIREMENT_LABELS, localized, type Locale } from "../lib/i18n";
 
 interface ProgrammeCardProps {
   locale: Locale;
@@ -52,7 +52,9 @@ function CriterionRow({
             <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           )}
           <div className="min-w-0">
-            <p className="font-medium text-slate-900">{criterion.explain}</p>
+            <p className="font-medium text-slate-900">
+              {localized(locale, criterion.explain, criterion.explain_de)}
+            </p>
             {criterion.source_quote && (
               <p className="mt-0.5 italic text-slate-500">&ldquo;{criterion.source_quote}&rdquo;</p>
             )}
@@ -171,6 +173,14 @@ export function ProgrammeCard({
                   className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800"
                 >
                   {t.draftBadge}
+                </span>
+              )}
+              {!result.has_official_source && (
+                <span
+                  title={t.notOfficialTooltip}
+                  className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-900"
+                >
+                  {t.notOfficialBadge}
                 </span>
               )}
               {result.status === "to_confirm" && (
@@ -296,7 +306,7 @@ export function ProgrammeCard({
             <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600" />
             <div>
               <span className="font-semibold">{t.nearMissSectionLabel}: </span>
-              {result.near_miss_hints.join(" ")}
+              {(locale === "de" ? result.near_miss_hints_de : result.near_miss_hints).join(" ")}
             </div>
           </div>
         )}
@@ -306,7 +316,7 @@ export function ProgrammeCard({
             <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
             <div>
               <span className="font-semibold">{t.cardOpen}: </span>
-              {result.open.map((o) => o.explain).join(" · ")}
+              {result.open.map((o) => localized(locale, o.explain, o.explain_de)).join(" · ")}
             </div>
           </div>
         )}
@@ -314,14 +324,17 @@ export function ProgrammeCard({
         {result.verdict === "excluded" && !result.near_miss && result.failed.length > 0 && (
           <div className="flex items-start gap-2 text-xs text-slate-600 px-0.5">
             <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-500" />
-            <span>{result.failed.map((f) => f.explain).join(" · ")}</span>
+            <span>
+              {result.failed.map((f) => localized(locale, f.explain, f.explain_de)).join(" · ")}
+            </span>
           </div>
         )}
 
         {/* Warnings (only if relevant) */}
         {programme.status_note && (
-          <div className="rounded-xl bg-orange-50/80 px-3.5 py-2 text-xs text-orange-900">
-            {programme.status_note}
+          <div className="flex items-start gap-2 rounded-xl bg-orange-50/80 px-3.5 py-2 text-xs text-orange-900">
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange-700" />
+            <span>{localized(locale, programme.status_note, programme.status_note_de)}</span>
           </div>
         )}
 

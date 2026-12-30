@@ -39,6 +39,7 @@
         ]
       },
       "explain": "Project implemented in an EU Member State, Iceland, Liechtenstein or Norway",
+      "explain_de": "Vorhaben wird in einem EU-Mitgliedstaat, Island, Liechtenstein oder Norwegen umgesetzt",
       "source_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -49,6 +50,7 @@
       "kind": "hard",
       "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
       "explain": "Qualifies as a micro, small or medium-sized enterprise",
+      "explain_de": "Gilt als Kleinstunternehmen, kleines oder mittleres Unternehmen",
       "source_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -59,6 +61,7 @@
       "kind": "hard",
       "test": { "field": "company.corporate_shareholders_25", "op": "eq", "value": false },
       "explain": "Independent SME not controlled by a larger non-SME enterprise",
+      "explain_de": "Eigenständiges KMU, das nicht von einem größeren Unternehmen außerhalb der KMU-Definition kontrolliert wird",
       "source_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -73,6 +76,7 @@
         "value": ["cleantech", "sustainability", "energy"]
       },
       "explain": "Net-zero technology, decarbonisation or clean-tech manufacturing project (pure software or service projects are excluded)",
+      "explain_de": "Vorhaben zu Netto-Null-Technologie, Dekarbonisierung oder Fertigung sauberer Technologien (reine Software- oder Dienstleistungsvorhaben sind ausgeschlossen)",
       "source_url": "https://cinea.ec.europa.eu/programmes/innovation-fund_en",
       "source_status": "official",
       "verified_at": "2026-12-25",

@@ -5,7 +5,7 @@ import type {
   Programme,
   ProgrammeResult,
 } from "../engine/index";
-import type { Locale } from "./i18n";
+import { COPY, localized, type Locale } from "./i18n";
 
 function formatMoney(amount: number | undefined, currency: string): string {
   if (amount === undefined) return "see guideline";
@@ -117,6 +117,9 @@ export function downloadShortlistPdf(params: {
     if (r.completeness === "draft") {
       flags.push(locale === "de" ? "Regelwerk im Entwurf" : "Rule set in draft");
     }
+    if (!r.has_official_source) {
+      flags.push(COPY[locale].notOfficialBadge);
+    }
     if (r.status === "to_confirm") {
       flags.push(locale === "de" ? "Status 2027 zu bestätigen" : "2027 status to confirm");
     }
@@ -129,8 +132,18 @@ export function downloadShortlistPdf(params: {
     doc.text(wrappedDetail, margin, y);
     y += wrappedDetail.length * 3.8;
 
+    if (prog?.status_note) {
+      const wrappedNote = doc.splitTextToSize(
+        localized(locale, prog.status_note, prog.status_note_de),
+        contentWidth,
+      );
+      doc.setTextColor(154, 52, 18);
+      doc.text(wrappedNote, margin, y);
+      y += wrappedNote.length * 3.6;
+    }
+
     if (r.open.length > 0) {
-      const openText = `${locale === "de" ? "Offen" : "Open"}: ${r.open.map((o) => o.explain).join("; ")}`;
+      const openText = `${locale === "de" ? "Offen" : "Open"}: ${r.open.map((o) => localized(locale, o.explain, o.explain_de)).join("; ")}`;
       const wrappedOpen = doc.splitTextToSize(openText, contentWidth);
       doc.setTextColor(146, 64, 14);
       doc.text(wrappedOpen, margin, y);
@@ -138,7 +151,7 @@ export function downloadShortlistPdf(params: {
     }
 
     if (r.near_miss_hints.length > 0) {
-      const hintText = `${locale === "de" ? "Hinweis" : "Hint"}: ${r.near_miss_hints.join(" ")}`;
+      const hintText = `${locale === "de" ? "Hinweis" : "Hint"}: ${(locale === "de" ? r.near_miss_hints_de : r.near_miss_hints).join(" ")}`;
       const wrappedHint = doc.splitTextToSize(hintText, contentWidth);
       doc.setTextColor(67, 56, 202);
       doc.text(wrappedHint, margin, y);
@@ -176,14 +189,14 @@ export function downloadShortlistPdf(params: {
     for (const c of crossResult.conflicts) {
       if (y > 268) break;
       doc.setTextColor(190, 18, 60);
-      const lines = doc.splitTextToSize(`! ${c.explain}`, contentWidth);
+      const lines = doc.splitTextToSize(`! ${localized(locale, c.explain, c.explain_de)}`, contentWidth);
       doc.text(lines, margin, y);
       y += lines.length * 3.6 + 1;
     }
     for (const s of crossResult.sequences) {
       if (y > 272) break;
       doc.setTextColor(51, 65, 85);
-      const lines = doc.splitTextToSize(`> ${s.explain}`, contentWidth);
+      const lines = doc.splitTextToSize(`> ${localized(locale, s.explain, s.explain_de)}`, contentWidth);
       doc.text(lines, margin, y);
       y += lines.length * 3.6 + 1;
     }

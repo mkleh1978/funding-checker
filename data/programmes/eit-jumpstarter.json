@@ -26,6 +26,7 @@
       "kind": "hard",
       "test": { "field": "derived.in_eit_ris_country", "op": "eq", "value": true },
       "explain": "Team or startup from an EIT Regional Innovation Scheme (RIS) country (17 EU states including ES, IT, PL, PT, GR, CZ, HU, RO, EE, LV, LT, SI, SK, HR, BG, CY, MT, plus associated RIS countries)",
+      "explain_de": "Team oder Startup aus einem Land des Regional Innovation Scheme (RIS) des EIT (17 EU-Staaten einschließlich ES, IT, PL, PT, GR, CZ, HU, RO, EE, LV, LT, SI, SK, HR, BG, CY, MT sowie assoziierte RIS-Länder)",
       "source_url": "https://eitjumpstarter.eu/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -36,6 +37,7 @@
       "kind": "hard",
       "test": { "field": "derived.age_months", "op": "lte", "value": 12 },
       "explain": "Pre-incorporation team or very early-stage startup (typically incorporated in the current calendar year)",
+      "explain_de": "Team vor der Gründung oder sehr junges Startup (in der Regel im laufenden Kalenderjahr gegründet)",
       "source_url": "https://eitjumpstarter.eu/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -50,6 +52,7 @@
         "value": ["health", "agritech", "energy", "mobility", "sustainability", "cleantech", "deep-tech"]
       },
       "explain": "Matches an EIT Jumpstarter thematic track (Health, Food, Raw Materials, Energy, Urban Mobility, Manufacturing or New European Bauhaus)",
+      "explain_de": "Passt zu einem Themenbereich von EIT Jumpstarter (Gesundheit, Ernährung, Rohstoffe, Energie, urbane Mobilität, Fertigung oder Neues Europäisches Bauhaus)",
       "source_url": "https://eitjumpstarter.eu/",
       "source_status": "official",
       "verified_at": "2026-12-25",

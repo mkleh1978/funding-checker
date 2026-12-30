@@ -3,16 +3,37 @@ import type { Locale } from "./i18n";
 
 export interface ProfilePreset {
   id: string;
-  today: string;
   title: Record<Locale, string>;
   summary: Record<Locale, string>;
+  /** Company age at the reference date, so the example keeps matching its summary. */
+  company_age_months?: number;
   profile: Profile;
+}
+
+/** ISO date a number of whole months before `today`, clamped to the end of the month. */
+export function monthsBefore(today: string, months: number): string {
+  const [year, month, day] = today.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(year, month - months, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month - 1 - months, Math.min(day, lastDay)))
+    .toISOString()
+    .slice(0, 10);
+}
+
+/** Profile of a preset with the registration date derived from the current reference date. */
+export function resolvePresetProfile(preset: ProfilePreset, today: string): Profile {
+  if (preset.company_age_months === undefined) return preset.profile;
+  return {
+    ...preset.profile,
+    company: {
+      ...preset.profile.company,
+      registration_date: monthsBefore(today, preset.company_age_months),
+    },
+  };
 }
 
 export const PROFILE_PRESETS: ProfilePreset[] = [
   {
     id: "berlin-ai-startup",
-    today: "2026-12-25",
     title: {
       de: "Berliner KI-Startup (Referenzbeispiel)",
       en: "Berlin AI startup (worked example)",
@@ -21,13 +42,13 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
       de: "GmbH, 8 Monate alt, 3 Vollzeit-Gründer, 4 VZÄ, KI-Prototyp ohne Umsatz, kein Auslandspartner.",
       en: "GmbH, 8 months old, 3 full-time founders, 4 FTE, AI prototype with no revenue, no foreign partner.",
     },
+    company_age_months: 8,
     profile: {
       company: {
         country: "DE",
         state: "BE",
         city: "Berlin",
         founded: true,
-        registration_date: "2026-04-20",
         legal_form: "limited_company",
         fte: 4,
         turnover_eur: 0,
@@ -62,7 +83,6 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
   },
   {
     id: "hamburg-solo-founder",
-    today: "2026-12-25",
     title: {
       de: "Hamburger Einzelgründer vor Gründung",
       en: "Hamburg solo founder before incorporation",
@@ -112,7 +132,6 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
   },
   {
     id: "university-spinoff",
-    today: "2026-12-25",
     title: {
       de: "Ausgründung mit Hochschule (Berlin)",
       en: "University spin-off with host institution",
@@ -163,7 +182,6 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
   },
   {
     id: "women-led-deeptech-sme",
-    today: "2026-12-25",
     title: {
       de: "Deep-Tech-KMU mit Gründerin und Auslandspartner",
       en: "Women-led deep tech SME with foreign partner",
@@ -172,13 +190,13 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
       de: "Berlin, 2,5 Jahre alt, 12 VZÄ, Pilotphase mit Umsatz, 1 ausländisches Partnerland.",
       en: "Berlin, 2.5 years old, 12 FTE, pilot with revenue, 1 foreign R&D partner country.",
     },
+    company_age_months: 30,
     profile: {
       company: {
         country: "DE",
         state: "BE",
         city: "Berlin",
         founded: true,
-        registration_date: "2024-06-01",
         legal_form: "limited_company",
         fte: 12,
         turnover_eur: 800000,
@@ -215,7 +233,6 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
   },
   {
     id: "five-year-old-60-staff",
-    today: "2026-12-25",
     title: {
       de: "Fünf Jahre altes Unternehmen (60 VZÄ, München)",
       en: "Five-year-old company with 60 staff (Munich)",
@@ -224,13 +241,13 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
       de: "Mittleres Unternehmen, 60 VZÄ, am Markt, Konsortium mit 3 Partnern aus 3 Ländern.",
       en: "Medium enterprise, 60 FTE, on the market, 3-partner consortium across 3 countries.",
     },
+    company_age_months: 62,
     profile: {
       company: {
         country: "DE",
         state: "BY",
         city: "Munich",
         founded: true,
-        registration_date: "2021-10-01",
         legal_form: "limited_company",
         fte: 60,
         turnover_eur: 8500000,
@@ -267,7 +284,6 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
   },
   {
     id: "warsaw-cleantech-sme",
-    today: "2026-12-25",
     title: {
       de: "CleanTech-Startup aus Warschau (EU-Widening-Land)",
       en: "Warsaw CleanTech startup (EU Widening country)",
@@ -276,12 +292,12 @@ export const PROFILE_PRESETS: ProfilePreset[] = [
       de: "Polen, 9 Monate alt, 6 VZÄ, CleanTech und Energie (TRL 5), qualifiziert für EIC Pre-Accelerator, EIT Jumpstarter und EU Innovation Fund.",
       en: "Poland, 9 months old, 6 FTE, CleanTech and energy (TRL 5), qualifying for EIC Pre-Accelerator, EIT Jumpstarter and EU Innovation Fund.",
     },
+    company_age_months: 9,
     profile: {
       company: {
         country: "PL",
         city: "Warsaw",
         founded: true,
-        registration_date: "2026-03-15",
         legal_form: "limited_company",
         fte: 6,
         turnover_eur: 120000,

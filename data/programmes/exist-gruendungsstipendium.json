@@ -31,6 +31,7 @@
         "value": "DE"
       },
       "explain": "Founding in Germany",
+      "explain_de": "Gründung in Deutschland",
       "source_url": "https://www.ptj.de/exist/gruenderstipendium",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -45,6 +46,7 @@
         "value": 3
       },
       "explain": "Team of at most three",
+      "explain_de": "Team mit höchstens drei Personen",
       "source_url": "https://www.ptj.de/exist/gruenderstipendium",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -59,12 +61,14 @@
         "value": true
       },
       "explain": "A university or research institution hosts and submits the application",
+      "explain_de": "Eine Hochschule oder Forschungseinrichtung betreut das Vorhaben und stellt den Antrag",
       "changeable": true,
       "source_url": "https://www.ptj.de/exist/gruenderstipendium",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Secure a German university or public research institution to host and submit the application."
+      "near_miss_hint": "Secure a German university or public research institution to host and submit the application.",
+      "near_miss_hint_de": "Gewinnen Sie eine deutsche Hochschule oder öffentliche Forschungseinrichtung, die das Vorhaben betreut und den Antrag stellt."
     },
     {
       "id": "degree_recency",
@@ -75,6 +79,7 @@
         "value": 5
       },
       "explain": "Graduates within five years of their degree (one team member may be an exception)",
+      "explain_de": "Absolventen, deren Abschluss höchstens fünf Jahre zurückliegt (für ein Teammitglied ist eine Ausnahme möglich)",
       "source_url": "https://www.ptj.de/exist/gruenderstipendium",
       "source_status": "official",
       "verified_at": "2026-12-25",

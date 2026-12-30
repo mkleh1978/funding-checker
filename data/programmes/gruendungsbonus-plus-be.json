@@ -36,12 +36,14 @@
         ]
       },
       "explain": "Based in Berlin",
+      "explain_de": "Sitz in Berlin",
       "changeable": true,
       "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Berlin/gruendungsbonusplus-unterstuetzung-aufbau-startup.html",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Establish a registered office or operating site in Berlin."
+      "near_miss_hint": "Establish a registered office or operating site in Berlin.",
+      "near_miss_hint_de": "Richten Sie einen Sitz oder eine Betriebsstätte in Berlin ein."
     },
     {
       "id": "model",
@@ -59,6 +61,7 @@
         ]
       },
       "explain": "Technological, digital, creative or sustainable business model",
+      "explain_de": "Technologisches, digitales, kreatives oder nachhaltiges Geschäftsmodell",
       "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Berlin/gruendungsbonusplus-unterstuetzung-aufbau-startup.html",
       "source_status": "official",
       "verified_at": "2026-12-25",

@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Fördermittel-Check | Funding Eligibility Checker",
   description:
-    "Deterministic eligibility checker for startup funding programmes across EU, federal and state level, with verified sources and reachable deadlines.",
+    "Deterministic eligibility checker for startup funding programmes across EU, federal and state level, with linked sources and reachable deadlines.",
 };
 
 export default function RootLayout({

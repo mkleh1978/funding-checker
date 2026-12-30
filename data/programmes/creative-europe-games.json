@@ -29,6 +29,7 @@
         "value": true
       },
       "explain": "Established in a country participating in Creative Europe MEDIA",
+      "explain_de": "Sitz in einem Land, das an Creative Europe MEDIA teilnimmt",
       "source_url": "https://euagenda.eu/events/2027/02/02/european-video-games-and-immersive-content-crea-media-2027-devvgim",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -46,6 +47,7 @@
         ]
       },
       "explain": "Video game producer, XR studio or audiovisual production company",
+      "explain_de": "Produzent von Videospielen, XR-Studio oder audiovisuelles Produktionsunternehmen",
       "source_url": "https://euagenda.eu/events/2027/02/02/european-video-games-and-immersive-content-crea-media-2027-devvgim",
       "source_status": "secondary",
       "verified_at": "2026-12-25",

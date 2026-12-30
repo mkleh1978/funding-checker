@@ -39,13 +39,15 @@
         ]
       },
       "explain": "Team of two to four founders",
+      "explain_de": "Team mit zwei bis vier Gründern",
       "changeable": true,
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_quote": "2 to 4 founders",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Form a founding team of two to four founders."
+      "near_miss_hint": "Form a founding team of two to four founders.",
+      "near_miss_hint_de": "Bilden Sie ein Gründerteam mit zwei bis vier Personen."
     },
     {
       "id": "residence",
@@ -57,12 +59,14 @@
         ]
       },
       "explain": "Startup based in Germany and founders have their main residence in Berlin at programme start",
+      "explain_de": "Startup hat seinen Sitz in Deutschland und die Gründer haben bei Programmstart ihren Hauptwohnsitz in Berlin",
       "changeable": true,
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Register the startup and founders' main residence in Berlin before programme start."
+      "near_miss_hint": "Register the startup and founders' main residence in Berlin before programme start.",
+      "near_miss_hint_de": "Melden Sie das Startup und den Hauptwohnsitz der Gründer vor Programmstart in Berlin an."
     },
     {
       "id": "no_revenue",
@@ -73,6 +77,7 @@
         "value": false
       },
       "explain": "No revenue or sales yet",
+      "explain_de": "Noch keine Umsätze oder Verkäufe",
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -90,6 +95,7 @@
         ]
       },
       "explain": "Working prototype exists, no market entry yet",
+      "explain_de": "Funktionierender Prototyp vorhanden, noch kein Markteintritt",
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -104,6 +110,7 @@
         "value": true
       },
       "explain": "All funded founders work full time on the startup",
+      "explain_de": "Alle geförderten Gründer arbeiten in Vollzeit am Startup",
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -118,12 +125,14 @@
         "value": false
       },
       "explain": "No permanent employment alongside",
+      "explain_de": "Keine Festanstellung neben dem Stipendium",
       "changeable": true,
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "End permanent employment before the SIBB stipend begins."
+      "near_miss_hint": "End permanent employment before the SIBB stipend begins.",
+      "near_miss_hint_de": "Beenden Sie Festanstellungen vor Beginn des SIBB-Stipendiums."
     },
     {
       "id": "no_students",
@@ -134,6 +143,7 @@
         "value": false
       },
       "explain": "Founders are generally not enrolled students",
+      "explain_de": "Gründer sind in der Regel nicht als Studenten eingeschrieben",
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -151,6 +161,7 @@
         ]
       },
       "explain": "No earlier Berlin Startup Scholarship",
+      "explain_de": "Bisher kein Berliner Startup Stipendium erhalten",
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -170,6 +181,7 @@
         ]
       },
       "explain": "Fits the focus on cybersecurity, trustworthy AI or deep tech",
+      "explain_de": "Passt zum Schwerpunkt Cybersicherheit, vertrauenswürdige KI oder Deep Tech",
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",

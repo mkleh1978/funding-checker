@@ -58,6 +58,7 @@
         ]
       },
       "explain": "Established in an EU Member State or eligible Horizon Europe associated country (excluding the UK)",
+      "explain_de": "Sitz in einem EU-Mitgliedstaat oder förderfähigen assoziierten Land von Horizont Europa (ohne Vereinigtes Königreich)",
       "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities_en",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -68,6 +69,7 @@
       "kind": "hard",
       "test": { "field": "company.fte", "op": "lt", "value": 500 },
       "explain": "Startup, SME or small mid-cap with fewer than 500 employees",
+      "explain_de": "Startup, KMU oder kleiner Midcap mit weniger als 500 Mitarbeitern",
       "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities_en",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -82,6 +84,7 @@
         "value": ["ai", "deep-tech", "cybersecurity", "cleantech", "sustainability", "biotech", "energy"]
       },
       "explain": "Operates in a STEP strategic sector (digital and deep tech, clean and resource-efficient tech, or biotech)",
+      "explain_de": "Tätig in einem strategischen STEP-Bereich (Digitales und Deep Tech, saubere und ressourceneffiziente Technologien oder Biotechnologie)",
       "source_url": "https://eic.ec.europa.eu/eic-funding-opportunities_en",
       "source_status": "official",
       "verified_at": "2026-12-25",

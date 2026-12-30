@@ -29,6 +29,7 @@
         "value": "FR"
       },
       "explain": "Company is created in France",
+      "explain_de": "Unternehmen wird in Frankreich gegründet",
       "source_url": "https://les-aides.fr/aide/Uk_f/oseo/concours-national-d-aide-a-la-creation-d-entreprises-de-technologies-innovantes-du-ministere-de-la-recherche.html",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -48,6 +49,7 @@
         "value": true
       },
       "explain": "If already founded, registered after 1 December 2024",
+      "explain_de": "Falls bereits gegründet: Eintragung nach dem 1. Dezember 2024",
       "source_url": "https://les-aides.fr/aide/Uk_f/oseo/concours-national-d-aide-a-la-creation-d-entreprises-de-technologies-innovantes-du-ministere-de-la-recherche.html",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
