@@ -38,12 +38,14 @@
         ]
       },
       "explain": "Registered office in Hamburg",
+      "explain_de": "Eingetragener Sitz in Hamburg",
       "changeable": true,
       "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Hamburg/innofounder-wissensbasierte-gruendungsvorhaben.html",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Locate the company registered office in Hamburg before applying."
+      "near_miss_hint": "Locate the company registered office in Hamburg before applying.",
+      "near_miss_hint_de": "Verlegen Sie den Sitz des Unternehmens vor dem Antrag nach Hamburg."
     },
     {
       "id": "company_age_max",
@@ -54,6 +56,7 @@
         "value": 12
       },
       "explain": "Startup is at most one year old",
+      "explain_de": "Startup ist höchstens ein Jahr alt",
       "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Hamburg/innofounder-wissensbasierte-gruendungsvorhaben.html",
       "source_quote": "Ihr Startup höchstens 1 Jahr alt ist",
       "source_status": "official",
@@ -69,6 +72,7 @@
         "value": 5
       },
       "explain": "At most five employees",
+      "explain_de": "Höchstens fünf Mitarbeiter",
       "source_url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Hamburg/innofounder-wissensbasierte-gruendungsvorhaben.html",
       "source_status": "official",
       "verified_at": "2026-12-25",

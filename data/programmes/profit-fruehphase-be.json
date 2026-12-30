@@ -38,12 +38,14 @@
         ]
       },
       "explain": "Based in Berlin",
+      "explain_de": "Sitz in Berlin",
       "changeable": true,
       "source_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Establish the company registered office in Berlin."
+      "near_miss_hint": "Establish the company registered office in Berlin.",
+      "near_miss_hint_de": "Richten Sie den Sitz des Unternehmens in Berlin ein."
     },
     {
       "id": "small",
@@ -57,6 +59,7 @@
         ]
       },
       "explain": "Small enterprise",
+      "explain_de": "Kleines Unternehmen",
       "source_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -77,6 +80,7 @@
         ]
       },
       "explain": "Technology-oriented company",
+      "explain_de": "Technologieorientiertes Unternehmen",
       "source_url": "https://www.ibb.de/en/foerderprogramme/pro-fit-fruehphasenfinanzierung.html",
       "source_status": "official",
       "verified_at": "2026-12-25",

@@ -28,6 +28,7 @@
         "value": "DE"
       },
       "explain": "Company in Germany",
+      "explain_de": "Unternehmen in Deutschland",
       "source_url": "https://www.ihk.de/nordschwarzwald/innovationn/innovation/foerderprogramme/zim-6415284",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -46,6 +47,7 @@
         ]
       },
       "explain": "Small or medium-sized company",
+      "explain_de": "Kleines oder mittleres Unternehmen",
       "source_url": "https://www.ihk.de/nordschwarzwald/innovationn/innovation/foerderprogramme/zim-6415284",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -60,6 +62,7 @@
         "value": true
       },
       "explain": "R&D project with technical risk",
+      "explain_de": "F&E-Vorhaben mit technischem Risiko",
       "source_url": "https://www.ihk.de/nordschwarzwald/innovationn/innovation/foerderprogramme/zim-6415284",
       "source_status": "secondary",
       "verified_at": "2026-12-25",

@@ -30,12 +30,14 @@
         ]
       },
       "explain": "Startup based in Germany and founders live in Berlin",
+      "explain_de": "Startup hat seinen Sitz in Deutschland und die Gründer wohnen in Berlin",
       "changeable": true,
       "source_url": "https://www.berlin.de/sen/wirtschaft/gruenden-und-foerdern/gruendungs-und-startup-foerderung/finanzielle-foerderung/zuschuesse/20260420_eng_uebersicht_berlinde_final.pdf",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Move the startup and founders' main residence to Berlin before the stipend starts."
+      "near_miss_hint": "Move the startup and founders' main residence to Berlin before the stipend starts.",
+      "near_miss_hint_de": "Verlegen Sie den Sitz des Startups und den Hauptwohnsitz der Gründer vor Beginn des Stipendiums nach Berlin."
     },
     {
       "id": "no_prior_bss",
@@ -49,6 +51,7 @@
         ]
       },
       "explain": "No earlier Berlin Startup Scholarship",
+      "explain_de": "Bisher kein Berliner Startup Stipendium erhalten",
       "source_url": "https://sibb.de/en/incubator-apply/",
       "source_status": "official",
       "verified_at": "2026-12-25",

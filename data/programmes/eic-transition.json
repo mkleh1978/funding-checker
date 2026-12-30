@@ -29,6 +29,7 @@
         "value": true
       },
       "explain": "Established in an EU Member State or associated country",
+      "explain_de": "Sitz in einem EU-Mitgliedstaat oder assoziierten Land",
       "source_url": "https://www.bayfor.org/en/eu-funding/research-funding-programmes-for-smes/eic-transition.html",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -43,6 +44,7 @@
         "value": true
       },
       "explain": "Builds on results of an eligible EU-funded project",
+      "explain_de": "Baut auf Ergebnissen eines förderfähigen EU-Projekts auf",
       "source_url": "https://www.bayfor.org/en/eu-funding/research-funding-programmes-for-smes/eic-transition.html",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -57,6 +59,7 @@
         "value": "large"
       },
       "explain": "Large companies cannot apply as single applicant",
+      "explain_de": "Große Unternehmen können nicht als Einzelantragsteller auftreten",
       "source_url": "https://www.bayfor.org/en/eu-funding/research-funding-programmes-for-smes/eic-transition.html",
       "source_status": "secondary",
       "verified_at": "2026-12-25",

@@ -66,6 +66,7 @@
         "value": true
       },
       "explain": "Established in an EU Member State or associated country",
+      "explain_de": "Sitz in einem EU-Mitgliedstaat oder assoziierten Land",
       "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -84,6 +85,7 @@
         ]
       },
       "explain": "Single start-up or SME",
+      "explain_de": "Einzelnes Startup oder KMU",
       "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
       "source_status": "secondary",
       "verified_at": "2026-12-25",
@@ -98,6 +100,7 @@
         "value": 5
       },
       "explain": "Technology at TRL 5 or higher",
+      "explain_de": "Technologie mit TRL 5 oder höher",
       "source_url": "https://www.eura-ag.com/en/blog/eic-work-programme-2027-accelerator-step-scale-up",
       "source_status": "secondary",
       "verified_at": "2026-12-25",

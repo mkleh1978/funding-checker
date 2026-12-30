@@ -35,6 +35,7 @@
         "value": "FI"
       },
       "explain": "Finnish limited liability company operating in Finland",
+      "explain_de": "Finnische Gesellschaft mit beschränkter Haftung, die in Finnland tätig ist",
       "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -49,6 +50,7 @@
         "value": "limited_company"
       },
       "explain": "Limited liability company",
+      "explain_de": "Gesellschaft mit beschränkter Haftung",
       "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -66,6 +68,7 @@
         ]
       },
       "explain": "Small enterprise under the EU definition",
+      "explain_de": "Kleines Unternehmen nach der EU-Definition",
       "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -80,12 +83,14 @@
         "value": 50000
       },
       "explain": "At least EUR 50,000 equity financing on the balance sheet",
+      "explain_de": "Mindestens 50.000 EUR Eigenkapitalfinanzierung in der Bilanz",
       "changeable": true,
       "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Raise at least EUR 50,000 in balance-sheet equity financing before applying."
+      "near_miss_hint": "Raise at least EUR 50,000 in balance-sheet equity financing before applying.",
+      "near_miss_hint_de": "Weisen Sie vor dem Antrag mindestens 50.000 EUR Eigenkapitalfinanzierung in der Bilanz aus."
     },
     {
       "id": "team",
@@ -96,6 +101,7 @@
         "value": 2
       },
       "explain": "At least two committed people working in Finland",
+      "explain_de": "Mindestens zwei fest eingebundene Personen, die in Finnland arbeiten",
       "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -121,6 +127,7 @@
         "value": 60
       },
       "explain": "No earlier Business Finland funding",
+      "explain_de": "Bisher keine Förderung durch Business Finland",
       "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -135,6 +142,7 @@
         "value": true
       },
       "explain": "Project is mostly R&D",
+      "explain_de": "Vorhaben besteht überwiegend aus F&E",
       "source_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
       "source_status": "official",
       "verified_at": "2026-12-25",

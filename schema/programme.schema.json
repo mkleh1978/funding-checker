@@ -17,6 +17,7 @@
     "calls",
     "criteria"
   ],
+  "dependencies": { "status_note": ["status_note_de"] },
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "name": { "type": "string", "minLength": 1 },
@@ -29,6 +30,7 @@
     "age_reference_date": { "type": "string", "format": "date" },
     "notes": { "type": "string" },
     "status_note": { "type": "string" },
+    "status_note_de": { "type": "string", "minLength": 1 },
     "benefit": {
       "type": "object",
       "additionalProperties": false,
@@ -121,21 +123,24 @@
     "criterion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "kind", "test", "explain", "source_url", "source_status", "verified_at"],
+      "required": ["id", "kind", "test", "explain", "explain_de", "source_url", "source_status", "verified_at"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
         "kind": { "enum": ["hard", "soft"] },
         "test": { "$ref": "#/definitions/test" },
         "when": { "$ref": "#/definitions/test" },
         "explain": { "type": "string", "minLength": 1 },
+        "explain_de": { "type": "string", "minLength": 1 },
         "changeable": { "type": "boolean" },
         "near_miss_hint": { "type": "string", "minLength": 1 },
+        "near_miss_hint_de": { "type": "string", "minLength": 1 },
         "source_url": { "type": "string", "format": "uri" },
         "source_quote": { "type": "string" },
         "source_status": { "enum": ["official", "secondary", "unverified"] },
         "verified_at": { "type": "string", "format": "date" },
         "valid_to": { "type": ["string", "null"], "format": "date" }
-      }
+      },
+      "dependencies": { "near_miss_hint": ["near_miss_hint_de"] }
     }
   }
 }

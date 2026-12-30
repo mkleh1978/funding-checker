@@ -32,6 +32,7 @@
         ]
       },
       "explain": "Led by an innovative SME",
+      "explain_de": "Leitung durch ein innovatives KMU",
       "source_url": "https://www.rvo.nl/nl/subsidies-financiering/eurostars",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -46,6 +47,7 @@
         "value": true
       },
       "explain": "Company performs its own R&D",
+      "explain_de": "Unternehmen betreibt eigene F&E",
       "source_url": "https://www.rvo.nl/nl/subsidies-financiering/eurostars",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -60,12 +62,14 @@
         "value": 1
       },
       "explain": "At least one partner from a second Eurostars country",
+      "explain_de": "Mindestens ein Partner aus einem zweiten Eurostars-Land",
       "changeable": true,
       "source_url": "https://www.rvo.nl/nl/subsidies-financiering/eurostars",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Add at least one R&D partner from a second Eurostars country."
+      "near_miss_hint": "Add at least one R&D partner from a second Eurostars country.",
+      "near_miss_hint_de": "Nehmen Sie mindestens einen F&E-Partner aus einem zweiten Eurostars-Land auf."
     }
   ],
   "notes": "Amounts and rates differ per country. Model them per country in M2."

@@ -8,6 +8,7 @@
   "completeness": "reviewed",
   "status": "to_confirm",
   "status_note": "The 2026 SME Fund closed on 4 December 2026. EUIPO is preparing the 2027 edition; check the official portal for opening dates and updated voucher ceilings.",
+  "status_note_de": "Der KMU-Fonds 2026 wurde am 4. Dezember 2026 geschlossen. Das EUIPO bereitet die Ausgabe 2027 vor. Prüfen Sie Starttermine und aktuelle Obergrenzen der Gutscheine auf dem offiziellen Portal.",
   "benefit": {
     "type": "grant",
     "max_amount": 3500,
@@ -33,6 +34,7 @@
         ]
       },
       "explain": "Established in an EU Member State or Ukraine",
+      "explain_de": "Sitz in einem EU-Mitgliedstaat oder in der Ukraine",
       "source_url": "https://www.euipo.europa.eu/en/sme-corner/sme-fund",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -43,6 +45,7 @@
       "kind": "hard",
       "test": { "field": "derived.sme_class", "op": "in", "value": ["micro", "small", "medium"] },
       "explain": "Meets the EU definition of a micro, small or medium-sized enterprise",
+      "explain_de": "Erfüllt die EU-Definition für Kleinstunternehmen, kleine oder mittlere Unternehmen",
       "source_url": "https://www.euipo.europa.eu/en/sme-corner/sme-fund",
       "source_status": "official",
       "verified_at": "2026-12-25",

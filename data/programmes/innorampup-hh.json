@@ -37,12 +37,14 @@
         ]
       },
       "explain": "Seat in Hamburg",
+      "explain_de": "Sitz in Hamburg",
       "changeable": true,
       "source_url": "https://ifbhh.de/api/services/document/590",
       "source_status": "official",
       "verified_at": "2026-12-25",
       "valid_to": null,
-      "near_miss_hint": "Establish the company registered office in Hamburg before applying."
+      "near_miss_hint": "Establish the company registered office in Hamburg before applying.",
+      "near_miss_hint_de": "Verlegen Sie den Sitz des Unternehmens vor dem Antrag nach Hamburg."
     },
     {
       "id": "company_age_max",
@@ -53,6 +55,7 @@
         "value": 24
       },
       "explain": "Exists for less than two years",
+      "explain_de": "Besteht seit weniger als zwei Jahren",
       "source_url": "https://ifbhh.de/api/services/document/590",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -72,6 +75,7 @@
         ]
       },
       "explain": "Technologically highly innovative",
+      "explain_de": "Technologisch hochinnovativ",
       "source_url": "https://ifbhh.de/api/services/document/590",
       "source_status": "official",
       "verified_at": "2026-12-25",

@@ -264,6 +264,8 @@ export interface Copy {
   draftBadge: string;
   draftTooltip: string;
   statusToConfirm: string;
+  notOfficialBadge: string;
+  notOfficialTooltip: string;
   statusClosed: string;
   statusUpcoming: string;
   staleBadge: string;
@@ -450,7 +452,7 @@ export const COPY: Record<Locale, Copy> = {
       large: "Groß (Large)",
     },
     resultsTitle: "Ihre Förderprogramme",
-    resultsSubtitle: (n) => `${n} geprüfte Programme auf Basis Ihrer Angaben`,
+    resultsSubtitle: (n) => `${n} Programme, ausgewertet auf Basis Ihrer Angaben`,
     referenceDateLabel: "Stichtag",
     editAnswers: "Angaben ändern",
     exportPdf: "PDF-Shortlist",
@@ -470,6 +472,8 @@ export const COPY: Record<Locale, Copy> = {
     draftBadge: "Entwurf",
     draftTooltip: "Einzelne Detailkriterien aus der Richtlinie sind noch nicht vollständig modelliert.",
     statusToConfirm: "2027 offen",
+    notOfficialBadge: "Noch nicht amtlich geprüft",
+    notOfficialTooltip: "Alle Kriterien stützen sich bisher auf Sekundärquellen. Prüfen Sie die offizielle Richtlinie.",
     statusClosed: "Geschlossen",
     statusUpcoming: "Angekündigt",
     staleBadge: "Prüfdatum > 90 Tage",
@@ -541,7 +545,7 @@ export const COPY: Record<Locale, Copy> = {
     navResults: "Results",
     heroTitle: "Find the right public funding programmes for your startup in 2 minutes",
     heroLead: (count) =>
-      `Answer just the key questions on location, team and project. A deterministic rule engine checks ${count} EU, national and regional programmes with verified official source links.`,
+      `Answer just the key questions on location, team and project. A deterministic rule engine checks ${count} EU, national and regional programmes with direct source links.`,
     heroStatProgrammes: "Programmes",
     heroStatEu: "EU-wide",
     heroStatCountries: "EU countries covered",
@@ -677,6 +681,8 @@ export const COPY: Record<Locale, Copy> = {
     draftBadge: "Draft",
     draftTooltip: "Some guideline details are not modelled yet for this programme.",
     statusToConfirm: "2027 TBC",
+    notOfficialBadge: "Not yet checked against official sources",
+    notOfficialTooltip: "All criteria rest on secondary sources so far. Check the official guideline.",
     statusClosed: "Closed",
     statusUpcoming: "Upcoming",
     staleBadge: "Verified > 90d ago",
@@ -737,6 +743,11 @@ export const COPY: Record<Locale, Copy> = {
     emptySection: "No programmes in this category.",
     emptyFilterResult: "No programmes match your current filter.",
     resetFilters: "Reset filters",
-    footerNote: "Dataset verified 2026-12-25 · Computed deterministically in your browser",
+    footerNote: "Dataset as of 2026-12-25 · Computed deterministically in your browser",
   },
 };
+
+/** Pick the German wording when available, otherwise fall back to English. */
+export function localized(locale: Locale, en: string, de: string | undefined): string {
+  return locale === "de" ? (de ?? en) : en;
+}

@@ -31,6 +31,7 @@
         "value": "SE"
       },
       "explain": "Swedish company",
+      "explain_de": "Schwedisches Unternehmen",
       "source_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -45,6 +46,7 @@
         "value": 10
       },
       "explain": "At most 10 full-time equivalents",
+      "explain_de": "Höchstens 10 Vollzeitäquivalente",
       "source_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -59,6 +61,7 @@
         "value": 120
       },
       "explain": "At most 10 years old on the decision date 23 March 2027",
+      "explain_de": "Am Tag der Entscheidung, dem 23. März 2027, höchstens 10 Jahre alt",
       "source_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
       "source_status": "official",
       "verified_at": "2026-12-25",
@@ -75,6 +78,7 @@
         ]
       },
       "explain": "Not funded in the 2025 call",
+      "explain_de": "Keine Förderung in der Ausschreibung 2025 erhalten",
       "source_url": "https://www.vinnova.se/en/calls-for-proposals/innovative-startups/innovative-startups-2026",
       "source_status": "official",
       "verified_at": "2026-12-25",

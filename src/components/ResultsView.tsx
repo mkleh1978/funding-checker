@@ -25,7 +25,7 @@ import type {
   Programme,
   ProgrammeResult,
 } from "../engine/index";
-import { COPY, type Locale } from "../lib/i18n";
+import { COPY, localized, type Locale } from "../lib/i18n";
 import { downloadShortlistPdf } from "../lib/pdf";
 import { FollowUpPanel } from "./FollowUpPanel";
 import { ProgrammeCard } from "./ProgrammeCard";
@@ -342,7 +342,7 @@ export function ResultsView({
                         <span className="font-semibold">
                           {c.programmes.map((id) => programmesById[id]?.name ?? id).join(" / ")}:{" "}
                         </span>
-                        {c.explain}
+                        {localized(locale, c.explain, c.explain_de)}
                       </li>
                     ))}
                   </ul>
@@ -370,7 +370,9 @@ export function ResultsView({
                             </span>
                           ))}
                         </div>
-                        <p className="text-slate-600">{s.explain}</p>
+                        <p className="text-slate-600">
+                          {localized(locale, s.explain, s.explain_de)}
+                        </p>
                       </li>
                     ))}
                   </ul>

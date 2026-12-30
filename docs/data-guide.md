@@ -21,14 +21,16 @@ One JSON file per programme in `data/programmes/`, validated against `schema/pro
 | `kind` | `hard` or `soft`. Soft criteria never exclude |
 | `test` | Leaf `{field, op, value}` or `{all: [...]}` / `{any: [...]}` |
 | `when` | Optional condition. If false, the criterion does not apply and passes |
-| `explain` | The requirement in one plain sentence, shown to the founder |
+| `explain`, `explain_de` | The requirement in one plain sentence, shown to the founder in English or German. Both are mandatory |
 | `changeable` | `true` if the founder could change the fact (basis for near-miss hints) |
-| `near_miss_hint` | Actionable hint shown when a changeable hard criterion fails |
+| `near_miss_hint`, `near_miss_hint_de` | Actionable hint shown when a changeable hard criterion fails. Always set both |
 | `source_url` | Page the rule was read from |
 | `source_quote` | Short quote in the original language, under 15 words |
-| `source_status` | `official`, `secondary` or `unverified` |
+| `source_status` | `official`, `secondary` or `unverified`. Without any `official` criterion the card shows "Not yet checked against official sources" |
 | `verified_at` | Date the rule was last checked against the source |
 | `valid_to` | Date the rule expires, or `null` |
+
+A programme-level `status_note` (for example an expiring guideline) also needs `status_note_de`.
 
 ## Operators
 
